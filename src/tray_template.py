@@ -27,6 +27,12 @@ def bolmeleri_yukle(yol=BOLME_YOLU):
     return json.loads(Path(yol).read_text(encoding="utf-8"))
 
 
+def sablonu_yukle(renkli=False):
+    """Düzeltilmiş boş tepsi şablonunu (sablon.png) okur."""
+    bayrak = cv2.IMREAD_COLOR if renkli else cv2.IMREAD_GRAYSCALE
+    return cv2.imread(str(SABLON_YOLU), bayrak)
+
+
 def yuvarlak_dikdortgen_maske(yukseklik, genislik, x1, y1, x2, y2, r):
     """Köşeleri r yarıçapıyla yuvarlatılmış, içi dolu dikdörtgen maske.
 
@@ -68,6 +74,26 @@ def kenar_haritasi(gri):
     gx = cv2.Sobel(gri, cv2.CV_32F, 1, 0)
     gy = cv2.Sobel(gri, cv2.CV_32F, 0, 1)
     return cv2.GaussianBlur(np.sqrt(gx * gx + gy * gy), (15, 15), 0)
+
+
+def yonlu_kenar(gri, bulaniklik=15):
+    """Yöne duyarlı kenar haritası: |gx| ve |gy| ayrı ayrı bulanıklaştırılır.
+
+    Tek bir büyüklük haritasında dikey ve yatay kenarlar karışır; yemek
+    artıklarının rastgele yönlü kenarları da bölme duvarları gibi görünür.
+    İki yön ayrı karşılaştırılınca yalnızca doğru yönde duran duvarlar
+    skora katkı verir. Otomatik tespitte adayları ayırt etmek için kullanılır.
+    """
+    gri = cv2.GaussianBlur(gri, (5, 5), 0).astype(np.float32)
+    gx = np.abs(cv2.Sobel(gri, cv2.CV_32F, 1, 0))
+    gy = np.abs(cv2.Sobel(gri, cv2.CV_32F, 0, 1))
+    k = (bulaniklik, bulaniklik)
+    return cv2.GaussianBlur(gx, k, 0), cv2.GaussianBlur(gy, k, 0)
+
+
+def yonlu_benzerlik(a, b):
+    """İki yönlü kenar haritası çifti için ortalama NCC."""
+    return (ncc(a[0], b[0]) + ncc(a[1], b[1])) / 2
 
 
 def ncc(a, b):
@@ -119,6 +145,15 @@ def koseleri_incelt(gri, kaynak, sablon_kenar, genislik, yukseklik,
         M = cv2.getPerspectiveTransform(koseler, hedef)
         return ncc(kenar_haritasi(cv2.warpPerspective(gri, M, (w, h))), sablon_kucuk)
 
+    return yerel_arama(kaynak, skor, adimlar)
+
+
+def yerel_arama(kaynak, skor, adimlar):
+    """Kaba-ince yerel arama (hill climbing): 8 köşe koordinatını tek tek
+    +adım/-adım kaydırır, skor artarsa kabul eder; iyileşme bitince adımı
+    küçültür. `skor(koseler) -> float` dışarıdan verilir.
+    Dönüş: (en_iyi_koseler, en_iyi_skor)
+    """
     en_iyi_koseler = np.float32(kaynak).copy()
     en_iyi_skor = skor(en_iyi_koseler)
     for adim in adimlar:
@@ -136,12 +171,15 @@ def koseleri_incelt(gri, kaynak, sablon_kenar, genislik, yukseklik,
     return en_iyi_koseler, en_iyi_skor
 
 
-def tepsiyi_duzelt(goruntu, koseler, sablon=None, bilgi=None, incelt=True):
+def tepsiyi_duzelt(goruntu, koseler, sablon=None, bilgi=None, incelt=True, yon_ara=True):
     """Tepsiyi şablon boyutunda üstten görünüme çevirir.
 
     1. Köşeler saat yönünde sıralanır.
     2. 4 olası yön denenir, kenar haritası şablona en çok benzeyen seçilir.
     3. (incelt=True ise) köşeler şablonla hizalanacak şekilde ince ayarlanır.
+
+    yon_ara=False: köşeler zaten şablon yönünde sıralıysa (örneğin otomatik
+    tespitten geliyorsa) yön araması atlanır, yalnızca tek ince ayar yapılır.
 
     Dönüş: (duzeltilmis_goruntu, homografi_matrisi, bilgi_sozlugu)
     bilgi_sozlugu: yön skorları, ince ayar öncesi/sonrası NCC ve son köşeler.
@@ -149,11 +187,22 @@ def tepsiyi_duzelt(goruntu, koseler, sablon=None, bilgi=None, incelt=True):
     bilgi = bilgi or bolmeleri_yukle()
     genislik, yukseklik = bilgi["boyut"]
     if sablon is None:
-        sablon = cv2.imread(str(SABLON_YOLU), cv2.IMREAD_GRAYSCALE)
+        sablon = sablonu_yukle()
     sablon_kenar = kenar_haritasi(sablon)
     gri = cv2.cvtColor(goruntu, cv2.COLOR_BGR2GRAY)
 
     hedef = np.float32([[0, 0], [genislik, 0], [genislik, yukseklik], [0, yukseklik]])
+    if not yon_ara:
+        kaynak = np.float32(koseler)
+        M = cv2.getPerspectiveTransform(kaynak, hedef)
+        sonuc = {"ncc_once": ncc(kenar_haritasi(cv2.warpPerspective(gri, M, (genislik, yukseklik))),
+                                 sablon_kenar), "secilen_yon": 0}
+        if incelt:
+            kaynak, sonuc["ncc_sonra"] = koseleri_incelt(gri, kaynak, sablon_kenar, genislik, yukseklik)
+        sonuc["koseler"] = np.float32(kaynak).round(1).tolist()
+        M = cv2.getPerspectiveTransform(np.float32(kaynak), hedef)
+        return cv2.warpPerspective(goruntu, M, (genislik, yukseklik)), M, sonuc
+
     sirali = koseleri_sirala(koseler)
 
     # Yön seçimi: 4 köşeden hangisi şablonun sol-üst köşesi?

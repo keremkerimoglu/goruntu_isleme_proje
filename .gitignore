@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Üretilen veriler (her bilgisayarda yeniden oluşturulur)
+data/yemekhane.db
+data/sentetik/
+ciktilar/degerlendirme/
+
+# Telifli görseller repoya konmaz; yalnızca kaynak listesi (data/kaynaklar.csv) tutulur
+data/referans/*/*.jpg
+data/referans/*/*.jpeg
+data/referans/*/*.png
+data/referans/*/*.webp
+data/referans/*/test/
+
+# macOS
+.DS_Store
