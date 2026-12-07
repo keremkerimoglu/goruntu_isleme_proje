@@ -108,3 +108,17 @@ def ana_bolmeleri_ayir(tahminler, oylar, izinli=None):
         if alternatif:
             tahminler[zayif] = alternatif[0]
     return tahminler
+
+
+def eksik_ana_yemegi_tamamla(tahminler, izinli):
+    """Ana bölmelerden biri boş (tanınamadı), diğeri tanındıysa boş olana kalan
+    ana/yan yemeği yazar: menüde iki ana bölme yemeği var ve biri belliyse diğeri de bellidir.
+    Yalnızca tek aday kalıyorsa atama yapılır. tahminler yerinde güncellenir.
+    """
+    a, b = "ana_yemek_1", "ana_yemek_2"
+    for bos, dolu in ((a, b), (b, a)):
+        if bos in tahminler and dolu in tahminler and tahminler[bos] is None and tahminler[dolu]:
+            kalan = set(izinli.get(bos) or []) - {tahminler[dolu]}
+            if len(kalan) == 1:
+                tahminler[bos] = kalan.pop()
+    return tahminler

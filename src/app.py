@@ -1,9 +1,10 @@
-"""Streamlit arayüzü: tahmin ekranı, gün simülasyonu, israf grafiği, algoritma karşılaştırma.
+"""Streamlit arayüzü: tahmin, günlük analiz, gün simülasyonu, algoritma karşılaştırma.
 
 Çalıştırma (proje kök klasöründen):
     streamlit run src/app.py
 Telefondan erişim için README'deki "Telefondan erişim" bölümüne bakın.
 """
+import hashlib
 import sys
 import time
 from pathlib import Path
@@ -18,15 +19,15 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src import menu as menu_mod  # noqa: E402
-from src.classify import ana_bolmeleri_ayir, izinli_siniflar  # noqa: E402
-from src.features import oznitelik_vektoru  # noqa: E402
+from src.analiz import gunluk_analiz  # noqa: E402
+from src.classify import izinli_siniflar  # noqa: E402
 from src.karsilastirma import karsilastir  # noqa: E402
-from src.pipeline import analiz_et, siniflandirici_hazirla  # noqa: E402
+from src.pipeline import analiz_et, bolmeleri_tani, siniflandirici_hazirla  # noqa: E402
 from src.preprocess import on_isle  # noqa: E402
-from src.segment import (duvar_maskesi, kalan_oranlari, maskeleri_ciz,  # noqa: E402
-                         yemek_segmentasyonu)
+from src.segment import duvar_maskesi, kalan_oranlari, maskeleri_ciz, yemek_segmentasyonu  # noqa: E402
 from src.simulate import tepsi_uret  # noqa: E402
 from src.tray_template import bolmeleri_ciz, bolmeleri_yukle, sablonu_yukle  # noqa: E402
+from src.yolo import MENU_DURUMU_METNI, MODEL_YOLU, model_yukle, yemek_kirpimi  # noqa: E402
 
 BOLME_ADLARI = {"corba": "Çorba", "tatli_yogurt": "Tatlı / yoğurt",
                 "ana_yemek_1": "Ana bölme 1", "ana_yemek_2": "Ana bölme 2"}
@@ -49,8 +50,13 @@ def db():
 @st.cache_resource(show_spinner="Referans öznitelikleri hazırlanıyor...")
 def siniflandirici(grup, k):
     siniflar = menu_mod.tum_siniflar(db())
-    knn, ref = siniflandirici_hazirla(siniflar, grup=grup, k=k)
-    return knn, ref
+    return siniflandirici_hazirla(siniflar, grup=grup, k=k)
+
+
+@st.cache_resource(show_spinner="YOLO modeli yükleniyor...")
+def yolo_modeli(_degisim_zamani):
+    """Model dosyası değişince (yeniden eğitim) önbellek yenilenir."""
+    return model_yukle()
 
 
 @st.cache_resource
@@ -63,8 +69,20 @@ def rgb(bgr):
 
 
 def dosyadan_goruntu(dosya):
-    veri = np.frombuffer(dosya.getvalue(), np.uint8)
-    return cv2.imdecode(veri, cv2.IMREAD_COLOR)
+    return cv2.imdecode(np.frombuffer(dosya.getvalue(), np.uint8), cv2.IMREAD_COLOR)
+
+
+def ad(sinif):
+    return adlar.get(sinif, sinif) if sinif else "—"
+
+
+def menu_kontrol_metni(s):
+    durum = s.get("menu_durumu")
+    if durum == "menude_yok":
+        return f"⚠️ YOLO \"{ad(s['yolo_tahmin'])}\" gördü; menüde yok, menüden en yakını seçildi"
+    if durum == "dogrulandi" and s.get("yontem") == "yolo":
+        return "✅ YOLO tahmini menüyle uyuşuyor"
+    return MENU_DURUMU_METNI.get(durum, "")
 
 
 # --------------------------------------------------------------------------
@@ -73,40 +91,55 @@ def dosyadan_goruntu(dosya):
 baglanti = db()
 adlar = menu_mod.sinif_adlari(baglanti)
 tarihler = menu_mod.menulu_tarihler(baglanti)
+model_var = MODEL_YOLU.exists()
 
 with st.sidebar:
     st.header("Gün ve menü")
     varsayilan = tarihler.index("2026-12-10") if "2026-12-10" in tarihler else 0
     tarih = st.selectbox("Tarih", tarihler, index=varsayilan)
     gunun = menu_mod.gunun_menusu(baglanti, tarih)
-    st.dataframe(pd.DataFrame([{"Yemek": m["ad"], "Kategori": m["kategori"]} for m in gunun]),
-                 hide_index=True)
+    st.dataframe(pd.DataFrame([{"Yemek": m["ad"], "Kategori": m["kategori"]} for m in gunun]), hide_index=True)
 
-    st.header("Ayarlar")
-    grup = st.selectbox("Öznitelikler", ["renk+doku", "renk", "doku"])
-    k = st.slider("k (komşu sayısı)", 1, 15, 5, step=2)
+    st.header("Tanıma")
+    yontemler = ["YOLO", "k-NN"] if model_var else ["k-NN"]
+    yontem = st.radio("Yöntem", yontemler, horizontal=True,
+                      help="YOLO ana yöntem; k-NN (kendi kodumuz) her sonuçta karşılaştırma olarak da hesaplanır.")
+    if not model_var:
+        st.caption(f"YOLO modeli yok ({MODEL_YOLU.relative_to(KOK)}). Eğitim: `python tools/yolo_egit.py`")
     menu_kisiti = st.checkbox("Menü kısıtı (yalnızca günün yemekleri)", value=True)
     bolme_ipucu = st.checkbox("Bölme ipucu (bölmeye uygun kategori)", value=True)
+    with st.expander("k-NN ayarları"):
+        grup = st.selectbox("Öznitelikler", ["renk+doku", "renk", "doku"])
+        k = st.slider("k (komşu sayısı)", 1, 15, 5, step=2)
 
 knn, ref = siniflandirici(grup, k)
+yolo = yolo_modeli(MODEL_YOLU.stat().st_mtime if model_var else 0) if yontem == "YOLO" else None
+if yontem == "YOLO" and yolo is None:
+    st.sidebar.error("YOLO modeli yüklenemedi (onnxruntime kurulu mu?). k-NN kullanılıyor.")
 bilgi, sablon_gri, sablon_renkli, duvar = sabitler()
 ay = menu_mod.ay_menusu(baglanti)
 acik_renkli = ref.acik_renkliler()
-prosedurel = sorted(s for s, kaynak in ref.kaynak.items() if kaynak == "prosedurel"
-                    and s in {m["sinif"] for m in gunun})
+gunun_siniflari = {m["sinif"] for m in gunun if m["kategori"] != "icecek"}
+if yolo is not None:
+    bilinmeyen = sorted(gunun_siniflari - set(yolo.siniflar))
+    if bilinmeyen:
+        st.sidebar.warning("YOLO'nun tanımadığı yemekler (bunlarda k-NN kullanılır): "
+                           + ", ".join(ad(s) for s in bilinmeyen))
+prosedurel = sorted(s for s, kaynak in ref.kaynak.items() if kaynak == "prosedurel" and s in gunun_siniflari)
 if prosedurel:
-    st.sidebar.warning("Referans görseli olmayan yemekler (test dokusu kullanılıyor): "
-                       + ", ".join(adlar.get(s, s) for s in prosedurel))
+    st.sidebar.warning("k-NN için referans görseli olmayan yemekler (test dokusu kullanılıyor): "
+                       + ", ".join(ad(s) for s in prosedurel))
 
 st.title("🍽️ Tabldot Yemek İsrafı Analizi")
-sekme_tahmin, sekme_sim, sekme_grafik, sekme_alg = st.tabs(
-    ["Tahmin", "Gün simülasyonu", "İsraf grafiği", "Algoritma karşılaştırma"])
+sekme_tahmin, sekme_gun, sekme_sim, sekme_alg = st.tabs(
+    ["Tahmin", "Günlük analiz", "Gün simülasyonu", "Algoritma karşılaştırma"])
 
 
 # --------------------------------------------------------------------------
 # 1) Tahmin ekranı
 # --------------------------------------------------------------------------
 with sekme_tahmin:
+    st.caption("Tepsi çöpe dökülmeden hemen önce, üstten ve tepsinin tamamı kadrajda olacak şekilde çekilmeli.")
     sol, sag = st.columns([1, 1])
     with sol:
         yuklenen = st.file_uploader("Tepsi fotoğrafı yükle", type=["jpg", "jpeg", "png", "webp"])
@@ -115,42 +148,54 @@ with sekme_tahmin:
     kaynak = kamera or yuklenen
 
     if kaynak is not None:
-        goruntu = dosyadan_goruntu(kaynak)
-        t0 = time.time()
-        try:
-            with st.spinner("Tepsi bulunuyor ve analiz ediliyor..."):
-                r = analiz_et(goruntu, gunun, knn, grup=grup, menu_kisiti=menu_kisiti,
-                              bolme_ipucu=bolme_ipucu, ay_menusu=ay, bilgi=bilgi, sablon=sablon_gri,
-                              acik_renkli_siniflar=acik_renkli)
-        except ValueError as e:
-            st.error(f"Tepsi bulunamadı: {e}. Tepsinin tamamı kadrajda olacak şekilde, üstten çekin.")
-            st.stop()
-        st.session_state["son_duz"] = r["ara"]["duzeltilmis"]
-        st.session_state["son_uzaklik"] = r["ara"]["uzaklik"]
-        st.caption(f"Analiz süresi: {time.time() - t0:.1f} sn · tespit: "
+        veri = kaynak.getvalue()
+        anahtar = hashlib.md5(veri).hexdigest() + f"|{tarih}|{yontem}|{grup}|{k}|{menu_kisiti}|{bolme_ipucu}"
+        if st.session_state.get("son_anahtar") != anahtar:      # aynı fotoğraf için yeniden hesaplama
+            goruntu = dosyadan_goruntu(kaynak)
+            t0 = time.time()
+            try:
+                with st.spinner("Tepsi bulunuyor ve analiz ediliyor..."):
+                    r = analiz_et(goruntu, gunun, knn, grup=grup, menu_kisiti=menu_kisiti,
+                                  bolme_ipucu=bolme_ipucu, ay_menusu=ay, bilgi=bilgi, sablon=sablon_gri,
+                                  acik_renkli_siniflar=acik_renkli, yolo=yolo)
+            except ValueError as e:
+                st.error(f"Tepsi bulunamadı: {e}. Tepsinin tamamı kadrajda olacak şekilde, üstten çekin.")
+                st.stop()
+            st.session_state.update(son_anahtar=anahtar, son_sonuc=r, son_goruntu=goruntu,
+                                    son_sure=time.time() - t0, son_duz=r["ara"]["duzeltilmis"],
+                                    son_uzaklik=r["ara"]["uzaklik"])
+        r, goruntu = st.session_state["son_sonuc"], st.session_state["son_goruntu"]
+        st.caption(f"Analiz süresi: {st.session_state['son_sure']:.1f} sn · tanıma: {yontem} · tespit: "
                    f"{r['tespit'].get('tespit', {}).get('kazanan_kaynak', 'elle köşe')}")
 
-        # Sonuç tablosu
         satirlar = []
         for bolme, s in r["bolmeler"].items():
-            satirlar.append({"Bölme": BOLME_ADLARI.get(bolme, bolme),
-                             "Yemek": adlar.get(s["sinif"], "—") if s["sinif"] else "— (boş / tanınamadı)",
-                             "Kalan %": s["kalan_yuzde"],
-                             "Güven": s["guven"]})
+            satir = {"Bölme": BOLME_ADLARI.get(bolme, bolme),
+                     "Yemek": ad(s["sinif"]) if s["sinif"] else "— (boş / tanınamadı)",
+                     "Menü kontrolü": menu_kontrol_metni(s),
+                     "Dolu %": s["kalan_yuzde"], "Boş %": round(100 - s["kalan_yuzde"], 1),
+                     "Güven": s["guven"]}
+            if yolo is not None:
+                satir["k-NN (kıyas)"] = ad(s["knn_sinif"])
+            satirlar.append(satir)
         st.subheader("Sonuç")
         st.dataframe(pd.DataFrame(satirlar), hide_index=True,
-                     column_config={"Kalan %": st.column_config.ProgressColumn(min_value=0, max_value=100,
-                                                                              format="%.0f%%")})
-        if st.button("Sonucu kaydet (israf grafiğine eklenir)"):
-            menu_mod.sonuc_kaydet(baglanti, tarih, getattr(kaynak, "name", "kamera"), r["bolmeler"])
-            st.success("Kaydedildi.")
+                     column_config={"Dolu %": st.column_config.ProgressColumn(min_value=0, max_value=100,
+                                                                             format="%.0f%%")})
+        kayitli = st.session_state.setdefault("kaydedilenler", set())
+        if anahtar in kayitli:
+            st.success("Bu tepsi kaydedildi.")
+        elif st.button("Sonucu kaydet (günlük analize eklenir)", type="primary"):
+            no = menu_mod.sonuc_kaydet(baglanti, tarih, getattr(kaynak, "name", "kamera"), r["bolmeler"])
+            kayitli.add(anahtar)
+            st.success(f"Tepsi #{no} kaydedildi. {tarih} için kayıtlı tepsi: "
+                       f"{len(menu_mod.gunun_tepsileri(baglanti, tarih))}")
 
-        # Ara adımlar
         st.subheader("Ara adımlar")
         orj = goruntu.copy()
         koseler = np.int32(r["tespit"]["koseler_orijinal"])
         cv2.polylines(orj, [koseler], True, (0, 255, 0), max(3, orj.shape[1] // 300))
-        cv2.circle(orj, tuple(koseler[0]), max(8, orj.shape[1] // 100), (0, 0, 255), -1)  # şablonun sol-üstü
+        cv2.circle(orj, tuple(int(v) for v in koseler[0]), max(8, orj.shape[1] // 100), (0, 0, 255), -1)
         ara = r["ara"]
         c1, c2, c3 = st.columns(3)
         c1.image(rgb(orj), caption="1. Orijinal + bulunan tepsi (kırmızı: şablonun sol-üst köşesi)")
@@ -162,115 +207,156 @@ with sekme_tahmin:
                  caption="5. Çelikten renk uzaklığı (Lab)")
         c6.image(rgb(maskeleri_ciz(ara["duzeltilmis"], ara["maskeler"])),
                  caption="6. Yemek maskeleri (Otsu + açma/kapama)")
-        with st.expander("Ayrıntılar (k-NN oyları, eşikler, tespit raporu)"):
-            st.json({"bolmeler": {b: {k_: v for k_, v in s.items()} for b, s in r["bolmeler"].items()},
+        kirpimlar = [(b, yemek_kirpimi(ara["on_beyaz_dengesi"], m)) for b, m in ara["maskeler"].items()]
+        kirpimlar = [(b, kp) for b, kp in kirpimlar if kp is not None]
+        if kirpimlar:
+            st.caption("7. Tanımaya giden yemek kırpımları")
+            sutunlar = st.columns(len(kirpimlar))
+            for sutun, (b, kp) in zip(sutunlar, kirpimlar):
+                s = r["bolmeler"][b]
+                ek = f" · YOLO: {ad(s['yolo_tahmin'])} %{100 * s['yolo_guven']:.0f}" if s.get("yolo_tahmin") else ""
+                sutun.image(rgb(kp), caption=f"{BOLME_ADLARI[b]}{ek}")
+        with st.expander("Ayrıntılar (olasılıklar / oylar, eşikler, tespit raporu)"):
+            st.json({"bolmeler": r["bolmeler"],
                      "tespit": {k_: v for k_, v in r["tespit"].items() if k_ != "koseler"}})
 
 
 # --------------------------------------------------------------------------
-# 2) Gün simülasyonu
+# 2) Günlük analiz
+# --------------------------------------------------------------------------
+def analiz_goster(a, baslik_eki=""):
+    """gunluk_analiz çıktısını metrikler, özet, tablo ve grafikle gösterir."""
+    if not a["yemekler"]:
+        st.info(a["ozet"])
+        return
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Analiz edilen tepsi", a["n_tepsi"])
+    m2.metric("Servis (kişi)", a["servis_sayisi"])
+    m3.metric("Çöpe giden", f"{a['toplam']['cope_giden_kg']:.0f} kg")
+    m4.metric("İsraf oranı", f"%{a['toplam']['israf_orani_yuzde']:.0f}")
+    st.info(a["ozet"])
+    df = pd.DataFrame([{
+        "Yemek": y["ad"],
+        "Porsiyon başına kalan %": y["ortalama_kalan_yuzde"],
+        "± (%95)": y["guven_araligi_yuzde"],
+        "Çöpe giden porsiyon": round(y["cope_giden_porsiyon"]),
+        "Çöpe giden kg": y["cope_giden_kg"],
+        "Servis kg": y["servis_kg"],
+        "Gramaj (g)": y["gramaj_g"],
+        "Tamamen yenen tepsi %": y["bos_tepsi_orani"],
+    } for y in a["yemekler"]])
+    g1, g2 = st.columns(2)
+    g1.caption(f"Çöpe giden miktar (kg){baslik_eki}")
+    g1.bar_chart(df.set_index("Yemek")["Çöpe giden kg"])
+    g2.caption(f"Porsiyon başına kalan (%){baslik_eki}")
+    g2.bar_chart(df.set_index("Yemek")["Porsiyon başına kalan %"])
+    st.dataframe(df, hide_index=True)
+
+
+with sekme_gun:
+    tepsiler = menu_mod.gunun_tepsileri(baglanti, tarih)
+    kayitli_servis = menu_mod.servis_sayisi_oku(baglanti, tarih)
+    st.write(f"**{tarih}** için kaydedilmiş tepsi: **{len(tepsiler)}**. Her tepsi bir kişi sayılır; "
+             "test için servis sayısı elle de girilebilir (sonuçlar o sayıya genellenir).")
+    elle = st.checkbox("Servis sayısını elle gir", value=kayitli_servis is not None)
+    if elle:
+        sayi = st.number_input("O gün yemek verilen kişi sayısı", min_value=1, step=100,
+                               value=int(kayitli_servis or 3000))
+        if sayi != kayitli_servis:
+            menu_mod.servis_sayisi_yaz(baglanti, tarih, int(sayi))
+        servis = int(sayi)
+    else:
+        if kayitli_servis is not None:
+            menu_mod.servis_sayisi_yaz(baglanti, tarih, None)
+        servis = None
+    analiz_goster(gunluk_analiz(tepsiler, gunun, servis, adlar=adlar))
+    st.caption("Porsiyon gramajları: data/menu/gramajlar.json (varsayılan değerler; yemekhaneden alınıp güncellenmeli).")
+    with st.expander("Bu günün kayıtlarını sil"):
+        if st.checkbox(f"{tarih} için kaydedilmiş {len(tepsiler)} tepsinin tamamını silmek istiyorum"):
+            if st.button("Kayıtları sil"):
+                menu_mod.gunun_sonuclarini_sil(baglanti, tarih)
+                st.session_state["kaydedilenler"] = set()
+                st.rerun()
+
+
+# --------------------------------------------------------------------------
+# 3) Gün simülasyonu
 # --------------------------------------------------------------------------
 def hizli_analiz(duz, gunun_menusu):
     """Sentetik tepsiyi perspektif adımı olmadan analiz eder (yalnızca segmentasyon + tanıma)."""
     _, adimlar = on_isle(duz, maske=duvar)
     wb = adimlar["beyaz_dengesi"]
-    izinli = {b: izinli_siniflar(b, gunun_menusu if menu_kisiti else ay, bolme_ipucu)
-              for b in BOLME_ADLARI}
+    izinli = {b: izinli_siniflar(b, gunun_menusu if menu_kisiti else ay, bolme_ipucu) for b in BOLME_ADLARI}
     acik = [b for b, s in izinli.items() if s and set(s) & acik_renkli]
     seg = yemek_segmentasyonu(wb, bilgi, acik_renkli=acik)
-    tahmin, oylar = {}, {}
-    for b, m in seg["maskeler"].items():
-        if (m > 0).sum() < 200:
-            aday = sorted(izinli[b] or [])
-            tahmin[b], oylar[b] = (aday[0] if len(aday) == 1 else None), {}
-            continue
-        v = oznitelik_vektoru(wb, m, grup)
-        oylar[b] = knn.oylar(v, izinli[b])
-        tahmin[b] = knn.predict([v], izinli[b])[0]
-    ana_bolmeleri_ayir(tahmin, oylar, izinli)
-    oran = kalan_oranlari(seg["maskeler"], bilgi, yemekler={b: s for b, s in tahmin.items() if s})
-    return {b: {"sinif": tahmin[b], "kalan_yuzde": oran[b]["kalan_yuzde"],
-                "guven": oylar[b].get(tahmin[b]) if tahmin[b] else None} for b in seg["maskeler"]}
+    tanima = bolmeleri_tani(wb, seg["maskeler"], izinli, knn, grup, yolo)
+    oran = kalan_oranlari(seg["maskeler"], bilgi, yemekler={b: t["sinif"] for b, t in tanima.items() if t["sinif"]})
+    return {b: {**t, "kalan_yuzde": oran[b]["kalan_yuzde"]} for b, t in tanima.items()}
 
 
 with sekme_sim:
-    st.write("Günün menüsüyle sentetik tepsiler üretilir, her biri analiz edilir ve yemek bazında "
-             "israf sıralaması çıkarılır. Sentetik veride gerçek değerler bilindiği için tahmin "
-             "ile gerçek yan yana gösterilir.")
-    a1, a2, a3 = st.columns(3)
-    adet = a1.number_input("Tepsi sayısı", 10, 300, 100, step=10)
-    tohum = a2.number_input("Rastgelelik tohumu", 0, 9999, 0)
-    tam_hat = a3.checkbox("Tam hat (fotoğraf + tepsi tespiti, yavaş)", value=False,
-                          help="Kapalıyken perspektif adımı atlanır; tepsi başına ~0.3 sn yerine ~3 sn sürer.")
+    st.write("Günün menüsüyle sentetik tepsiler üretilir, her biri analiz edilir ve günlük analiz çıkarılır. "
+             "Sentetik veride gerçek değerler bilindiği için tahmin ile gerçek yan yana gösterilir.")
+    a1, a2, a3, a4 = st.columns(4)
+    adet = a1.number_input("Tepsi sayısı", 10, 500, 100, step=10)
+    sim_servis = a2.number_input("Servis sayısı (genelleme)", 0, 100000, 3000, step=100,
+                                 help="0: tepsi sayısı kullanılır")
+    tohum = a3.number_input("Rastgelelik tohumu", 0, 9999, 0)
+    tam_hat = a4.checkbox("Tam hat (yavaş)", value=False,
+                          help="Fotoğraf + tepsi tespiti dahil; kapalıyken perspektif adımı atlanır (~10 kat hızlı).")
     if st.button("Simülasyonu çalıştır", type="primary"):
         rng = np.random.default_rng(int(tohum))
         ilerleme = st.progress(0.0, text="Başlıyor...")
-        kayitlar, ornekler = [], []
+        kayitlar, ornekler, tah_tepsi, ger_tepsi = [], [], [], []
         for i in range(int(adet)):
             foto, duz, _, gercek = tepsi_uret(gunun, rng, sablon_renkli, bilgi)
             if tam_hat:
                 tahmin = analiz_et(foto, gunun, knn, grup=grup, menu_kisiti=menu_kisiti, bolme_ipucu=bolme_ipucu,
                                    ay_menusu=ay, bilgi=bilgi, sablon=sablon_gri,
-                                   acik_renkli_siniflar=acik_renkli)["bolmeler"]
+                                   acik_renkli_siniflar=acik_renkli, yolo=yolo)["bolmeler"]
             else:
                 tahmin = hizli_analiz(duz, gunun)
+            tah_tepsi.append({b: {"sinif": t["sinif"], "kalan_yuzde": t["kalan_yuzde"]} for b, t in tahmin.items()})
+            ger_tepsi.append({b: {"sinif": g["sinif"], "kalan_yuzde": g["kalan_yuzde"]}
+                              for b, g in gercek["bolmeler"].items()})
             for b in tahmin:
                 g = gercek["bolmeler"][b]
-                kayitlar.append({"tepsi": i, "bolme": b, "gercek_sinif": g["sinif"], "gercek_kalan": g["kalan_yuzde"],
-                                 "tahmin_sinif": tahmin[b]["sinif"], "tahmin_kalan": tahmin[b]["kalan_yuzde"]})
+                kayitlar.append({"gercek_sinif": g["sinif"], "tahmin_sinif": tahmin[b]["sinif"],
+                                 "knn_sinif": tahmin[b].get("knn_sinif"),
+                                 "gercek_kalan": g["kalan_yuzde"], "tahmin_kalan": tahmin[b]["kalan_yuzde"]})
             if i < 4:
                 ornekler.append(foto)
             ilerleme.progress((i + 1) / adet, text=f"{i + 1}/{adet} tepsi")
-        df = pd.DataFrame(kayitlar)
-        st.session_state["sim_df"] = df
-        st.session_state["sim_ornek"] = ornekler
+        st.session_state.update(sim_df=pd.DataFrame(kayitlar), sim_ornek=ornekler,
+                                sim_tah=tah_tepsi, sim_ger=ger_tepsi)
 
     if "sim_df" in st.session_state:
         df = st.session_state["sim_df"]
-        st.image([rgb(f) for f in st.session_state["sim_ornek"]], width=220, caption=["örnek tepsi"] * len(st.session_state["sim_ornek"]))
-        servis = df[df.gercek_sinif.notna()]
-        dogru = (servis.gercek_sinif == servis.tahmin_sinif).mean()
-        mae = (df.tahmin_kalan - df.gercek_kalan).abs().mean()
+        st.image([rgb(f) for f in st.session_state["sim_ornek"]], width=220)
+        servis = int(sim_servis) or None
+        a_tah = gunluk_analiz(st.session_state["sim_tah"], gunun, servis, adlar=adlar)
+        a_ger = gunluk_analiz(st.session_state["sim_ger"], gunun, servis, adlar=adlar)
+        dolu = df[df.gercek_sinif.notna() & df.tahmin_sinif.notna()]
         m1, m2, m3 = st.columns(3)
-        m1.metric("Tepsi", int(df.tepsi.nunique()))
-        m2.metric("Tanıma doğruluğu", f"%{100 * dogru:.1f}")
-        m3.metric("Kalan oran hatası (MAE)", f"{mae:.1f} puan")
-
-        def ozet(sinif_sutunu, kalan_sutunu):
-            t = df[df[sinif_sutunu].notna()].groupby(sinif_sutunu)[kalan_sutunu]
-            return pd.DataFrame({"Çöpe giden porsiyon": t.sum() / 100, "Porsiyon başına %": t.mean()})
-        tah, ger = ozet("tahmin_sinif", "tahmin_kalan"), ozet("gercek_sinif", "gercek_kalan")
-        tablo = tah.join(ger, lsuffix=" (tahmin)", rsuffix=" (gerçek)", how="outer").fillna(0)
-        tablo.index = [adlar.get(s, s) for s in tablo.index]
-        tablo = tablo.sort_values("Çöpe giden porsiyon (tahmin)", ascending=False)
-        st.subheader("En çok çöpe giden yemek")
-        g1, g2 = st.columns(2)
-        g1.caption("Mutlak miktar (porsiyon)")
-        g1.bar_chart(tablo[["Çöpe giden porsiyon (tahmin)", "Çöpe giden porsiyon (gerçek)"]], stack=False)
-        g2.caption("Servis edilen porsiyon başına kalan (%)")
-        g2.bar_chart(tablo[["Porsiyon başına % (tahmin)", "Porsiyon başına % (gerçek)"]], stack=False)
-        st.dataframe(tablo.round(1))
-
-
-# --------------------------------------------------------------------------
-# 3) Günlük israf grafiği (kaydedilmiş gerçek fotoğraf sonuçları)
-# --------------------------------------------------------------------------
-with sekme_grafik:
-    satirlar = menu_mod.israf_ozeti(baglanti, tarih)
-    if not satirlar:
-        st.info(f"{tarih} için kayıtlı sonuç yok. Tahmin ekranında bir fotoğrafı analiz edip "
-                "'Sonucu kaydet'e basın.")
-    else:
-        df = pd.DataFrame(satirlar, columns=["sinif", "Tepsi", "Çöpe giden porsiyon", "Porsiyon başına %"])
-        df["Yemek"] = [adlar.get(s, s) for s in df.sinif]
-        df = df.set_index("Yemek").drop(columns="sinif")
-        st.subheader(f"{tarih} israf sıralaması ({int(df['Tepsi'].max())} tepsiye kadar)")
-        h1, h2 = st.columns(2)
-        h1.caption("Mutlak miktar (porsiyon)")
-        h1.bar_chart(df["Çöpe giden porsiyon"])
-        h2.caption("Servis edilen porsiyon başına kalan (%)")
-        h2.bar_chart(df["Porsiyon başına %"])
-        st.dataframe(df.round(2))
+        m1.metric(f"Tanıma doğruluğu ({yontem})", f"%{100 * (dolu.gercek_sinif == dolu.tahmin_sinif).mean():.1f}")
+        if yolo is not None:
+            m2.metric("k-NN doğruluğu (kıyas)", f"%{100 * (dolu.gercek_sinif == dolu.knn_sinif).mean():.1f}")
+        m3.metric("Kalan oran hatası (MAE)", f"{(df.tahmin_kalan - df.gercek_kalan).abs().mean():.1f} puan")
+        st.subheader("Günlük analiz (tahmin)")
+        analiz_goster(a_tah)
+        st.subheader("Tahmin ile gerçek")
+        gercek_y = {y["sinif"]: y for y in a_ger["yemekler"]}
+        st.dataframe(pd.DataFrame([{
+            "Yemek": y["ad"],
+            "Kalan % (tahmin)": y["ortalama_kalan_yuzde"],
+            "Kalan % (gerçek)": gercek_y[y["sinif"]]["ortalama_kalan_yuzde"],
+            "Çöpe giden kg (tahmin)": y["cope_giden_kg"],
+            "Çöpe giden kg (gerçek)": gercek_y[y["sinif"]]["cope_giden_kg"],
+        } for y in a_tah["yemekler"]]), hide_index=True)
+        if st.button("Simülasyon tepsilerini bu güne kaydet (Günlük analiz sekmesinde görünür)"):
+            for t in st.session_state["sim_tah"]:
+                menu_mod.sonuc_kaydet(baglanti, tarih, "simulasyon", t)
+            st.success(f"{len(st.session_state['sim_tah'])} tepsi {tarih} tarihine kaydedildi.")
 
 
 # --------------------------------------------------------------------------
@@ -288,7 +374,7 @@ with sekme_alg:
             "Uyum %": round(s["uyum_yuzde"], 3), "En büyük fark": s["en_buyuk_fark"],
             "Bizim (ms)": round(s["bizim_ms"], 1), "Kütüphane (ms)": round(s["kutuphane_ms"], 1),
             "Not": s.get("not", "")} for s in satirlar]), hide_index=True)
-        for ad, (bizim, kutuphane) in gorseller.items():
+        for ad_, (bizim, kutuphane) in gorseller.items():
             b1, b2 = st.columns(2)
-            b1.image(rgb(bizim), caption=f"{ad} — bizim")
-            b2.image(rgb(kutuphane), caption=f"{ad} — kütüphane")
+            b1.image(rgb(bizim), caption=f"{ad_} — bizim")
+            b2.image(rgb(kutuphane), caption=f"{ad_} — kütüphane")

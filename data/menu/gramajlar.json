@@ -1,0 +1,20 @@
+{
+  "aciklama": "Porsiyon gramajları (g). VARSAYILAN değerlerdir; yemekhaneden gerçek gramajlar alınınca güncellenmeli. Önce yemeğe göre, yoksa kategoriye göre değer kullanılır.",
+  "kaynak": "varsayilan",
+  "kategoriler": {
+    "corba": 250,
+    "ana": 200,
+    "yan": 150,
+    "ek": 120
+  },
+  "yemekler": {
+    "yogurt": 150,
+    "haydari": 100,
+    "salata": 100,
+    "tursu": 60,
+    "meyve": 150,
+    "sutlac": 150,
+    "puding": 120,
+    "kemalpasa_tatlisi": 100
+  }
+}

@@ -1,0 +1,5 @@
+# Yalnızca YOLO modelini eğitecek bilgisayar için (PyTorch indirir).
+# Uygulamayı çalıştırmak için gerekmez; eğitilmiş model onnxruntime ile çalışır.
+ultralytics
+onnx
+onnxslim

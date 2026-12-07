@@ -13,13 +13,14 @@ from dataclasses import dataclass, field
 import cv2
 import numpy as np
 
-from src.classify import KNN, ana_bolmeleri_ayir, izinli_siniflar
+from src.classify import KNN, ana_bolmeleri_ayir, eksik_ana_yemegi_tamamla, izinli_siniflar
 from src.features import oznitelik_vektoru, renk_istatistikleri
 from src.preprocess import on_isle, yeniden_boyutlandir
 from src.segment import duvar_maskesi, kalan_oranlari, yemek_segmentasyonu
 from src.simulate import porsiyon_maskesi, prosedurel_doku, referans_gorselleri
 from src.tray_detect import otomatik_duzelt
 from src.tray_template import bolme_maskeleri, bolmeleri_yukle, sablonu_yukle, tepsiyi_duzelt
+from src.yolo import menuyle_karsilastir, yemek_kirpimi
 
 
 # --------------------------------------------------------------------------
@@ -82,11 +83,83 @@ def siniflandirici_hazirla(siniflar, grup="renk+doku", k=5, **kw):
 
 
 # --------------------------------------------------------------------------
+# Bölmelerdeki yemekleri tanıma
+# --------------------------------------------------------------------------
+BOS_BOLME_PIKSEL = 200   # bundan az yemek pikseli olan bölme boş sayılır
+
+
+def bolmeleri_tani(wb_bgr, maskeler, izinli, knn, grup="renk+doku", yolo=None):
+    """Her bölmedeki yemeği tanır.
+
+    wb_bgr: beyaz dengeli, düzeltilmiş tepsi görüntüsü
+    maskeler: {bolme: yemek maskesi}; izinli: {bolme: aday yemekler veya None}
+
+    YOLO varsa: kırpım -> YOLO olasılıkları -> menüyle karşılaştırma. YOLO
+    menüdeki yemekleri tanımıyorsa (model_bilmiyor) k-NN'e dönülür.
+    k-NN sonucu her durumda "knn_sinif" olarak kaydedilir (yöntem karşılaştırması).
+
+    Dönüş: {bolme: {"sinif", "guven", "yontem", "menu_durumu", "yolo_tahmin",
+                    "yolo_guven", "knn_sinif", "oylar"}}
+    """
+    sonuc, oylar = {}, {}
+    for bolme, maske in maskeler.items():
+        t = {"sinif": None, "guven": None, "yontem": None, "menu_durumu": "bos",
+             "yolo_tahmin": None, "yolo_guven": None, "knn_sinif": None}
+        if (maske > 0).sum() < BOS_BOLME_PIKSEL:
+            # Bölme boş: yemek tanınamaz. Bölmeye tek bir yemek uyuyorsa onu yaz.
+            adaylar = sorted(izinli[bolme] or [])
+            t["sinif"] = adaylar[0] if len(adaylar) == 1 else None
+            t["yontem"] = "menu" if t["sinif"] else None
+            sonuc[bolme], oylar[bolme] = t, {}
+            continue
+
+        # k-NN (her zaman; YOLO yoksa ana yöntem, varsa karşılaştırma).
+        # Öznitelikler CLAHE'siz (yalnızca beyaz dengeli) görüntüden alınır;
+        # CLAHE yerel kontrastı değiştirdiği için renk ve doku histogramlarını bozar.
+        v = oznitelik_vektoru(wb_bgr, maske, grup)
+        knn_oylar = knn.oylar(v, izinli[bolme])
+        t["knn_sinif"] = knn.predict([v], izinli[bolme])[0]
+
+        yolo_sonuc = None
+        if yolo is not None:
+            kirpim = yemek_kirpimi(wb_bgr, maske)
+            if kirpim is not None:
+                yolo_sonuc = menuyle_karsilastir(yolo.olasiliklar(kirpim), izinli[bolme])
+        if yolo_sonuc and yolo_sonuc["menu_durumu"] != "model_bilmiyor":
+            t.update(sinif=yolo_sonuc["sinif"], guven=yolo_sonuc["guven"], yontem="yolo",
+                     menu_durumu=yolo_sonuc["menu_durumu"], yolo_tahmin=yolo_sonuc["yolo_tahmin"],
+                     yolo_guven=yolo_sonuc["yolo_guven"])
+            oylar[bolme] = yolo_sonuc["adaylar"] or {yolo_sonuc["sinif"]: yolo_sonuc["guven"]}
+        else:
+            t.update(sinif=t["knn_sinif"], yontem="knn",
+                     guven=round(float(knn_oylar.get(t["knn_sinif"], 0.0)), 2) if t["knn_sinif"] else None,
+                     menu_durumu=yolo_sonuc["menu_durumu"] if yolo_sonuc else
+                     ("knn" if izinli[bolme] is not None else "kisitsiz"))
+            if yolo_sonuc:
+                t.update(yolo_tahmin=yolo_sonuc["yolo_tahmin"], yolo_guven=yolo_sonuc["yolo_guven"])
+            oylar[bolme] = knn_oylar
+        sonuc[bolme] = t
+
+    tahminler = {b: t["sinif"] for b, t in sonuc.items()}
+    ana_bolmeleri_ayir(tahminler, oylar, izinli)
+    eksik_ana_yemegi_tamamla(tahminler, izinli)
+    for b, s in tahminler.items():
+        if s != sonuc[b]["sinif"]:
+            sonuc[b]["sinif"] = s
+            sonuc[b]["guven"] = round(float(oylar[b].get(s, 0.0)), 2) if oylar[b] else None
+            if sonuc[b]["yontem"] is None:
+                sonuc[b]["yontem"] = "menu"
+    for b in sonuc:
+        sonuc[b]["oylar"] = oylar[b]
+    return sonuc
+
+
+# --------------------------------------------------------------------------
 # Tahmin
 # --------------------------------------------------------------------------
 def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
               menu_kisiti=True, bolme_ipucu=True, ay_menusu=None, bilgi=None, sablon=None,
-              acik_renkli_siniflar=()):
+              acik_renkli_siniflar=(), yolo=None):
     """Bir tepsi fotoğrafını analiz eder.
 
     goruntu: BGR fotoğraf
@@ -97,6 +170,8 @@ def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
     menu_kisiti / bolme_ipucu: deneyler için kısıtları kapatmaya yarar.
     ay_menusu: menü kısıtı kapalıyken kullanılacak tüm ayın yemekleri (sinif, kategori).
     acik_renkli_siniflar: beyaza yakın yemekler (ReferansKumesi.acik_renkliler()).
+    yolo: YoloSiniflandirici veya None. Verilirse tanımanın ana yöntemi YOLO'dur,
+          k-NN her bölmede karşılaştırma olarak da hesaplanır.
 
     Dönüş: sözlük — "bolmeler" (bölme başına sonuç) ve "ara" (ara adım görüntüleri)
     """
@@ -126,31 +201,14 @@ def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
     seg = yemek_segmentasyonu(on_adimlar["beyaz_dengesi"], bilgi, acik_renkli=acik)
     ara["uzaklik"] = seg["uzaklik"]
     ara["maskeler"] = seg["maskeler"]
-    tahminler, oylar = {}, {}
-    for bolme, maske in seg["maskeler"].items():
-        if (maske > 0).sum() < 200:
-            # Bölme boş: yemek tanınamaz. Bölmeye tek bir yemek uyuyorsa onu yaz.
-            adaylar = sorted(izinli[bolme] or [])
-            tahminler[bolme] = adaylar[0] if len(adaylar) == 1 else None
-            oylar[bolme] = {}
-            continue
-        # Öznitelikler CLAHE'siz (yalnızca beyaz dengeli) görüntüden alınır;
-        # CLAHE yerel kontrastı değiştirdiği için renk ve doku histogramlarını bozar.
-        v = oznitelik_vektoru(on_adimlar["beyaz_dengesi"], maske, grup)
-        oylar[bolme] = knn.oylar(v, izinli[bolme])
-        tahminler[bolme] = knn.predict([v], izinli[bolme])[0]
-    ana_bolmeleri_ayir(tahminler, oylar, izinli)
+    tanima = bolmeleri_tani(on_adimlar["beyaz_dengesi"], seg["maskeler"], izinli, knn, grup, yolo)
 
-    yemekler = {b: s for b, s in tahminler.items() if s}
+    yemekler = {b: t["sinif"] for b, t in tanima.items() if t["sinif"]}
     oranlar = kalan_oranlari(seg["maskeler"], bilgi, yemekler=yemekler)
     sonuc = {}
-    for bolme in seg["maskeler"]:
-        sonuc[bolme] = {
-            "sinif": tahminler[bolme],
-            "guven": round(float(oylar[bolme].get(tahminler[bolme], 0.0)), 2) if tahminler[bolme] else None,
-            "oylar": oylar[bolme],
-            "kalan_yuzde": round(oranlar[bolme]["kalan_yuzde"], 1),
-            "yemek_piksel": oranlar[bolme]["yemek_piksel"],
-            "esik": round(seg["esikler"][bolme], 2),
-        }
+    for bolme, t in tanima.items():
+        sonuc[bolme] = {**t,
+                        "kalan_yuzde": round(oranlar[bolme]["kalan_yuzde"], 1),
+                        "yemek_piksel": oranlar[bolme]["yemek_piksel"],
+                        "esik": round(seg["esikler"][bolme], 2)}
     return {"bolmeler": sonuc, "tespit": tespit, "ara": ara, "homografi": M, "olcek": olcek}

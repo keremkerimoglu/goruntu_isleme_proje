@@ -18,3 +18,8 @@ data/referans/*/test/
 
 # macOS
 .DS_Store
+
+# YOLO eğitim çıktıları (model dosyası models/ altında tutulur)
+data/yolo_veri/
+runs/
+*.pt

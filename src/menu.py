@@ -123,7 +123,12 @@ CREATE TABLE IF NOT EXISTS sonuclar (
     bolme       TEXT NOT NULL,
     sinif       TEXT,
     kalan_yuzde REAL,
-    guven       REAL
+    guven       REAL,
+    tepsi       INTEGER         -- aynı tepsinin bölmeleri aynı numarayı taşır
+);
+CREATE TABLE IF NOT EXISTS gun_bilgisi (
+    tarih         TEXT PRIMARY KEY,
+    servis_sayisi INTEGER        -- elle girilen servis (kişi) sayısı; boşsa tepsi sayısı kullanılır
 );
 """
 
@@ -133,6 +138,11 @@ def baglan(yol=VERITABANI):
     yol.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(yol)
     db.executescript(SEMA)
+    # Eski veritabanlarında "tepsi" sütunu yoksa ekle
+    sutunlar = {r[1] for r in db.execute("PRAGMA table_info(sonuclar)")}
+    if "tepsi" not in sutunlar:
+        db.execute("ALTER TABLE sonuclar ADD COLUMN tepsi INTEGER")
+        db.commit()
     return db
 
 
@@ -189,29 +199,49 @@ def sinif_adlari(db):
 
 
 def sonuc_kaydet(db, tarih, kaynak, bolme_sonuclari):
-    """bolme_sonuclari: {bolme: {"sinif", "kalan_yuzde", "guven"}}"""
+    """Bir tepsinin sonuçlarını kaydeder. Dönüş: tepsi numarası.
+
+    bolme_sonuclari: {bolme: {"sinif", "kalan_yuzde", "guven"}}
+    """
     zaman = datetime.now().isoformat(timespec="seconds")
+    tepsi = (db.execute("SELECT MAX(tepsi) FROM sonuclar").fetchone()[0] or 0) + 1
     for bolme, s in bolme_sonuclari.items():
-        db.execute("INSERT INTO sonuclar (zaman, tarih, kaynak, bolme, sinif, kalan_yuzde, guven) "
-                   "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                   (zaman, str(tarih), kaynak, bolme, s.get("sinif"), s.get("kalan_yuzde"), s.get("guven")))
+        db.execute("INSERT INTO sonuclar (zaman, tarih, kaynak, bolme, sinif, kalan_yuzde, guven, tepsi) "
+                   "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                   (zaman, str(tarih), kaynak, bolme, s.get("sinif"), s.get("kalan_yuzde"), s.get("guven"), tepsi))
+    db.commit()
+    return tepsi
+
+
+def gunun_tepsileri(db, tarih):
+    """Bir güne kaydedilmiş tepsiler: [{bolme: {"sinif", "kalan_yuzde"}}, ...]
+
+    Eski kayıtlarda tepsi numarası yoksa aynı zaman ve kaynağa sahip satırlar
+    bir tepsi sayılır.
+    """
+    q = """SELECT COALESCE(CAST(tepsi AS TEXT), zaman || '|' || COALESCE(kaynak, '')), bolme, sinif, kalan_yuzde
+           FROM sonuclar WHERE tarih = ? ORDER BY id"""
+    tepsiler = {}
+    for anahtar, bolme, sinif, kalan in db.execute(q, (str(tarih),)):
+        tepsiler.setdefault(anahtar, {})[bolme] = {"sinif": sinif, "kalan_yuzde": kalan or 0.0}
+    return list(tepsiler.values())
+
+
+def gunun_sonuclarini_sil(db, tarih):
+    db.execute("DELETE FROM sonuclar WHERE tarih = ?", (str(tarih),))
     db.commit()
 
 
-def israf_ozeti(db, tarih, kaynak_haric=None):
-    """Bir günün yemek bazında israf özeti.
+def servis_sayisi_oku(db, tarih):
+    r = db.execute("SELECT servis_sayisi FROM gun_bilgisi WHERE tarih = ?", (str(tarih),)).fetchone()
+    return r[0] if r else None
 
-    Dönüş: [(sinif, tepsi_sayisi, toplam_kalan_porsiyon, ortalama_kalan_yuzde), ...]
-    toplam_kalan_porsiyon: kalan yüzdelerin toplamı / 100 (kaç porsiyonluk yemek çöpe gitti)
-    """
-    q = """SELECT sinif, COUNT(*), SUM(kalan_yuzde) / 100.0, AVG(kalan_yuzde)
-           FROM sonuclar WHERE tarih = ? AND sinif IS NOT NULL"""
-    params = [str(tarih)]
-    if kaynak_haric:
-        q += " AND kaynak != ?"
-        params.append(kaynak_haric)
-    q += " GROUP BY sinif ORDER BY 3 DESC"
-    return db.execute(q, params).fetchall()
+
+def servis_sayisi_yaz(db, tarih, sayi):
+    """sayi=None: elle girilen değeri siler (tepsi sayısı kullanılır)."""
+    db.execute("INSERT INTO gun_bilgisi (tarih, servis_sayisi) VALUES (?, ?) "
+               "ON CONFLICT(tarih) DO UPDATE SET servis_sayisi = excluded.servis_sayisi", (str(tarih), sayi))
+    db.commit()
 
 
 def main(argv=None):

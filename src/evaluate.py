@@ -28,19 +28,24 @@ import numpy as np
 from src import menu as menu_mod
 from src.classify import ana_bolmeleri_ayir, izinli_siniflar
 from src.features import GRUPLAR, oznitelik_vektoru
-from src.pipeline import analiz_et, siniflandirici_hazirla
+from src.pipeline import BOS_BOLME_PIKSEL, analiz_et, siniflandirici_hazirla
 from src.tray_template import KOK, bolmeleri_yukle, sablonu_yukle
+from src.yolo import menuyle_karsilastir, model_yukle, yemek_kirpimi
 
 DENEYLER = [
-    # (ad, menü kısıtı, bölme ipucu, öznitelik grubu)
-    ("Tam sistem (menü + bölme, renk+doku)", True, True, "renk+doku"),
-    ("Menü kısıtı yok (tüm ay)", False, True, "renk+doku"),
-    ("Menü kısıtı yok, bölme ipucu yok", False, False, "renk+doku"),
-    ("Menü var, bölme ipucu yok", True, False, "renk+doku"),
-    ("Yalnızca renk", True, True, "renk"),
-    ("Yalnızca doku", True, True, "doku"),
-    ("Tüm ay, yalnızca renk", False, False, "renk"),
-    ("Tüm ay, yalnızca doku", False, False, "doku"),
+    # (ad, menü kısıtı, bölme ipucu, öznitelik grubu, yöntem)
+    # menü kısıtı None: hiçbir kısıt yok (YOLO'nun eğitildiği tüm sınıflar)
+    ("k-NN: tam sistem (menü + bölme, renk+doku)", True, True, "renk+doku", "knn"),
+    ("k-NN: menü kısıtı yok (tüm ay)", False, True, "renk+doku", "knn"),
+    ("k-NN: menü kısıtı yok, bölme ipucu yok", False, False, "renk+doku", "knn"),
+    ("k-NN: menü var, bölme ipucu yok", True, False, "renk+doku", "knn"),
+    ("k-NN: yalnızca renk", True, True, "renk", "knn"),
+    ("k-NN: yalnızca doku", True, True, "doku", "knn"),
+    ("k-NN: tüm ay, yalnızca renk", False, False, "renk", "knn"),
+    ("k-NN: tüm ay, yalnızca doku", False, False, "doku", "knn"),
+    ("YOLO: menü + bölme", True, True, None, "yolo"),
+    ("YOLO: menü kısıtı yok (tüm ay)", False, True, None, "yolo"),
+    ("YOLO: ham tahmin (hiç kısıt yok)", None, None, None, "yolo"),
 ]
 
 
@@ -108,6 +113,8 @@ def degerlendir(klasor, cikti=None, sinir=None, k=5, ilerleme=True):
     for grup in GRUPLAR:
         knnler[grup], ref = siniflandirici_hazirla(ay_siniflari, grup=grup, k=k)
     kaynaklar, acik_renkli = ref.kaynak, ref.acik_renkliler()
+    yolo = model_yukle()
+    deneyler = [d for d in DENEYLER if d[4] == "knn" or yolo is not None]
 
     dosyalar = sorted(p for p in klasor.glob("*.jpg"))[:sinir]
     kayitlar = []
@@ -121,7 +128,7 @@ def degerlendir(klasor, cikti=None, sinir=None, k=5, ilerleme=True):
         t = time.time()
         try:
             r = analiz_et(goruntu, gunun, knnler["renk+doku"], bilgi=bilgi, sablon=sablon,
-                          ay_menusu=ay, acik_renkli_siniflar=acik_renkli)
+                          ay_menusu=ay, acik_renkli_siniflar=acik_renkli, yolo=yolo)
         except ValueError as e:      # tepsi bulunamadı
             kayitlar.append({"dosya": yol.name, "hata": str(e)})
             continue
@@ -141,15 +148,22 @@ def degerlendir(klasor, cikti=None, sinir=None, k=5, ilerleme=True):
             b["iou"] = iou(maske, gercek_maske & _bolme_maskesi(bilgi, bolme))
             # Deneyler: aynı segmentasyon üzerinde farklı sınıflandırma ayarları
             b["deneyler"] = {}
-            if g["sinif"] is not None and (maske > 0).sum() >= 200:
-                for ad, menu_k, ipucu, grup in DENEYLER:
-                    v = oznitelik_vektoru(wb, maske, grup)
-                    izinli = izinli_siniflar(bolme, gunun if menu_k else ay, ipucu)
-                    b["deneyler"][ad] = {"tahmin": knnler[grup].predict([v], izinli)[0],
-                                         "oylar": knnler[grup].oylar(v, izinli), "izinli": sorted(izinli or [])}
+            if g["sinif"] is not None and (maske > 0).sum() >= BOS_BOLME_PIKSEL:
+                kirpim = yemek_kirpimi(wb, maske) if yolo is not None else None
+                olasilik = yolo.olasiliklar(kirpim) if kirpim is not None else None
+                for ad, menu_k, ipucu, grup, yontem in deneyler:
+                    izinli = None if menu_k is None else izinli_siniflar(bolme, gunun if menu_k else ay, ipucu)
+                    if yontem == "knn":
+                        v = oznitelik_vektoru(wb, maske, grup)
+                        b["deneyler"][ad] = {"tahmin": knnler[grup].predict([v], izinli)[0],
+                                             "oylar": knnler[grup].oylar(v, izinli), "izinli": sorted(izinli or [])}
+                    elif olasilik is not None:
+                        m = menuyle_karsilastir(olasilik, izinli)
+                        b["deneyler"][ad] = {"tahmin": m["sinif"], "oylar": m["adaylar"] or {m["sinif"]: 1.0},
+                                             "izinli": sorted(izinli or []), "menu_durumu": m["menu_durumu"]}
             kayit["bolmeler"][bolme] = b
         # Ana bölme ayrıştırması deneylerde de uygulanır
-        for ad, *_ in DENEYLER:
+        for ad, *_ in deneyler:
             t_ = {bl: v["deneyler"][ad]["tahmin"] for bl, v in kayit["bolmeler"].items() if ad in v["deneyler"]}
             o_ = {bl: v["deneyler"][ad]["oylar"] for bl, v in kayit["bolmeler"].items() if ad in v["deneyler"]}
             i_ = {bl: v["deneyler"][ad]["izinli"] for bl, v in kayit["bolmeler"].items() if ad in v["deneyler"]}
@@ -166,6 +180,13 @@ def degerlendir(klasor, cikti=None, sinir=None, k=5, ilerleme=True):
 
     ozet = ozetle(kayitlar, adlar, cikti)
     ozet["referans_kaynaklari"] = kaynaklar
+    ozet["hat_yontemi"] = "YOLO" if yolo is not None else "k-NN"
+    if yolo is not None:
+        ozet["yolo_model"] = {"siniflar": yolo.siniflar, **{k_: v for k_, v in yolo.bilgi.items() if k_ != "veri"}}
+        durumlar = [v["deneyler"]["YOLO: menü + bölme"].get("menu_durumu")
+                    for k_ in kayitlar if "hata" not in k_ for v in k_["bolmeler"].values()
+                    if "YOLO: menü + bölme" in v["deneyler"]]
+        ozet["yolo_menude_yok_orani"] = float(np.mean([d == "menude_yok" for d in durumlar])) if durumlar else None
     (cikti / "sonuclar.json").write_text(json.dumps({"ozet": ozet, "kayitlar": kayitlar}, ensure_ascii=False,
                                                     indent=1, default=str), encoding="utf-8")
     (cikti / "rapor.md").write_text(rapor_md(ozet, adlar), encoding="utf-8")
@@ -213,6 +234,7 @@ def ozetle(kayitlar, adlar, cikti):
     tanima = [(v["gercek_sinif"], v["tahmin_sinif"]) for _, _, v in bolmeler
               if v["gercek_sinif"] and v["deneyler"]]
     ozet["tanima_ornek_sayisi"] = len(tanima)
+    ozet["hat_dogrulugu"] = float(np.mean([g == t for g, t in tanima])) if tanima else None
     ozet["deneyler"] = {}
     for ad, *_ in DENEYLER:
         ciftler = [(v["gercek_sinif"], v["deneyler"][ad]["tahmin"]) for _, _, v in bolmeler
@@ -225,8 +247,7 @@ def ozetle(kayitlar, adlar, cikti):
         M = karisiklik_matrisi([g for g, _ in ciftler], [t for _, t in ciftler], siniflar)
         dosya_adi = "karisiklik_" + "".join(c if c.isalnum() else "_" for c in ad.lower())[:40] + ".png"
         karisiklik_ciz(M, siniflar, adlar, cikti / dosya_adi, f"{ad}\ndoğruluk %{100 * dogru:.1f}")
-        if ad == DENEYLER[0][0]:
-            ozet["karisiklik_matrisi"] = {"siniflar": siniflar, "matris": M.tolist()}
+        ozet.setdefault("karisiklik_matrisleri", {})[ad] = {"siniflar": siniflar, "matris": M.tolist()}
     return ozet
 
 
@@ -244,7 +265,8 @@ def rapor_md(ozet, adlar):
           f"| Tepsi tespiti | Ortalama / medyan köşe hatası | {ozet['ortalama_kose_hatasi_px']:.1f} / "
           f"{ozet['medyan_kose_hatasi_px']:.1f} px |",
           f"| Yemek segmentasyonu | Ortalama IoU | {ozet['ortalama_iou']:.3f} |",
-          f"| Yemek tanıma | Doğruluk (tam sistem) | %{100 * ozet['deneyler'].get(DENEYLER[0][0], 0):.1f} |",
+          f"| Yemek tanıma | Doğruluk (hat çıktısı, {ozet.get('hat_yontemi', 'k-NN')}) | "
+          f"%{100 * (ozet.get('hat_dogrulugu') or 0):.1f} |",
           f"| Kalan oran | Ortalama mutlak hata | {ozet['kalan_mae']:.1f} puan |",
           f"| Süre | Görüntü başına | {ozet['ortalama_sure_sn']:.1f} sn |", ""]
     s += ["## Bölme bazında", "", "| Bölme | IoU | Kalan oran MAE |", "|---|---|---|"]
@@ -256,6 +278,11 @@ def rapor_md(ozet, adlar):
     s += ["", "## Deneyler (yemek tanıma doğruluğu)", "", "| Deney | Doğruluk |", "|---|---|"]
     for ad, d in ozet["deneyler"].items():
         s.append(f"| {ad} | %{100 * d:.1f} |")
+    if ozet.get("yolo_menude_yok_orani") is not None:
+        s += ["", f"YOLO'nun ham tahmininin günün menüsünde olmadığı (menüden düzeltilen) bölmeler: "
+                  f"%{100 * ozet['yolo_menude_yok_orani']:.1f}"]
+    elif ozet.get("hat_yontemi") == "k-NN":
+        s += ["", "YOLO modeli bulunamadı (models/yemek_yolo_cls.onnx); yalnızca k-NN deneyleri çalıştı."]
     s.append("")
     return "\n".join(s)
 
