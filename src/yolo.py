@@ -4,13 +4,19 @@ Akış (her bölme için):
   1. Segmentasyonun bulduğu yemek bölgesi kırpılır (yemek_kirpimi).
   2. YOLO sınıflandırma modeli kırpımın hangi yemek olduğunu, eğitildiği TÜM
      yemekler arasında olasılıklarla söyler.
-  3. Menüyle karşılaştırma (menuyle_karsilastir):
-       - YOLO'nun ilk tahmini günün menüsünde (ve bölmeye uygun) ise: "dogrulandi".
-       - Değilse: menüdeki adaylar arasında YOLO'nun en yüksek olasılık verdiği
-         yemek seçilir ve sonuç "menude_yok" olarak işaretlenir (YOLO'nun asıl
-         tahmini de raporlanır).
-       - Model menüdeki yemeklerin hiçbirini tanımıyorsa: "model_bilmiyor";
-         hat bu durumda k-NN'e döner.
+  3. Menüyle karşılaştırma (menuyle_karsilastir). Varsayılan: menü yalnızca uyarıdır.
+       - Kısıt yokken (izinli=None; uygulamanın varsayılanı) YOLO'nun ilk tahmini
+         kabul edilir. Günün menüsü verilmişse tahmin menüdeyse "dogrulandi",
+         değilse "menude_yok_uyari" olur: tahmin değiştirilmez, menüdeki en olası
+         yemek "menu_onerisi" olarak raporlanır. Okulun menüsü yanlış olabilir
+         (10 Aralık: menüde ıspanak, tepside taze fasulye).
+       - Menü kısıtı açıkken (izinli verilir; son çare ve deneyler için):
+           - İlk tahmin günün menüsünde (ve bölmeye uygun) ise: "dogrulandi".
+           - Değilse: menüdeki adaylar arasında YOLO'nun en yüksek olasılık verdiği
+             yemek seçilir ve sonuç "menude_yok" olarak işaretlenir (YOLO'nun asıl
+             tahmini de raporlanır).
+           - Model menüdeki yemeklerin hiçbirini tanımıyorsa: "model_bilmiyor";
+             hat bu durumda k-NN'e döner.
 
 Model: ultralytics YOLO sınıflandırma modeli (ör. yolo11n-cls), ONNX olarak
 dışa aktarılmış hali (models/yemek_yolo_cls.onnx). Eğitim: tools/yolo_egit.py.
@@ -31,11 +37,57 @@ import numpy as np
 from src.tray_template import KOK
 
 MODEL_YOLU = KOK / "models" / "yemek_yolo_cls.onnx"
+# Boş bölme sınıfı: yemek yok ya da yalnızca yemek dışı nesne (peçete, bardak, paket).
+# Bu sınıfı bilen bir model, bölütme yemek bulamadığında bölmenin tamamına bakıp
+# "boş mu, yoksa bölütmenin kaçırdığı bir yemek mi (ör. yoğurt kalıntısı)" kararını verir.
+BOS_SINIF = "bos_bolme"
+EN_AZ_YEMEK_PIKSELI = 200                  # bundan az maske pikseli: bölütme yemek bulamadı
 
 
 # --------------------------------------------------------------------------
 # Kırpım ve ön işleme
 # --------------------------------------------------------------------------
+def bolme_kirpimi(wb, bilgi, bolme):
+    """Bölmenin tamamı (şablondaki kutusu)."""
+    x0, y0, x1, y1 = bilgi["bolmeler"][bolme]["kutu"]
+    return wb[y0:y1, x0:x1]
+
+
+def bolme_tahmini(model, wb, maske, bolme_goruntusu):
+    """Bir bölme için YOLO kararı.
+
+    - Model boş bölme sınıfını biliyorsa önce bölmenin tamamına bakılır: en olası sınıf BOS_SINIF ise
+      bölme boştur (kaynak "bolme"), bölütme bir şey bulmuş olsa da (çelikte parlama, peçete, bardak).
+      Boş sınıfı yalnızca bölmenin tamamından kırpımlarla eğitildiği için "boş mu?" sorusu da bölmenin
+      tamamına sorulur; küçük bir parlama kırpımına sorulursa model onu bir yemeğe benzetir.
+    - Boş değilse ve bölütme yemek bulduysa yemek kırpımı sınıflandırılır (kaynak "maske"); model
+      kırpıma da boş derse (kırpım yalnızca çelik ve parlamaysa) bölme yine boştur.
+    - Bölütme bulamadıysa bölmenin tamamının sınıflandırması kullanılır (kaynak "bolme"):
+      bölütmenin kaçırdığı yemek (çelikteki yoğurt kalıntısı) böyle bulunur.
+    Boş bölme sınıfını bilmeyen eski modellerde davranış eskisi gibidir: yemek kırpımı, yemek yoksa boş.
+
+    Dönüş: {"olasiliklar": {yemek: p} (BOS_SINIF çıkarılmış) veya None, "kaynak": "maske" | "bolme" | None,
+            "bos": bool, "bos_olasiligi": float veya None (bölmenin tamamına göre)}
+    """
+    kirpim = yemek_kirpimi(wb, maske) if (np.asarray(maske) > 0).sum() >= EN_AZ_YEMEK_PIKSELI else None
+    tam = None
+    if BOS_SINIF in model.siniflar:
+        tam = model.olasiliklar(bolme_goruntusu)
+        bos_olasiligi = round(float(tam[BOS_SINIF]), 3)
+        if max(tam, key=tam.get) == BOS_SINIF:
+            return {"olasiliklar": None, "kaynak": "bolme", "bos": True, "bos_olasiligi": bos_olasiligi}
+    if kirpim is not None:
+        olasilik, kaynak = model.olasiliklar(kirpim), "maske"
+    elif tam is not None:
+        olasilik, kaynak = tam, "bolme"
+    else:
+        return {"olasiliklar": None, "kaynak": None, "bos": True, "bos_olasiligi": None}
+    bos = tam is not None and max(olasilik, key=olasilik.get) == BOS_SINIF
+    yemekler = {s: p for s, p in olasilik.items() if s != BOS_SINIF}
+    return {"olasiliklar": None if bos else yemekler, "kaynak": kaynak, "bos": bos,
+            "bos_olasiligi": bos_olasiligi if tam is not None else None}
+
+
 def yemek_kirpimi(bgr, maske, pay=0.08, min_kenar=32):
     """Yemek maskesinin çevreleyen kutusunu (kenarlarından %pay genişletilmiş) kırpar.
 
@@ -128,25 +180,39 @@ def model_yukle(yol=MODEL_YOLU):
 # --------------------------------------------------------------------------
 # Menüyle karşılaştırma
 # --------------------------------------------------------------------------
-def menuyle_karsilastir(olasiliklar, izinli):
+def menuyle_karsilastir(olasiliklar, izinli, gunun=None):
     """YOLO'nun tahminini günün menüsüyle (ve bölme kategorisiyle) karşılaştırır.
 
     olasiliklar: {sinif: p} (tüm sınıflar)
     izinli: bu bölmeye o gün konabilecek yemekler (set) veya None (kısıt yok)
+    gunun: günün yemekleri (set). Yalnızca kısıt yokken kullanılır: tahmin
+           değiştirilmez, menüde olmayan bir yemek için uyarı verilir.
 
     Dönüş: {
       "yolo_tahmin": YOLO'nun kısıtsız ilk tahmini, "yolo_guven": olasılığı,
       "sinif": kabul edilen yemek (veya None), "guven": kabul edilen yemeğin
-               menü adayları içindeki payı (adayların olasılıkları 1'e normalize),
-      "menu_durumu": "dogrulandi" | "menude_yok" | "model_bilmiyor" | "kisitsiz",
+               menü adayları içindeki payı (adayların olasılıkları 1'e normalize;
+               kısıt yokken YOLO olasılığı),
+      "menu_durumu": "dogrulandi" | "menude_yok" | "menude_yok_uyari" | "model_bilmiyor" | "kisitsiz",
+      "menu_onerisi": kısıt yokken tahmin menüde değilse menüdeki en olası yemek, yoksa None,
       "adaylar": {aday: normalize olasılık}
     }
     """
     yolo_tahmin = max(olasiliklar, key=olasiliklar.get)
-    sonuc = {"yolo_tahmin": yolo_tahmin, "yolo_guven": round(olasiliklar[yolo_tahmin], 3)}
+    sonuc = {"yolo_tahmin": yolo_tahmin, "yolo_guven": round(olasiliklar[yolo_tahmin], 3),
+             "menu_onerisi": None}
     if izinli is None:
+        durum = "kisitsiz"
+        if gunun:                                    # menü yalnızca uyarı için
+            if yolo_tahmin in gunun:
+                durum = "dogrulandi"
+            else:
+                durum = "menude_yok_uyari"
+                menudekiler = sorted(s for s in gunun if s in olasiliklar)
+                if menudekiler:
+                    sonuc["menu_onerisi"] = max(menudekiler, key=olasiliklar.get)
         return {**sonuc, "sinif": yolo_tahmin, "guven": round(olasiliklar[yolo_tahmin], 3),
-                "menu_durumu": "kisitsiz", "adaylar": {}}
+                "menu_durumu": durum, "adaylar": {}}
 
     adaylar = {s: olasiliklar[s] for s in izinli if s in olasiliklar}
     if not adaylar:
@@ -162,6 +228,7 @@ def menuyle_karsilastir(olasiliklar, izinli):
 MENU_DURUMU_METNI = {
     "dogrulandi": "Menüyle uyuşuyor",
     "menude_yok": "YOLO menüde olmayan bir yemek gördü",
+    "menude_yok_uyari": "Menüde yok (yalnızca uyarı; tahmin değiştirilmedi)",
     "model_bilmiyor": "YOLO bu yemekleri tanımıyor (k-NN kullanıldı)",
     "kisitsiz": "Menü kısıtı kapalı",
     "knn": "k-NN menüdeki adaylar arasından seçti",

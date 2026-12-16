@@ -1,0 +1,15 @@
+{
+  "model": "C:\\Users\\KERIMOGLU\\Desktop\\goruntu_isleme_proje\\runs\\yolo\\baslangic_uyarlanmis.pt",
+  "tur": 20,
+  "batch": 16,
+  "boyut": 224,
+  "sentetik": 200,
+  "en_az_egitim": 60,
+  "tohum": 0,
+  "tarih": null,
+  "baslangic": "v4-ince-ayar",
+  "gercek_tekrar": 15,
+  "ince_ayar": true,
+  "mevcut_veri": true,
+  "lr0": 0.001
+}

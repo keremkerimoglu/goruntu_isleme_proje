@@ -3,3 +3,4 @@
 ultralytics
 onnx
 onnxslim
+datasets[vision]   # tools/turkishfoods_aktar.py (TurkishFoods-25)

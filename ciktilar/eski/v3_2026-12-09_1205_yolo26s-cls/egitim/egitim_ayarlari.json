@@ -1,0 +1,10 @@
+{
+  "model": "yolo26s-cls.pt",
+  "tur": 80,
+  "batch": 16,
+  "boyut": 224,
+  "sentetik": 200,
+  "en_az_egitim": 60,
+  "tohum": 0,
+  "tarih": null
+}

@@ -23,3 +23,48 @@ data/referans/*/test/
 data/yolo_veri/
 runs/
 *.pt
+
+# İndirilen TurkishFoods-25 veri seti (222 MB, kendi git reposu var; repoya girmez)
+TurkishFoods-25/
+
+# Yemekhanede çekilen fotoğraflar (yüzlerce MB; GitHub'a değil ortak klasöre/Drive'a konur).
+# Bölme etiketleri (etiketler.csv) ve elle işaretlenen köşeler repoya girer: gerçek tepsi testi bunlarla tekrarlanır.
+data/gercek/**/*.jpg
+data/gercek/**/*.jpeg
+data/gercek/**/*.png
+data/dolu/
+data/bos_tepsiler/
+
+# İndirilen diğer veri setleri (Roboflow, Kaggle); repoya girmez
+harici_veri/
+
+# Önceki eğitimlerin modelleri (ciktilar/eski/ altında; büyük dosyalar). Ağırlıklar (*.pt) zaten yok sayılır.
+ciktilar/eski/**/*.onnx
+
+# Eğitim sırasında yazılan anlık günlükler (her bilgisayarda yeniden oluşur)
+ciktilar/egitim_log.txt
+ciktilar/egitim_durum.txt
+
+# Ultralytics'in ham eğitim/doğrulama çıktıları (ciktilar/eski/<sürüm>/egitim/, v0'da dogrulama/):
+# train_batch / val_batch görselleri internetten toplanan telifli yemek fotoğraflarından oluşur,
+# grafiklerin kopyası zaten rapor/ altında. Küçük metin dosyaları (results.csv, args.yaml,
+# egitim_*.json) ve rapor/ klasörleri repoya girer.
+ciktilar/eski/*/egitim/**/*.jpg
+ciktilar/eski/*/egitim/**/*.png
+ciktilar/eski/*/dogrulama/*.jpg
+ciktilar/eski/*/dogrulama/*.png
+
+# İnternet görsellerinden oluşan kontrol panoları (telif); yerelde kalır, sunumda kullanılabilir
+ciktilar/referans_kontrol*.jpg
+ciktilar/kopya_ornekleri.jpg
+ciktilar/yapistirma_once_sonra.jpg
+
+# Çalışma ortamı ve gizli bilgiler (API anahtarı vb.)
+.env
+.env.*
+*.log
+nohup.out
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini

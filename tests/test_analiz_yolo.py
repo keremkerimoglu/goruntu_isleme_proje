@@ -87,6 +87,16 @@ def test_model_bilmiyor_ve_kisitsiz():
     assert k["menu_durumu"] == "kisitsiz" and k["sinif"] == "ispanak"
 
 
+def test_kisitsizken_menu_yalnizca_uyari():
+    # 10 Aralık: menüde ıspanak, tepside taze fasulye. Tahmin menüye göre değiştirilmez.
+    m = menuyle_karsilastir({"zeytinyagli_fasulye": 0.6, "ispanak": 0.3, "eriste": 0.1}, None,
+                            {"ispanak", "eriste", "mercimek_corbasi"})
+    assert m["sinif"] == "zeytinyagli_fasulye" and m["menu_durumu"] == "menude_yok_uyari"
+    assert m["menu_onerisi"] == "ispanak"
+    m = menuyle_karsilastir(P, None, {"ispanak", "eriste"})
+    assert m["sinif"] == "ispanak" and m["menu_durumu"] == "dogrulandi" and m["menu_onerisi"] is None
+
+
 # ---------------------------------------------------------------- YOLO çıkarımı
 def test_on_isleme_sekli_ve_araligi():
     x = on_isle_yolo(np.full((100, 300, 3), 255, np.uint8), 224)
@@ -132,6 +142,7 @@ class SahteKNN:
 class SahteYOLO:
     def __init__(self, olasilik):
         self.p = olasilik
+        self.siniflar = list(olasilik)
 
     def olasiliklar(self, bgr):
         return dict(self.p)
@@ -159,7 +170,86 @@ def test_yolo_ana_yontem_knn_kiyas():
     assert t["corba"]["knn_sinif"] == "baska" and t["corba"]["menu_durumu"] == "dogrulandi"
 
 
+def test_kisitsiz_tanimada_tahmin_degismez():
+    goruntu = np.full((100, 100, 3), 120, np.uint8)
+    t = bolmeleri_tani(goruntu, _maskeler(), {"corba": None}, SahteKNN("mercimek_corbasi"),
+                       yolo=SahteYOLO({"ezogelin_corbasi": 0.7, "mercimek_corbasi": 0.3}),
+                       gunun={"mercimek_corbasi"})
+    assert t["corba"]["yontem"] == "yolo" and t["corba"]["sinif"] == "ezogelin_corbasi"
+    assert t["corba"]["menu_durumu"] == "menude_yok_uyari" and t["corba"]["menu_onerisi"] == "mercimek_corbasi"
+
+
+def test_kisitsizken_bos_bolme_menuden_doldurulmaz():
+    goruntu = np.full((100, 100, 3), 120, np.uint8)
+    bos = {"corba": np.zeros((100, 100), np.uint8)}
+    t = bolmeleri_tani(goruntu, bos, {"corba": None}, SahteKNN("x"), yolo=SahteYOLO({"yogurt": 1.0}),
+                       gunun={"yogurt"})
+    assert t["corba"]["sinif"] is None
+
+
 def test_eksik_ana_yemek_tamamlanir():
     t = {"ana_yemek_1": "ispanak", "ana_yemek_2": None}
     eksik_ana_yemegi_tamamla(t, {"ana_yemek_1": {"ispanak", "eriste"}, "ana_yemek_2": {"ispanak", "eriste"}})
     assert t["ana_yemek_2"] == "eriste"
+
+
+def _bilgi():
+    from src.tray_template import bolmeleri_yukle
+    return bolmeleri_yukle()
+
+
+def test_bolme_tahmini_bos_sinifi():
+    from src.yolo import BOS_SINIF, bolme_tahmini
+    g = np.full((100, 100, 3), 120, np.uint8)
+    dolu = np.zeros((100, 100), np.uint8); dolu[20:80, 20:80] = 255
+    bos = np.zeros((100, 100), np.uint8)
+    # bölütme bir şey buldu ama model bölmenin tamamına boş diyor (parlama, peçete)
+    k = bolme_tahmini(SahteYOLO({BOS_SINIF: 0.7, "yogurt": 0.3}), g, dolu, g)
+    assert k["bos"] and k["kaynak"] == "bolme" and k["olasiliklar"] is None
+    # bölütme bulamadı: bölmenin tamamına bakılır, yoğurt kalıntısı bulunur
+    k = bolme_tahmini(SahteYOLO({BOS_SINIF: 0.2, "yogurt": 0.8}), g, bos, g)
+    assert not k["bos"] and k["kaynak"] == "bolme" and set(k["olasiliklar"]) == {"yogurt"}
+    # boş sınıfını bilmeyen eski model: yemek yoksa boş, bölmeye bakılmaz
+    k = bolme_tahmini(SahteYOLO({"yogurt": 1.0}), g, bos, g)
+    assert k["bos"] and k["kaynak"] is None
+
+
+def test_bos_bilen_model_bolutmenin_kacirdigini_bulur():
+    from src.yolo import BOS_SINIF
+    bilgi = _bilgi()
+    w, h = bilgi["boyut"]
+    g = np.full((h, w, 3), 120, np.uint8)
+    maskeler = {"tatli_yogurt": np.zeros((h, w), np.uint8)}
+    t = bolmeleri_tani(g, maskeler, {"tatli_yogurt": None}, SahteKNN("x"),
+                       yolo=SahteYOLO({BOS_SINIF: 0.1, "yogurt": 0.9}), gunun={"yogurt"}, bilgi=bilgi)
+    assert t["tatli_yogurt"]["sinif"] == "yogurt" and t["tatli_yogurt"]["kaynak"] == "bolme"
+    t = bolmeleri_tani(g, maskeler, {"tatli_yogurt": None}, SahteKNN("x"),
+                       yolo=SahteYOLO({BOS_SINIF: 0.9, "yogurt": 0.1}), gunun={"yogurt"}, bilgi=bilgi)
+    assert t["tatli_yogurt"]["sinif"] is None and t["tatli_yogurt"]["model_bos_dedi"]
+
+
+class BoyutaGoreYOLO:
+    """Bölmenin tamamına (büyük görüntü) ve yemek kırpımına (küçük) farklı cevap veren sahte model."""
+    siniflar = None
+
+    def __init__(self, tam, kirpim):
+        self.tam, self.kirpim = tam, kirpim
+        self.siniflar = list(tam)
+
+    def olasiliklar(self, bgr):
+        return dict(self.tam if bgr.shape[0] >= 100 else self.kirpim)
+
+
+def test_bos_sorusu_bolmenin_tamamina_sorulur():
+    from src.yolo import BOS_SINIF, bolme_tahmini
+    g = np.full((100, 100, 3), 120, np.uint8)
+    parlama = np.zeros((100, 100), np.uint8); parlama[30:70, 30:70] = 255
+    # kırpım bir yemeğe benziyor ama bölmenin tamamı boş: boş
+    k = bolme_tahmini(BoyutaGoreYOLO({BOS_SINIF: 0.8, "cay": 0.2}, {BOS_SINIF: 0.1, "cay": 0.9}), g, parlama, g)
+    assert k["bos"] and k["kaynak"] == "bolme" and k["bos_olasiligi"] == 0.8
+    # bölmenin tamamı yemekli: yemeğin adı yemek kırpımından gelir (bölmenin tamamından değil)
+    k = bolme_tahmini(BoyutaGoreYOLO({BOS_SINIF: 0.3, "pilav": 0.7}, {BOS_SINIF: 0.2, "yogurt": 0.8}), g, parlama, g)
+    assert not k["bos"] and k["kaynak"] == "maske" and set(k["olasiliklar"]) == {"yogurt"}
+    # kırpım yalnızca çelik/parlama: model ona da boş derse bölme boş
+    k = bolme_tahmini(BoyutaGoreYOLO({BOS_SINIF: 0.3, "pilav": 0.7}, {BOS_SINIF: 0.6, "yogurt": 0.4}), g, parlama, g)
+    assert k["bos"] and k["kaynak"] == "maske" and k["olasiliklar"] is None

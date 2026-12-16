@@ -1,0 +1,1565 @@
+{
+  "olusturma": "2026-12-13T17:09",
+  "model": "runs\\yolo\\yemek\\weights\\last.pt",
+  "sinif_sayisi": 109,
+  "egitim": {
+    "cihaz": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.14.1+cu132",
+    "ultralytics": "8.4.230",
+    "ayarlar": {
+      "tarih": null,
+      "model": "C:\\Users\\KERIMOGLU\\Desktop\\goruntu_isleme_proje\\runs\\yolo\\baslangic_uyarlanmis.pt",
+      "tur": 20,
+      "boyut": 224,
+      "sentetik": 200,
+      "en_az": 8,
+      "en_az_egitim": 60,
+      "tohum": 0,
+      "cihaz": "otomatik",
+      "yuk": 70,
+      "mola": 10,
+      "gpu_bellek": 0.6,
+      "cpu_cekirdek": null,
+      "batch": 16,
+      "isci": 2,
+      "devam": false,
+      "ince_ayar": true,
+      "mevcut_veri": true,
+      "gercek_tekrar": 15,
+      "lr0": 0.001,
+      "sonuclari_yenile": false,
+      "baslangic": "v4-ince-ayar"
+    },
+    "veri_ozeti": {
+      "adana_kebap": {
+        "train": 448,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "anne_koftesi": {
+        "train": 441,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "asure": {
+        "train": 393,
+        "val": 64,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "ayran": {
+        "train": 442,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "baklava": {
+        "train": 452,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "beyaz_lahana_sarmasi": {
+        "train": 406,
+        "val": 66,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "biber_dolma": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "bos_bolme": {
+        "train": 105,
+        "val": 24,
+        "tekrar": 0,
+        "gercek": 7
+      },
+      "brokoli": {
+        "train": 446,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "brokoli_corbasi": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 43,
+        "gercek": 0
+      },
+      "bruksel_lahanasi": {
+        "train": 407,
+        "val": 67,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "bulgur_pilavi": {
+        "train": 452,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "cacik": {
+        "train": 453,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "canak_enginar": {
+        "train": 444,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "cay": {
+        "train": 457,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "cig_kofte": {
+        "train": 453,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "cipura": {
+        "train": 449,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "domates": {
+        "train": 469,
+        "val": 77,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "domates_corbasi": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "dondurma": {
+        "train": 452,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "dugun_corbasi": {
+        "train": 290,
+        "val": 33,
+        "tekrar": 43,
+        "gercek": 2
+      },
+      "ekmek": {
+        "train": 473,
+        "val": 78,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "eriste": {
+        "train": 380,
+        "val": 33,
+        "tekrar": 40,
+        "gercek": 8
+      },
+      "et_sote": {
+        "train": 452,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "ezogelin_corbasi": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 42,
+        "gercek": 0
+      },
+      "firin_kofte": {
+        "train": 260,
+        "val": 34,
+        "tekrar": 39,
+        "gercek": 0
+      },
+      "firin_tavuk": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 40,
+        "gercek": 0
+      },
+      "gozleme": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "hamsi_tava": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "haslanmis_yumurta": {
+        "train": 437,
+        "val": 72,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "havuc": {
+        "train": 446,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "haydari": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 40,
+        "gercek": 0
+      },
+      "hunkar_begendi": {
+        "train": 415,
+        "val": 68,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "icli_kofte": {
+        "train": 483,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "iskender": {
+        "train": 490,
+        "val": 81,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "ispanak": {
+        "train": 431,
+        "val": 71,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "izmir_kofte": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kabak_mucver": {
+        "train": 396,
+        "val": 65,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kalburabasti": {
+        "train": 447,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "karnabahar": {
+        "train": 362,
+        "val": 58,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "karniyarik": {
+        "train": 449,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kazandibi": {
+        "train": 428,
+        "val": 70,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kemalpasa_tatlisi": {
+        "train": 448,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kisir": {
+        "train": 446,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kiymali_bezelye": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kiymali_borek": {
+        "train": 418,
+        "val": 68,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kiymali_pide": {
+        "train": 445,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kokorec": {
+        "train": 439,
+        "val": 72,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "kremali_mantar_corbasi": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 41,
+        "gercek": 0
+      },
+      "kuru_fasulye": {
+        "train": 575,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 8
+      },
+      "lahmacun": {
+        "train": 474,
+        "val": 78,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "levrek": {
+        "train": 479,
+        "val": 79,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "lokma": {
+        "train": 468,
+        "val": 77,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "lokum": {
+        "train": 461,
+        "val": 76,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "makarna": {
+        "train": 439,
+        "val": 67,
+        "tekrar": 0,
+        "gercek": 2
+      },
+      "manti": {
+        "train": 487,
+        "val": 81,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "menemen": {
+        "train": 479,
+        "val": 79,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "mercimek_corbasi": {
+        "train": 602,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 8
+      },
+      "mercimek_koftesi": {
+        "train": 453,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "meyve": {
+        "train": 524,
+        "val": 87,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "midye_dolma": {
+        "train": 483,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "midye_tava": {
+        "train": 420,
+        "val": 69,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "mumbar_dolmasi": {
+        "train": 467,
+        "val": 77,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "nohut": {
+        "train": 473,
+        "val": 78,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "omlet": {
+        "train": 481,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "patates_kizartmasi": {
+        "train": 485,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "patates_oturtma": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 42,
+        "gercek": 0
+      },
+      "patates_puresi": {
+        "train": 494,
+        "val": 82,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "patates_salatasi": {
+        "train": 491,
+        "val": 81,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "patlican_kebabi": {
+        "train": 462,
+        "val": 76,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "peynirli_borek": {
+        "train": 467,
+        "val": 77,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "pirasa": {
+        "train": 481,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "pirinc_pilavi": {
+        "train": 656,
+        "val": 84,
+        "tekrar": 0,
+        "gercek": 10
+      },
+      "puding": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 41,
+        "gercek": 0
+      },
+      "rosto_kofte": {
+        "train": 290,
+        "val": 33,
+        "tekrar": 41,
+        "gercek": 2
+      },
+      "sahlep": {
+        "train": 486,
+        "val": 81,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "salata": {
+        "train": 479,
+        "val": 79,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "salatalik": {
+        "train": 444,
+        "val": 73,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sandal_sefasi": {
+        "train": 260,
+        "val": 34,
+        "tekrar": 40,
+        "gercek": 0
+      },
+      "sandvic": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sebze_corbasi": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 42,
+        "gercek": 0
+      },
+      "sehriye_corbasi": {
+        "train": 486,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "simit": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "siyah_zeytin": {
+        "train": 457,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "snitzel": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 41,
+        "gercek": 0
+      },
+      "su_boregi": {
+        "train": 485,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sucuklu_yumurta": {
+        "train": 479,
+        "val": 79,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sulu_bamya_yemegi": {
+        "train": 454,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sulu_barbunya_yemegi": {
+        "train": 455,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sulu_mercimek_yemegi": {
+        "train": 497,
+        "val": 82,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sulu_patates_yemegi": {
+        "train": 452,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "sutlac": {
+        "train": 506,
+        "val": 81,
+        "tekrar": 0,
+        "gercek": 1
+      },
+      "tantuni": {
+        "train": 452,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tarhana_corbasi": {
+        "train": 449,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tas_kebabi": {
+        "train": 451,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tavuk_doner": {
+        "train": 447,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tavuk_kavurma": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 40,
+        "gercek": 0
+      },
+      "tavuk_sote": {
+        "train": 423,
+        "val": 69,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tavuk_suyu_corbasi": {
+        "train": 260,
+        "val": 33,
+        "tekrar": 41,
+        "gercek": 0
+      },
+      "tavuk_yahni": {
+        "train": 260,
+        "val": 34,
+        "tekrar": 37,
+        "gercek": 0
+      },
+      "tulumba_tatlisi": {
+        "train": 452,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "turk_kahvesi": {
+        "train": 439,
+        "val": 72,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "tursu": {
+        "train": 543,
+        "val": 75,
+        "tekrar": 0,
+        "gercek": 6
+      },
+      "yaprak_sarma": {
+        "train": 475,
+        "val": 79,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "yayla_corbasi": {
+        "train": 484,
+        "val": 80,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "yesil_zeytin": {
+        "train": 446,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "yogurt": {
+        "train": 556,
+        "val": 74,
+        "tekrar": 0,
+        "gercek": 7
+      },
+      "yogurtlu_makarna": {
+        "train": 410,
+        "val": 67,
+        "tekrar": 0,
+        "gercek": 0
+      },
+      "zeytinyagli_fasulye": {
+        "train": 624,
+        "val": 78,
+        "tekrar": 0,
+        "gercek": 10
+      }
+    }
+  },
+  "sure": {
+    "egitim_suresi_sn": 3615.6,
+    "tur_sayisi": 20,
+    "tur_basina_ortalama_sn": 180.8,
+    "en_iyi_tur": 19,
+    "kullanilan_tur": 20,
+    "duvar_saati_sn": 3662.2,
+    "bekleme_sn": 1005.0,
+    "net_hesaplama_sn": 2657.2,
+    "sabir": "20"
+  },
+  "genel": {
+    "ornek_sayisi": 7423,
+    "dogruluk": 0.6947325879024653,
+    "makro_kesinlik": 0.6805027872818468,
+    "makro_duyarlilik": 0.6722464023819672,
+    "makro_f1": 0.6719468630630743,
+    "agirlikli_kesinlik": 0.6907322982641544,
+    "agirlikli_duyarlilik": 0.6947325879024654,
+    "agirlikli_f1": 0.6894992362149855,
+    "top5_dogruluk": 0.8806412501683956
+  },
+  "gorsel_turune_gore": {
+    "internet": {
+      "ornek_sayisi": 4159,
+      "dogruluk": 0.8328925222409232,
+      "makro_kesinlik": 0.7999419606370748,
+      "makro_duyarlilik": 0.7856794257637058,
+      "makro_f1": 0.7876959028659142,
+      "agirlikli_kesinlik": 0.8347197065947407,
+      "agirlikli_duyarlilik": 0.8328925222409232,
+      "agirlikli_f1": 0.8317124620546795,
+      "top5_dogruluk": 0.9600865592690551
+    },
+    "sentetik": {
+      "ornek_sayisi": 3264,
+      "dogruluk": 0.5186887254901961,
+      "makro_kesinlik": 0.5202429848536497,
+      "makro_duyarlilik": 0.519571865443425,
+      "makro_f1": 0.5129948879267057,
+      "agirlikli_kesinlik": 0.5194346079875719,
+      "agirlikli_duyarlilik": 0.5186887254901962,
+      "agirlikli_f1": 0.5121371729472792,
+      "top5_dogruluk": 0.7794117647058824
+    }
+  },
+  "sklearn_ile_ayni": true,
+  "en_cok_karisanlar": [
+    {
+      "gercek": "peynirli_borek",
+      "tahmin": "su_boregi",
+      "sayi": 15,
+      "oran": 0.19480519480519481
+    },
+    {
+      "gercek": "levrek",
+      "tahmin": "cipura",
+      "sayi": 13,
+      "oran": 0.16455696202531644
+    },
+    {
+      "gercek": "cipura",
+      "tahmin": "levrek",
+      "sayi": 13,
+      "oran": 0.17567567567567569
+    },
+    {
+      "gercek": "firin_kofte",
+      "tahmin": "izmir_kofte",
+      "sayi": 13,
+      "oran": 0.38235294117647056
+    },
+    {
+      "gercek": "mercimek_corbasi",
+      "tahmin": "tarhana_corbasi",
+      "sayi": 13,
+      "oran": 0.1625
+    },
+    {
+      "gercek": "domates_corbasi",
+      "tahmin": "tarhana_corbasi",
+      "sayi": 12,
+      "oran": 0.16
+    },
+    {
+      "gercek": "kiymali_borek",
+      "tahmin": "peynirli_borek",
+      "sayi": 11,
+      "oran": 0.16176470588235295
+    },
+    {
+      "gercek": "patates_puresi",
+      "tahmin": "patates_salatasi",
+      "sayi": 10,
+      "oran": 0.12195121951219512
+    },
+    {
+      "gercek": "eriste",
+      "tahmin": "sulu_bamya_yemegi",
+      "sayi": 9,
+      "oran": 0.2727272727272727
+    },
+    {
+      "gercek": "et_sote",
+      "tahmin": "tavuk_sote",
+      "sayi": 8,
+      "oran": 0.10810810810810811
+    }
+  ],
+  "siniflar": [
+    {
+      "sinif": "adana_kebap",
+      "kesinlik": 0.7051282051282052,
+      "duyarlilik": 0.7432432432432432,
+      "f1": 0.7236842105263159,
+      "destek": 74
+    },
+    {
+      "sinif": "anne_koftesi",
+      "kesinlik": 0.6818181818181818,
+      "duyarlilik": 0.6164383561643836,
+      "f1": 0.6474820143884891,
+      "destek": 73
+    },
+    {
+      "sinif": "asure",
+      "kesinlik": 0.7164179104477612,
+      "duyarlilik": 0.75,
+      "f1": 0.7328244274809161,
+      "destek": 64
+    },
+    {
+      "sinif": "ayran",
+      "kesinlik": 0.6463414634146342,
+      "duyarlilik": 0.726027397260274,
+      "f1": 0.6838709677419356,
+      "destek": 73
+    },
+    {
+      "sinif": "baklava",
+      "kesinlik": 0.7073170731707317,
+      "duyarlilik": 0.7733333333333333,
+      "f1": 0.7388535031847134,
+      "destek": 75
+    },
+    {
+      "sinif": "beyaz_lahana_sarmasi",
+      "kesinlik": 0.6875,
+      "duyarlilik": 0.5,
+      "f1": 0.5789473684210527,
+      "destek": 66
+    },
+    {
+      "sinif": "biber_dolma",
+      "kesinlik": 0.7846153846153846,
+      "duyarlilik": 0.68,
+      "f1": 0.7285714285714285,
+      "destek": 75
+    },
+    {
+      "sinif": "bos_bolme",
+      "kesinlik": 0.96,
+      "duyarlilik": 1.0,
+      "f1": 0.9795918367346939,
+      "destek": 24
+    },
+    {
+      "sinif": "brokoli",
+      "kesinlik": 0.9305555555555556,
+      "duyarlilik": 0.9178082191780822,
+      "f1": 0.9241379310344828,
+      "destek": 73
+    },
+    {
+      "sinif": "brokoli_corbasi",
+      "kesinlik": 0.8235294117647058,
+      "duyarlilik": 0.8484848484848485,
+      "f1": 0.8358208955223881,
+      "destek": 33
+    },
+    {
+      "sinif": "bruksel_lahanasi",
+      "kesinlik": 0.6379310344827587,
+      "duyarlilik": 0.5522388059701493,
+      "f1": 0.5920000000000001,
+      "destek": 67
+    },
+    {
+      "sinif": "bulgur_pilavi",
+      "kesinlik": 0.5882352941176471,
+      "duyarlilik": 0.6666666666666666,
+      "f1": 0.625,
+      "destek": 75
+    },
+    {
+      "sinif": "cacik",
+      "kesinlik": 0.6707317073170732,
+      "duyarlilik": 0.7333333333333333,
+      "f1": 0.7006369426751593,
+      "destek": 75
+    },
+    {
+      "sinif": "canak_enginar",
+      "kesinlik": 0.78125,
+      "duyarlilik": 0.684931506849315,
+      "f1": 0.7299270072992701,
+      "destek": 73
+    },
+    {
+      "sinif": "cay",
+      "kesinlik": 0.8,
+      "duyarlilik": 0.9066666666666666,
+      "f1": 0.8500000000000001,
+      "destek": 75
+    },
+    {
+      "sinif": "cig_kofte",
+      "kesinlik": 0.6212121212121212,
+      "duyarlilik": 0.5466666666666666,
+      "f1": 0.5815602836879432,
+      "destek": 75
+    },
+    {
+      "sinif": "cipura",
+      "kesinlik": 0.5967741935483871,
+      "duyarlilik": 0.5,
+      "f1": 0.5441176470588236,
+      "destek": 74
+    },
+    {
+      "sinif": "domates",
+      "kesinlik": 0.8333333333333334,
+      "duyarlilik": 0.7792207792207793,
+      "f1": 0.8053691275167787,
+      "destek": 77
+    },
+    {
+      "sinif": "domates_corbasi",
+      "kesinlik": 0.6833333333333333,
+      "duyarlilik": 0.5466666666666666,
+      "f1": 0.6074074074074074,
+      "destek": 75
+    },
+    {
+      "sinif": "dondurma",
+      "kesinlik": 0.6455696202531646,
+      "duyarlilik": 0.68,
+      "f1": 0.6623376623376623,
+      "destek": 75
+    },
+    {
+      "sinif": "dugun_corbasi",
+      "kesinlik": 0.6190476190476191,
+      "duyarlilik": 0.3939393939393939,
+      "f1": 0.48148148148148145,
+      "destek": 33
+    },
+    {
+      "sinif": "ekmek",
+      "kesinlik": 0.7386363636363636,
+      "duyarlilik": 0.8333333333333334,
+      "f1": 0.783132530120482,
+      "destek": 78
+    },
+    {
+      "sinif": "eriste",
+      "kesinlik": 0.6470588235294118,
+      "duyarlilik": 0.3333333333333333,
+      "f1": 0.44,
+      "destek": 33
+    },
+    {
+      "sinif": "et_sote",
+      "kesinlik": 0.5333333333333333,
+      "duyarlilik": 0.43243243243243246,
+      "f1": 0.47761194029850745,
+      "destek": 74
+    },
+    {
+      "sinif": "ezogelin_corbasi",
+      "kesinlik": 0.75,
+      "duyarlilik": 0.7272727272727273,
+      "f1": 0.7384615384615384,
+      "destek": 33
+    },
+    {
+      "sinif": "firin_kofte",
+      "kesinlik": 0.6296296296296297,
+      "duyarlilik": 0.5,
+      "f1": 0.5573770491803278,
+      "destek": 34
+    },
+    {
+      "sinif": "firin_tavuk",
+      "kesinlik": 0.5384615384615384,
+      "duyarlilik": 0.42424242424242425,
+      "f1": 0.47457627118644075,
+      "destek": 33
+    },
+    {
+      "sinif": "gozleme",
+      "kesinlik": 0.7108433734939759,
+      "duyarlilik": 0.7866666666666666,
+      "f1": 0.7468354430379747,
+      "destek": 75
+    },
+    {
+      "sinif": "hamsi_tava",
+      "kesinlik": 0.8717948717948718,
+      "duyarlilik": 0.9066666666666666,
+      "f1": 0.8888888888888887,
+      "destek": 75
+    },
+    {
+      "sinif": "haslanmis_yumurta",
+      "kesinlik": 0.7875,
+      "duyarlilik": 0.875,
+      "f1": 0.8289473684210527,
+      "destek": 72
+    },
+    {
+      "sinif": "havuc",
+      "kesinlik": 0.8860759493670886,
+      "duyarlilik": 0.9459459459459459,
+      "f1": 0.9150326797385621,
+      "destek": 74
+    },
+    {
+      "sinif": "haydari",
+      "kesinlik": 0.84375,
+      "duyarlilik": 0.8181818181818182,
+      "f1": 0.8307692307692308,
+      "destek": 33
+    },
+    {
+      "sinif": "hunkar_begendi",
+      "kesinlik": 0.6621621621621622,
+      "duyarlilik": 0.7205882352941176,
+      "f1": 0.6901408450704226,
+      "destek": 68
+    },
+    {
+      "sinif": "icli_kofte",
+      "kesinlik": 0.7,
+      "duyarlilik": 0.7,
+      "f1": 0.7,
+      "destek": 80
+    },
+    {
+      "sinif": "iskender",
+      "kesinlik": 0.6588235294117647,
+      "duyarlilik": 0.691358024691358,
+      "f1": 0.674698795180723,
+      "destek": 81
+    },
+    {
+      "sinif": "ispanak",
+      "kesinlik": 0.8378378378378378,
+      "duyarlilik": 0.8732394366197183,
+      "f1": 0.8551724137931033,
+      "destek": 71
+    },
+    {
+      "sinif": "izmir_kofte",
+      "kesinlik": 0.6666666666666666,
+      "duyarlilik": 0.8,
+      "f1": 0.7272727272727272,
+      "destek": 75
+    },
+    {
+      "sinif": "kabak_mucver",
+      "kesinlik": 0.7878787878787878,
+      "duyarlilik": 0.8,
+      "f1": 0.7938931297709925,
+      "destek": 65
+    },
+    {
+      "sinif": "kalburabasti",
+      "kesinlik": 0.7763157894736842,
+      "duyarlilik": 0.7972972972972973,
+      "f1": 0.7866666666666666,
+      "destek": 74
+    },
+    {
+      "sinif": "karnabahar",
+      "kesinlik": 0.625,
+      "duyarlilik": 0.5172413793103449,
+      "f1": 0.5660377358490567,
+      "destek": 58
+    },
+    {
+      "sinif": "karniyarik",
+      "kesinlik": 0.7162162162162162,
+      "duyarlilik": 0.7162162162162162,
+      "f1": 0.7162162162162162,
+      "destek": 74
+    },
+    {
+      "sinif": "kazandibi",
+      "kesinlik": 0.7710843373493976,
+      "duyarlilik": 0.9142857142857143,
+      "f1": 0.8366013071895425,
+      "destek": 70
+    },
+    {
+      "sinif": "kemalpasa_tatlisi",
+      "kesinlik": 0.7341772151898734,
+      "duyarlilik": 0.7837837837837838,
+      "f1": 0.7581699346405228,
+      "destek": 74
+    },
+    {
+      "sinif": "kisir",
+      "kesinlik": 0.6746987951807228,
+      "duyarlilik": 0.7671232876712328,
+      "f1": 0.717948717948718,
+      "destek": 73
+    },
+    {
+      "sinif": "kiymali_bezelye",
+      "kesinlik": 0.6746987951807228,
+      "duyarlilik": 0.7466666666666667,
+      "f1": 0.708860759493671,
+      "destek": 75
+    },
+    {
+      "sinif": "kiymali_borek",
+      "kesinlik": 0.543859649122807,
+      "duyarlilik": 0.45588235294117646,
+      "f1": 0.496,
+      "destek": 68
+    },
+    {
+      "sinif": "kiymali_pide",
+      "kesinlik": 0.7575757575757576,
+      "duyarlilik": 0.684931506849315,
+      "f1": 0.7194244604316548,
+      "destek": 73
+    },
+    {
+      "sinif": "kokorec",
+      "kesinlik": 0.6746987951807228,
+      "duyarlilik": 0.7777777777777778,
+      "f1": 0.7225806451612904,
+      "destek": 72
+    },
+    {
+      "sinif": "kremali_mantar_corbasi",
+      "kesinlik": 0.38095238095238093,
+      "duyarlilik": 0.24242424242424243,
+      "f1": 0.2962962962962963,
+      "destek": 33
+    },
+    {
+      "sinif": "kuru_fasulye",
+      "kesinlik": 0.6989247311827957,
+      "duyarlilik": 0.8666666666666667,
+      "f1": 0.7738095238095238,
+      "destek": 75
+    },
+    {
+      "sinif": "lahmacun",
+      "kesinlik": 0.7407407407407407,
+      "duyarlilik": 0.7692307692307693,
+      "f1": 0.7547169811320754,
+      "destek": 78
+    },
+    {
+      "sinif": "levrek",
+      "kesinlik": 0.6142857142857143,
+      "duyarlilik": 0.5443037974683544,
+      "f1": 0.5771812080536913,
+      "destek": 79
+    },
+    {
+      "sinif": "lokma",
+      "kesinlik": 0.6333333333333333,
+      "duyarlilik": 0.7402597402597403,
+      "f1": 0.6826347305389222,
+      "destek": 77
+    },
+    {
+      "sinif": "lokum",
+      "kesinlik": 0.7105263157894737,
+      "duyarlilik": 0.7105263157894737,
+      "f1": 0.7105263157894737,
+      "destek": 76
+    },
+    {
+      "sinif": "makarna",
+      "kesinlik": 0.803030303030303,
+      "duyarlilik": 0.7910447761194029,
+      "f1": 0.7969924812030075,
+      "destek": 67
+    },
+    {
+      "sinif": "manti",
+      "kesinlik": 0.7088607594936709,
+      "duyarlilik": 0.691358024691358,
+      "f1": 0.7,
+      "destek": 81
+    },
+    {
+      "sinif": "menemen",
+      "kesinlik": 0.6808510638297872,
+      "duyarlilik": 0.810126582278481,
+      "f1": 0.7398843930635838,
+      "destek": 79
+    },
+    {
+      "sinif": "mercimek_corbasi",
+      "kesinlik": 0.6463414634146342,
+      "duyarlilik": 0.6625,
+      "f1": 0.654320987654321,
+      "destek": 80
+    },
+    {
+      "sinif": "mercimek_koftesi",
+      "kesinlik": 0.6164383561643836,
+      "duyarlilik": 0.6,
+      "f1": 0.6081081081081081,
+      "destek": 75
+    },
+    {
+      "sinif": "meyve",
+      "kesinlik": 0.8048780487804879,
+      "duyarlilik": 0.7586206896551724,
+      "f1": 0.7810650887573964,
+      "destek": 87
+    },
+    {
+      "sinif": "midye_dolma",
+      "kesinlik": 0.8641975308641975,
+      "duyarlilik": 0.875,
+      "f1": 0.8695652173913043,
+      "destek": 80
+    },
+    {
+      "sinif": "midye_tava",
+      "kesinlik": 0.6142857142857143,
+      "duyarlilik": 0.6231884057971014,
+      "f1": 0.618705035971223,
+      "destek": 69
+    },
+    {
+      "sinif": "mumbar_dolmasi",
+      "kesinlik": 0.6206896551724138,
+      "duyarlilik": 0.7012987012987013,
+      "f1": 0.6585365853658537,
+      "destek": 77
+    },
+    {
+      "sinif": "nohut",
+      "kesinlik": 0.6888888888888889,
+      "duyarlilik": 0.7948717948717948,
+      "f1": 0.738095238095238,
+      "destek": 78
+    },
+    {
+      "sinif": "omlet",
+      "kesinlik": 0.6082474226804123,
+      "duyarlilik": 0.7375,
+      "f1": 0.6666666666666667,
+      "destek": 80
+    },
+    {
+      "sinif": "patates_kizartmasi",
+      "kesinlik": 0.8831168831168831,
+      "duyarlilik": 0.85,
+      "f1": 0.8662420382165604,
+      "destek": 80
+    },
+    {
+      "sinif": "patates_oturtma",
+      "kesinlik": 0.5405405405405406,
+      "duyarlilik": 0.6060606060606061,
+      "f1": 0.5714285714285714,
+      "destek": 33
+    },
+    {
+      "sinif": "patates_puresi",
+      "kesinlik": 0.75,
+      "duyarlilik": 0.7682926829268293,
+      "f1": 0.7590361445783131,
+      "destek": 82
+    },
+    {
+      "sinif": "patates_salatasi",
+      "kesinlik": 0.7052631578947368,
+      "duyarlilik": 0.8271604938271605,
+      "f1": 0.7613636363636362,
+      "destek": 81
+    },
+    {
+      "sinif": "patlican_kebabi",
+      "kesinlik": 0.6341463414634146,
+      "duyarlilik": 0.6842105263157895,
+      "f1": 0.6582278481012659,
+      "destek": 76
+    },
+    {
+      "sinif": "peynirli_borek",
+      "kesinlik": 0.5492957746478874,
+      "duyarlilik": 0.5064935064935064,
+      "f1": 0.527027027027027,
+      "destek": 77
+    },
+    {
+      "sinif": "pirasa",
+      "kesinlik": 0.7065217391304348,
+      "duyarlilik": 0.8125,
+      "f1": 0.7558139534883721,
+      "destek": 80
+    },
+    {
+      "sinif": "pirinc_pilavi",
+      "kesinlik": 0.7721518987341772,
+      "duyarlilik": 0.7261904761904762,
+      "f1": 0.7484662576687117,
+      "destek": 84
+    },
+    {
+      "sinif": "puding",
+      "kesinlik": 0.6842105263157895,
+      "duyarlilik": 0.3939393939393939,
+      "f1": 0.5,
+      "destek": 33
+    },
+    {
+      "sinif": "rosto_kofte",
+      "kesinlik": 0.0,
+      "duyarlilik": 0.0,
+      "f1": 0.0,
+      "destek": 33
+    },
+    {
+      "sinif": "sahlep",
+      "kesinlik": 0.6707317073170732,
+      "duyarlilik": 0.6790123456790124,
+      "f1": 0.6748466257668712,
+      "destek": 81
+    },
+    {
+      "sinif": "salata",
+      "kesinlik": 0.6835443037974683,
+      "duyarlilik": 0.6835443037974683,
+      "f1": 0.6835443037974683,
+      "destek": 79
+    },
+    {
+      "sinif": "salatalik",
+      "kesinlik": 0.8170731707317073,
+      "duyarlilik": 0.9178082191780822,
+      "f1": 0.864516129032258,
+      "destek": 73
+    },
+    {
+      "sinif": "sandal_sefasi",
+      "kesinlik": 0.6551724137931034,
+      "duyarlilik": 0.5588235294117647,
+      "f1": 0.6031746031746031,
+      "destek": 34
+    },
+    {
+      "sinif": "sandvic",
+      "kesinlik": 0.7536231884057971,
+      "duyarlilik": 0.6933333333333334,
+      "f1": 0.7222222222222223,
+      "destek": 75
+    },
+    {
+      "sinif": "sebze_corbasi",
+      "kesinlik": 0.1875,
+      "duyarlilik": 0.09090909090909091,
+      "f1": 0.12244897959183672,
+      "destek": 33
+    },
+    {
+      "sinif": "sehriye_corbasi",
+      "kesinlik": 0.6136363636363636,
+      "duyarlilik": 0.675,
+      "f1": 0.6428571428571429,
+      "destek": 80
+    },
+    {
+      "sinif": "simit",
+      "kesinlik": 0.7875,
+      "duyarlilik": 0.84,
+      "f1": 0.8129032258064516,
+      "destek": 75
+    },
+    {
+      "sinif": "siyah_zeytin",
+      "kesinlik": 0.8767123287671232,
+      "duyarlilik": 0.8533333333333334,
+      "f1": 0.8648648648648648,
+      "destek": 75
+    },
+    {
+      "sinif": "snitzel",
+      "kesinlik": 0.7222222222222222,
+      "duyarlilik": 0.3939393939393939,
+      "f1": 0.5098039215686274,
+      "destek": 33
+    },
+    {
+      "sinif": "su_boregi",
+      "kesinlik": 0.5714285714285714,
+      "duyarlilik": 0.6,
+      "f1": 0.5853658536585366,
+      "destek": 80
+    },
+    {
+      "sinif": "sucuklu_yumurta",
+      "kesinlik": 0.675,
+      "duyarlilik": 0.6835443037974683,
+      "f1": 0.679245283018868,
+      "destek": 79
+    },
+    {
+      "sinif": "sulu_bamya_yemegi",
+      "kesinlik": 0.6075949367088608,
+      "duyarlilik": 0.64,
+      "f1": 0.6233766233766234,
+      "destek": 75
+    },
+    {
+      "sinif": "sulu_barbunya_yemegi",
+      "kesinlik": 0.547945205479452,
+      "duyarlilik": 0.5333333333333333,
+      "f1": 0.5405405405405406,
+      "destek": 75
+    },
+    {
+      "sinif": "sulu_mercimek_yemegi",
+      "kesinlik": 0.6170212765957447,
+      "duyarlilik": 0.7073170731707317,
+      "f1": 0.6590909090909092,
+      "destek": 82
+    },
+    {
+      "sinif": "sulu_patates_yemegi",
+      "kesinlik": 0.7297297297297297,
+      "duyarlilik": 0.72,
+      "f1": 0.7248322147651007,
+      "destek": 75
+    },
+    {
+      "sinif": "sutlac",
+      "kesinlik": 0.7536231884057971,
+      "duyarlilik": 0.6419753086419753,
+      "f1": 0.6933333333333332,
+      "destek": 81
+    },
+    {
+      "sinif": "tantuni",
+      "kesinlik": 0.64,
+      "duyarlilik": 0.64,
+      "f1": 0.64,
+      "destek": 75
+    },
+    {
+      "sinif": "tarhana_corbasi",
+      "kesinlik": 0.4891304347826087,
+      "duyarlilik": 0.6081081081081081,
+      "f1": 0.5421686746987953,
+      "destek": 74
+    },
+    {
+      "sinif": "tas_kebabi",
+      "kesinlik": 0.5735294117647058,
+      "duyarlilik": 0.527027027027027,
+      "f1": 0.5492957746478873,
+      "destek": 74
+    },
+    {
+      "sinif": "tavuk_doner",
+      "kesinlik": 0.65,
+      "duyarlilik": 0.7027027027027027,
+      "f1": 0.6753246753246753,
+      "destek": 74
+    },
+    {
+      "sinif": "tavuk_kavurma",
+      "kesinlik": 0.7142857142857143,
+      "duyarlilik": 0.45454545454545453,
+      "f1": 0.5555555555555556,
+      "destek": 33
+    },
+    {
+      "sinif": "tavuk_sote",
+      "kesinlik": 0.5,
+      "duyarlilik": 0.5362318840579711,
+      "f1": 0.5174825174825175,
+      "destek": 69
+    },
+    {
+      "sinif": "tavuk_suyu_corbasi",
+      "kesinlik": 0.4,
+      "duyarlilik": 0.24242424242424243,
+      "f1": 0.30188679245283023,
+      "destek": 33
+    },
+    {
+      "sinif": "tavuk_yahni",
+      "kesinlik": 0.3684210526315789,
+      "duyarlilik": 0.20588235294117646,
+      "f1": 0.2641509433962264,
+      "destek": 34
+    },
+    {
+      "sinif": "tulumba_tatlisi",
+      "kesinlik": 0.875,
+      "duyarlilik": 0.7567567567567568,
+      "f1": 0.8115942028985507,
+      "destek": 74
+    },
+    {
+      "sinif": "turk_kahvesi",
+      "kesinlik": 0.7078651685393258,
+      "duyarlilik": 0.875,
+      "f1": 0.782608695652174,
+      "destek": 72
+    },
+    {
+      "sinif": "tursu",
+      "kesinlik": 0.90625,
+      "duyarlilik": 0.7733333333333333,
+      "f1": 0.8345323741007193,
+      "destek": 75
+    },
+    {
+      "sinif": "yaprak_sarma",
+      "kesinlik": 0.7294117647058823,
+      "duyarlilik": 0.7848101265822784,
+      "f1": 0.7560975609756098,
+      "destek": 79
+    },
+    {
+      "sinif": "yayla_corbasi",
+      "kesinlik": 0.7272727272727273,
+      "duyarlilik": 0.7,
+      "f1": 0.7133757961783439,
+      "destek": 80
+    },
+    {
+      "sinif": "yesil_zeytin",
+      "kesinlik": 0.8450704225352113,
+      "duyarlilik": 0.8108108108108109,
+      "f1": 0.8275862068965518,
+      "destek": 74
+    },
+    {
+      "sinif": "yogurt",
+      "kesinlik": 0.5375,
+      "duyarlilik": 0.581081081081081,
+      "f1": 0.5584415584415584,
+      "destek": 74
+    },
+    {
+      "sinif": "yogurtlu_makarna",
+      "kesinlik": 0.5507246376811594,
+      "duyarlilik": 0.5671641791044776,
+      "f1": 0.5588235294117646,
+      "destek": 67
+    },
+    {
+      "sinif": "zeytinyagli_fasulye",
+      "kesinlik": 0.7101449275362319,
+      "duyarlilik": 0.6282051282051282,
+      "f1": 0.6666666666666667,
+      "destek": 78
+    }
+  ]
+}

@@ -11,10 +11,15 @@ tepsi zemininden ayrılır:
      (parlaklık) yansımalar yüzünden çok değiştiğinden düşük ağırlık alır.
   3. Uzaklık haritası Otsu ile eşiklenir (kendi yazdığımız otsu_esigi).
      Boş bölmede Otsu yine de bir eşik bulacağı için, duvarlardaki
-     uzaklık dağılımından alt sınır konur.
-  4. Açma (gürültüyü siler) ve kapama (delikleri doldurur) uygulanır
+     uzaklık dağılımından alt sınır konur. Duvara dökülen yemek ya da
+     tepsinin kenarındaki bir ambalaj bu alt sınırı çok yükseltebildiği
+     için alt sınırın da bir üst sınırı vardır (taban_ust).
+  4. Beyaz yemekler renk uzaklığıyla bulunamaz; iki ek ipucu kullanılır:
+     parlaklık (acik_renk_maskesi: yoğurt, pilav) ve mat-pürüzsüz yüzey
+     (krem_maskesi: düğün çorbası, kremalı çorba, püre).
+  5. Açma (gürültüyü siler) ve kapama (delikleri doldurur) uygulanır
      (kendi yazdığımız asindir / genislet).
-  5. Bağlı bileşen analiziyle çok küçük parçalar atılır.
+  6. Bağlı bileşen analiziyle çok küçük parçalar atılır.
 
 Kalan oran = yemek pikselleri / tam porsiyon pikselleri x 100
 """
@@ -24,6 +29,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from src.preprocess import konvolusyon2d
 from src.tray_template import KOK, bolme_maskeleri, bolmeleri_yukle
 
 TAM_PORSIYON_YOLU = KOK / "data" / "tepsi" / "tam_porsiyon.json"
@@ -115,6 +121,41 @@ def kapama(maske, eleman):
     return asindir(genislet(maske, eleman), eleman)
 
 
+def kalin_parcalar(maske, r):
+    """Yeniden inşa ile açma (opening by reconstruction).
+
+    İçine r yarıçaplı bir disk sığan bağlı bileşenler OLDUĞU GİBİ kalır;
+    daha ince olanlar (ör. bölme kenarındaki parlama şeritleri) tamamen
+    silinir. Normal açmadan farkı: kalan parçaların kenarlarını törpülemez.
+        çekirdek = açma(maske, disk(r));  sonuç = çekirdeğe değen bileşenler
+    """
+    m = (np.asarray(maske) > 0).astype(np.uint8) * 255
+    if not m.any():
+        return m
+    cekirdek = acma(m, disk(r))
+    _, etiket = cv2.connectedComponents(m, connectivity=8)
+    tut = np.unique(etiket[cekirdek > 0])
+    return np.isin(etiket, tut[tut > 0]).astype(np.uint8) * 255
+
+
+SOBEL_X = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], np.float32)
+
+
+def puruzluluk(L, pencere=9):
+    """Parlaklığın yerel değişimi: Sobel gradyan büyüklüğünün pencere ortalaması.
+
+    Konvolüsyonlar kendi yazdığımız konvolusyon2d ile yapılır. Çelik ayna gibi
+    çevresini yansıttığı için yansımalar, çizikler ve parlama sınırları
+    taşır (yüksek değer); çorba, püre gibi mat ve koyu kıvamlı yemeklerin
+    yüzeyi pürüzsüzdür (düşük değer).
+    """
+    L = np.asarray(L, np.float32)
+    gx = konvolusyon2d(L, SOBEL_X)
+    gy = konvolusyon2d(L, SOBEL_X.T)
+    ortalama = np.full((pencere, pencere), 1.0 / pencere ** 2, np.float32)
+    return konvolusyon2d(np.sqrt(gx * gx + gy * gy), ortalama)
+
+
 # --------------------------------------------------------------------------
 # Çelik zemin modeli ve uzaklık haritası
 # --------------------------------------------------------------------------
@@ -168,30 +209,75 @@ def tam_porsiyon_yukle(yol=TAM_PORSIYON_YOLU):
     return {"varsayilan_oran": 0.85, "bolmeler": {}}
 
 
-def acik_renk_maskesi(duz_bgr, duvar, ic, l_min=190, renk_maks=12, acma_r=7):
+def acik_renk_maskesi(duz_bgr, duvar, ic, l_min=190, renk_maks=12, acma_r=7, kalin_r=12):
     """Beyaz / açık renkli yemekler için ek ipucu (yoğurt, pilav, sütlaç).
 
     Bu yemekler çelik gibi neredeyse renksizdir; renk uzaklığı onları
-    ayıramaz. Ayırt edici tek özellikleri daha parlak olmalarıdır:
+    ayıramaz. Ayırt edici özellikleri daha parlak olmalarıdır:
         L > max(l_min, duvarların %97'lik parlaklığı)  ve  renk doygunluğu < renk_maks
     Çelikteki parlama (yansıma) ince şeritler halindedir; r=7'lik açma
-    bu şeritleri siler, yemek lekesi gibi geniş alanları bırakır.
+    bu şeritleri siler, yemek lekesi gibi geniş alanları bırakır. Bölmelerin
+    eğimli kenarlarındaki parlama şeritleri daha kalın (15-25 piksel) olabildiği
+    için içine kalin_r yarıçaplı disk sığmayan parçalar da atılır (kalin_parcalar).
     """
     lab = cv2.cvtColor(duz_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
     L = lab[:, :, 0]
     doygunluk = np.sqrt((lab[:, :, 1] - 128) ** 2 + (lab[:, :, 2] - 128) ** 2)
     esik = max(l_min, float(np.percentile(L[duvar > 0], 97)))
     beyaz = ((L > esik) & (doygunluk < renk_maks) & (ic > 0)).astype(np.uint8) * 255
-    return acma(beyaz, disk(acma_r))
+    beyaz = acma(beyaz, disk(acma_r))
+    return kalin_parcalar(beyaz, kalin_r) if kalin_r else beyaz
 
 
-def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0,
-                        acma_r=3, kapama_r=6, min_parca=0.004, acik_renkli=()):
+def krem_maskesi(duz_bgr, ic_maskeler, l_min=170, renk_maks=12, puruz_maks=15, acma_r=7, min_alan=0.15):
+    """Koyu kıvamlı beyaz yemekler için ek ipucu (düğün çorbası, kremalı çorba, püre).
+
+    Bu yemekler de renksizdir ve çoğu zaman duvarlardaki parlamalardan daha az
+    parlaktır; ne renk uzaklığı ne de acik_renk_maskesi onları bulur. Ayırt
+    edici özellikleri MAT ve PÜRÜZSÜZ olmalarıdır (bkz. puruzluluk):
+        L > l_min  ve  renk doygunluğu < renk_maks  ve  pürüzlülük < puruz_maks
+    Boş bölmelerde de küçük, pürüzsüz ve parlak alanlar (geniş yansımalar)
+    olabildiği için yalnızca bölme içinin en az min_alan'ını (%15) kaplayan
+    tek parça bölgeler alınır. Gerçek tepsilerde boş bölmelerdeki en büyük
+    böyle parça %10'u geçmedi; dolu çorba bölmeleri %84-91 kaplandı.
+
+    ic_maskeler: {bölme: iç maske}. Dönüş: 0/255 maske.
+    """
+    lab = cv2.cvtColor(duz_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
+    L = lab[:, :, 0]
+    doygunluk = np.sqrt((lab[:, :, 1] - 128) ** 2 + (lab[:, :, 2] - 128) ** 2)
+    birlesik = np.zeros(L.shape, bool)
+    for m in ic_maskeler.values():
+        birlesik |= m > 0
+    aday = (L > l_min) & (doygunluk < renk_maks) & birlesik
+    if aday.any():
+        aday &= puruzluluk(L) < puruz_maks
+    aday = acma(aday.astype(np.uint8) * 255, disk(acma_r))
+    sonuc = np.zeros(L.shape, np.uint8)
+    if not aday.any():
+        return sonuc
+    _, etiket, ist, _ = cv2.connectedComponentsWithStats(aday, connectivity=8)
+    for m in ic_maskeler.values():
+        alan_esigi = min_alan * (m > 0).sum()
+        parcalar = np.unique(etiket[(m > 0) & (aday > 0)])
+        for i in parcalar[parcalar > 0]:
+            if ist[i, cv2.CC_STAT_AREA] >= alan_esigi:
+                sonuc[etiket == i] = 255
+    return sonuc
+
+
+def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0, taban_ust=6.0,
+                        acma_r=3, kapama_r=6, min_parca=0.004, acik_renkli=(), beyaz_kenar=0):
     """Düzeltilmiş tepside her analiz bölmesi için yemek maskesi çıkarır.
 
-    acik_renkli: bu bölmelerde beyaz yemek ipucu da kullanılır (acik_renk_maskesi).
-    Hangi bölmelerde açılacağına günün menüsü karar verir: bölmeye konabilecek
-    yemek açık renkliyse (ör. 10 Aralık'ta tatlı bölmesindeki yoğurt).
+    acik_renkli: bu bölmelerde beyaz yemek ipuçları da kullanılır (acik_renk_maskesi,
+    krem_maskesi). Menü kısıtı kapalıyken her bölmede açıktır; menü kısıtı açıkken
+    bölmeye konabilecek yemek açık renkliyse açılır.
+    beyaz_kenar: beyaz yemek ipuçları bölme içinin bu kadar piksel daha içinde aranır.
+    Varsayılan 0: bölmelerin eğimli kenarlarındaki parlama şeritlerini kalınlık
+    süzgeci (kalin_parcalar) siler; kenarı kesmek yemeğin kenara değen kısmını da kaybettirir.
+    taban_ust: alt sınırın üst sınırı (ölçeklenmiş uzaklık birimi). Temiz çelikte
+    uzaklığın %99'u ~3 birimin altındadır; 6 birimden uzak bir renk her durumda çelik değildir.
 
     Dönüş: sözlük
       "maskeler": {bolme: 0/255 maske}
@@ -214,8 +300,10 @@ def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0,
 
     # Alt sınır: duvar piksellerinin %99'u bu uzaklığın altında kalmalı.
     # Boş bölmede Otsu gürültüyü ikiye böler; alt sınır bunu engeller.
+    # Duvara dökülmüş yemek ya da kenardaki bir ambalaj bu yüzdeliği çok
+    # yükseltebilir (bir fotoğrafta 21 birim): üst sınır taban_ust.
     duvar_alt = float(np.percentile(d8[duvar > 0], 99))
-    taban = max(duvar_alt, min_esik * olcek)
+    taban = min(max(duvar_alt, min_esik * olcek), taban_ust * olcek)
 
     # Otsu her bölmede ayrı çalışır: koyu renkli bir yemek (ör. salçalı
     # sulu yemek) eşiği yükseltip başka bölmedeki soluk yemeği (makarna)
@@ -228,9 +316,14 @@ def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0,
         esikler[ad] = max(otsu, taban) / olcek
         on_plan |= ((d8 > max(otsu, taban)) & (m > 0)).astype(np.uint8) * 255
     on_plan = acma(on_plan, disk(acma_r))
-    for ad in acik_renkli:
-        if ad in ic:
-            on_plan |= acik_renk_maskesi(duz_bgr, duvar, ic[ad])
+    acik = [ad for ad in acik_renkli if ad in ic]
+    if acik:
+        dar = {ad: cv2.erode(ic[ad], np.ones((2 * beyaz_kenar + 1,) * 2, np.uint8)) for ad in acik}
+        birlesik = np.zeros_like(duvar)
+        for m in dar.values():
+            birlesik |= m
+        on_plan |= acik_renk_maskesi(duz_bgr, duvar, birlesik)
+        on_plan |= krem_maskesi(duz_bgr, dar)
     on_plan = kapama(on_plan, disk(kapama_r))
 
     maskeler = {}

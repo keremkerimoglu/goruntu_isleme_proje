@@ -2,7 +2,8 @@
 
 Her görüntü için:
   1. Her bölmeye günün menüsünden (kategorisine uygun) bir yemek atanır.
-     Yemek dokusu referans görselden kırpılıp bölmeye, düzensiz kenarlı bir
+     Yemek dokusu referans görselin ortasından (yemek bölgesi; tabak ve masa
+     kenarları hariç) kırpılıp bölmeye, düzensiz kenarlı bir
      "porsiyon" şeklinde yapıştırılır; kenarlar yumuşatılır, hafif gölge eklenir.
   2. Yemeğin rastgele %0-90'ı düzensiz lekeler halinde silinir (artık) ve
      altındaki tepsi (şablon) geri getirilir.
@@ -104,14 +105,32 @@ def prosedurel_doku(sinif, h, w, rng):
     return np.clip(doku, 0, 255).astype(np.uint8)
 
 
+def yemek_bolgesi(g, rng, oran=(0.5, 0.7), kayma=0.1):
+    """Yemek fotoğrafının ortasındaki bölgeyi kırpar (yapıştırılacak doku buradan alınır).
+
+    İnternetten gelen yemek fotoğraflarında yemek genelde ortadadır; kenarlarda tabak
+    kenarı, masa, el ya da video kapağı yazısı bulunur. Bu yüzden doku, görselin
+    ortasından rastgele boyutta (kenarların %50-70'i) ve küçük bir kaymayla (±%10)
+    alınır; böylece tepsi bölmesine tabak ya da masa yapıştırılmaz.
+    """
+    h, w = g.shape[:2]
+    s = rng.uniform(*oran)
+    ch, cw = max(8, int(h * s)), max(8, int(w * s))
+    cy = h / 2 + rng.uniform(-kayma, kayma) * h
+    cx = w / 2 + rng.uniform(-kayma, kayma) * w
+    y0 = int(np.clip(cy - ch / 2, 0, h - ch))
+    x0 = int(np.clip(cx - cw / 2, 0, w - cw))
+    return g[y0:y0 + ch, x0:x0 + cw]
+
+
 def doku_al(sinif, h, w, rng, ayrim="referans"):
     """Bölmeyi dolduracak h x w doku: referans görselden rastgele kırpım, yoksa prosedürel."""
     yollar = referans_gorselleri(sinif, ayrim=ayrim)
     if not yollar:
         return prosedurel_doku(sinif, h, w, rng), "prosedurel"
     yol = yollar[rng.integers(len(yollar))]
-    g = cv2.imread(str(yol))
-    # Görseli bölmeyi kaplayacak kadar büyüt, sonra rastgele kırp ve aynala
+    g = yemek_bolgesi(cv2.imread(str(yol)), rng)
+    # Yemek bölgesini bölmeyi kaplayacak kadar büyüt, sonra rastgele kırp ve aynala
     olcek = max(h / g.shape[0], w / g.shape[1]) * rng.uniform(1.0, 1.4)
     g = cv2.resize(g, None, fx=olcek, fy=olcek, interpolation=cv2.INTER_AREA if olcek < 1 else cv2.INTER_LINEAR)
     y0 = rng.integers(0, g.shape[0] - h + 1)

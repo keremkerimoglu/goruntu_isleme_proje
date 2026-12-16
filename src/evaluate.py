@@ -5,7 +5,8 @@ Metrikler
                       ortalama köşe hatası (piksel)
   * Segmentasyon    : IoU (şablon koordinatında, sentetik yemek maskesine göre)
   * Yemek tanıma    : doğruluk, karışıklık matrisi
-  * Kalan oran      : ortalama mutlak hata (yüzde puanı)
+  * Kalan oran      : regresyon metrikleri — MAE, RMSE, R², ortalama sapma (yüzde puanı)
+                      ve tahmin-gerçek saçılım grafiği (kalan_sacilim.png)
 
 Deneyler (yalnızca sınıflandırmayı etkiler; tespit ve segmentasyon bir kez yapılır)
   * Menü kısıtı     : tüm ayın yemekleri vs yalnızca günün menüsü
@@ -15,7 +16,17 @@ Deneyler (yalnızca sınıflandırmayı etkiler; tespit ve segmentasyon bir kez 
 Kullanım:
     python -m src.simulate --tarih 2026-12-10 --adet 100
     python -m src.evaluate data/sentetik/2026-12-10
-Sonuçlar ciktilar/degerlendirme/ altına (rapor.md, sonuclar.json, karisiklik_*.png) yazılır.
+Sonuçlar ciktilar/degerlendirme/ altına (rapor.md, sonuclar.json, karisiklik_*.png,
+kalan_sacilim.png) yazılır.
+
+Kalan oran bir sayı (yüzde) tahmini olduğu için regresyon metrikleriyle ölçülür
+(y: gerçek, ŷ: tahmin, ȳ: gerçeklerin ortalaması, n: bölme sayısı):
+    MAE  = Σ|y − ŷ| / n                 ortalama mutlak hata
+    RMSE = √(Σ(y − ŷ)² / n)             büyük hataları daha çok cezalandırır
+    R²   = 1 − Σ(y − ŷ)² / Σ(y − ȳ)²    1: kusursuz, 0: hep ortalamayı söylemek kadar iyi
+    sapma = Σ(ŷ − y) / n                 + ise sistem artığı fazla, − ise az tahmin ediyor
+Yemek tanıma sınıflandırma olduğu için orada R²/RMSE anlamlı değildir; doğruluk,
+kesinlik, duyarlılık ve F1 kullanılır (bkz. tools/egitim_raporu.py).
 """
 import argparse
 import json
@@ -73,6 +84,67 @@ def karisiklik_matrisi(gercek, tahmin, siniflar):
     for g, t in zip(gercek, tahmin):
         M[idx[g], idx[t] if t in idx else len(siniflar)] += 1
     return M
+
+
+def regresyon_metrikleri(gercek, tahmin):
+    """Kalan oran tahmini için MAE, RMSE, R², ortalama sapma ve Pearson r (NumPy)."""
+    y = np.asarray(gercek, dtype=float)
+    t = np.asarray(tahmin, dtype=float)
+    if len(y) == 0:
+        return None
+    hata = t - y
+    ss_res = float(np.sum(hata ** 2))
+    ss_tot = float(np.sum((y - y.mean()) ** 2))
+    r = float(np.corrcoef(y, t)[0, 1]) if len(y) > 1 and y.std() > 0 and t.std() > 0 else None
+    return {
+        "n": int(len(y)),
+        "mae": float(np.mean(np.abs(hata))),
+        "rmse": float(np.sqrt(np.mean(hata ** 2))),
+        "r2": (1 - ss_res / ss_tot) if ss_tot > 0 else None,
+        "sapma": float(np.mean(hata)),
+        "pearson_r": r,
+    }
+
+
+def regresyon_sklearn_ile_ayni(gercek, tahmin, metrik):
+    """Kendi R²/RMSE/MAE hesabımızı scikit-learn ile karşılaştırır (kurulu değilse None)."""
+    try:
+        from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+    except ImportError:
+        return None
+    if metrik is None or metrik["r2"] is None:
+        return None
+    return bool(np.isclose(mean_absolute_error(gercek, tahmin), metrik["mae"])
+                and np.isclose(np.sqrt(mean_squared_error(gercek, tahmin)), metrik["rmse"])
+                and np.isclose(r2_score(gercek, tahmin), metrik["r2"]))
+
+
+def kalan_sacilim_ciz(gercek, tahmin, gruplar, yol, metrik):
+    """Tahmin-gerçek saçılım grafiği (bölmeye göre renkli, y = x çizgisiyle) ve hata histogramı."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    y, t = np.asarray(gercek, float), np.asarray(tahmin, float)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.5), gridspec_kw={"width_ratios": [1.15, 1]})
+    for grup in sorted(set(gruplar)):
+        secim = np.array([g == grup for g in gruplar])
+        a1.scatter(y[secim], t[secim], s=16, alpha=0.6, label=grup)
+    a1.plot([0, 100], [0, 100], color="black", lw=1, ls="--", label="kusursuz tahmin (y = x)")
+    a1.set(xlim=(-2, 102), ylim=(-2, 102), xlabel="Gerçek kalan oran (%)", ylabel="Tahmin edilen kalan oran (%)")
+    r2 = "—" if metrik["r2"] is None else f"{metrik['r2']:.3f}"
+    a1.set_title(f"Tahmin – gerçek (n = {metrik['n']})\nR² = {r2} · RMSE = {metrik['rmse']:.1f} · "
+                 f"MAE = {metrik['mae']:.1f} puan")
+    a1.legend(fontsize=8, loc="upper left")
+    a1.grid(alpha=0.3)
+    a2.hist(t - y, bins=30, color="#4c72b0", alpha=0.8)
+    a2.axvline(0, color="black", lw=1, ls="--")
+    a2.set(xlabel="Hata: tahmin − gerçek (yüzde puanı)", ylabel="Bölme sayısı",
+           title=f"Hata dağılımı (ortalama sapma {metrik['sapma']:+.1f} puan)")
+    a2.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(yol, dpi=130)
+    plt.close(fig)
 
 
 def karisiklik_ciz(M, siniflar, adlar, yol, baslik):
@@ -230,6 +302,25 @@ def ozetle(kayitlar, adlar, cikti):
             yemek_hata.setdefault(v["gercek_sinif"], []).append(abs(v["tahmin_kalan"] - v["gercek_kalan"]))
     ozet["kalan_mae_yemek"] = {s: float(np.mean(h)) for s, h in yemek_hata.items()}
 
+    # Kalan oran regresyon metrikleri (R², RMSE, MAE, sapma) ve saçılım grafiği.
+    # "Yemekli bölmeler": içine yemek konmuş bölmeler. Boş bölmeler (gerçek ve tahmin
+    # ikisi de 0) R²'yi yapay olarak yükseltebileceği için ayrıca raporlanır.
+    gercek = [v["gercek_kalan"] for _, _, v in bolmeler]
+    tahmin = [v["tahmin_kalan"] for _, _, v in bolmeler]
+    yemekli = [(v["gercek_kalan"], v["tahmin_kalan"], b) for _, b, v in bolmeler if v["gercek_sinif"]]
+    ozet["kalan_regresyon"] = {
+        "tum_bolmeler": regresyon_metrikleri(gercek, tahmin),
+        "yemekli_bolmeler": regresyon_metrikleri([g for g, _, _ in yemekli], [t for _, t, _ in yemekli]),
+    }
+    ozet["kalan_regresyon_bolme"] = {
+        b: regresyon_metrikleri([g for g, _, bb in yemekli if bb == b], [t for _, t, bb in yemekli if bb == b])
+        for b in sorted({b for _, _, b in yemekli})}
+    ozet["kalan_sklearn_ile_ayni"] = regresyon_sklearn_ile_ayni(
+        [g for g, _, _ in yemekli], [t for _, t, _ in yemekli], ozet["kalan_regresyon"]["yemekli_bolmeler"])
+    if yemekli:
+        kalan_sacilim_ciz([g for g, _, _ in yemekli], [t for _, t, _ in yemekli], [b for _, _, b in yemekli],
+                          cikti / "kalan_sacilim.png", ozet["kalan_regresyon"]["yemekli_bolmeler"])
+
     # Tanıma: tam sistem tahmini (hat çıktısı) — boş bölmeler hariç
     tanima = [(v["gercek_sinif"], v["tahmin_sinif"]) for _, _, v in bolmeler
               if v["gercek_sinif"] and v["deneyler"]]
@@ -269,6 +360,25 @@ def rapor_md(ozet, adlar):
           f"%{100 * (ozet.get('hat_dogrulugu') or 0):.1f} |",
           f"| Kalan oran | Ortalama mutlak hata | {ozet['kalan_mae']:.1f} puan |",
           f"| Süre | Görüntü başına | {ozet['ortalama_sure_sn']:.1f} sn |", ""]
+    reg = ozet.get("kalan_regresyon", {})
+    if reg:
+        def sayi(m, k, fmt):
+            return "—" if not m or m.get(k) is None else format(m[k], fmt)
+        s += ["## Kalan oran tahmini (regresyon)", "",
+              "| Kapsam | n | MAE (puan) | RMSE (puan) | R² | Ortalama sapma (puan) | Pearson r |",
+              "|---|---|---|---|---|---|---|"]
+        for ad, anahtar in [("Yemekli bölmeler", "yemekli_bolmeler"), ("Tüm bölmeler (boşlar dahil)", "tum_bolmeler")]:
+            m = reg.get(anahtar)
+            s.append(f"| {ad} | {sayi(m, 'n', 'd')} | {sayi(m, 'mae', '.1f')} | {sayi(m, 'rmse', '.1f')} | "
+                     f"{sayi(m, 'r2', '.3f')} | {sayi(m, 'sapma', '+.1f')} | {sayi(m, 'pearson_r', '.3f')} |")
+        for b, m in ozet.get("kalan_regresyon_bolme", {}).items():
+            s.append(f"| Bölme: {b} | {sayi(m, 'n', 'd')} | {sayi(m, 'mae', '.1f')} | {sayi(m, 'rmse', '.1f')} | "
+                     f"{sayi(m, 'r2', '.3f')} | {sayi(m, 'sapma', '+.1f')} | {sayi(m, 'pearson_r', '.3f')} |")
+        s += ["", "Saçılım grafiği: `kalan_sacilim.png` (noktalar y = x çizgisine ne kadar yakınsa tahmin o kadar iyi).",
+              "R², RMSE ve MAE NumPy ile hesaplandı" + (
+                  "; scikit-learn sonucu ile **aynı** çıktı." if ozet.get("kalan_sklearn_ile_ayni") else
+                  "; scikit-learn sonucu ile **farklı** çıktı (kontrol edin)." if ozet.get("kalan_sklearn_ile_ayni") is False
+                  else "."), ""]
     s += ["## Bölme bazında", "", "| Bölme | IoU | Kalan oran MAE |", "|---|---|---|"]
     for b in ozet["iou_bolme"]:
         s.append(f"| {b} | {ozet['iou_bolme'][b]:.3f} | {ozet['kalan_mae_bolme'][b]:.1f} |")

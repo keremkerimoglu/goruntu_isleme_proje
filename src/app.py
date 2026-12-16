@@ -80,6 +80,9 @@ def menu_kontrol_metni(s):
     durum = s.get("menu_durumu")
     if durum == "menude_yok":
         return f"⚠️ YOLO \"{ad(s['yolo_tahmin'])}\" gördü; menüde yok, menüden en yakını seçildi"
+    if durum == "menude_yok_uyari":
+        oneri = f" (menüde en olası: {ad(s['menu_onerisi'])})" if s.get("menu_onerisi") else ""
+        return f"⚠️ Menüde yok{oneri}"
     if durum == "dogrulandi" and s.get("yontem") == "yolo":
         return "✅ YOLO tahmini menüyle uyuşuyor"
     return MENU_DURUMU_METNI.get(durum, "")
@@ -106,8 +109,14 @@ with st.sidebar:
                       help="YOLO ana yöntem; k-NN (kendi kodumuz) her sonuçta karşılaştırma olarak da hesaplanır.")
     if not model_var:
         st.caption(f"YOLO modeli yok ({MODEL_YOLU.relative_to(KOK)}). Eğitim: `python tools/yolo_egit.py`")
-    menu_kisiti = st.checkbox("Menü kısıtı (yalnızca günün yemekleri)", value=True)
-    bolme_ipucu = st.checkbox("Bölme ipucu (bölmeye uygun kategori)", value=True)
+    menu_kisiti = st.checkbox(
+        "Menü kısıtı (yalnızca günün yemekleri)", value=False,
+        help="Kapalıyken model bütün yemekler arasından seçer; menü yalnızca uyarı için kullanılır. "
+             "Menü yanlış olabilir (10 Aralık: menüde ıspanak, tepside taze fasulye). Yalnızca son çare.")
+    bolme_ipucu = st.checkbox(
+        "Bölme ipucu (bölmeye uygun kategori)", value=False, disabled=not menu_kisiti,
+        help="Yalnızca menü kısıtıyla çalışır. Bu yemekhanede çorba bazen ana yemek bölmesinde, "
+             "kuru fasulye çorba bölmesinde veriliyor; bu yüzden kapalı.")
     with st.expander("k-NN ayarları"):
         grup = st.selectbox("Öznitelikler", ["renk+doku", "renk", "doku"])
         k = st.slider("k (komşu sayısı)", 1, 15, 5, step=2)
@@ -117,7 +126,6 @@ yolo = yolo_modeli(MODEL_YOLU.stat().st_mtime if model_var else 0) if yontem == 
 if yontem == "YOLO" and yolo is None:
     st.sidebar.error("YOLO modeli yüklenemedi (onnxruntime kurulu mu?). k-NN kullanılıyor.")
 bilgi, sablon_gri, sablon_renkli, duvar = sabitler()
-ay = menu_mod.ay_menusu(baglanti)
 acik_renkli = ref.acik_renkliler()
 gunun_siniflari = {m["sinif"] for m in gunun if m["kategori"] != "icecek"}
 if yolo is not None:
@@ -156,7 +164,7 @@ with sekme_tahmin:
             try:
                 with st.spinner("Tepsi bulunuyor ve analiz ediliyor..."):
                     r = analiz_et(goruntu, gunun, knn, grup=grup, menu_kisiti=menu_kisiti,
-                                  bolme_ipucu=bolme_ipucu, ay_menusu=ay, bilgi=bilgi, sablon=sablon_gri,
+                                  bolme_ipucu=bolme_ipucu, ay_menusu=None, bilgi=bilgi, sablon=sablon_gri,
                                   acik_renkli_siniflar=acik_renkli, yolo=yolo)
             except ValueError as e:
                 st.error(f"Tepsi bulunamadı: {e}. Tepsinin tamamı kadrajda olacak şekilde, üstten çekin.")
@@ -171,9 +179,12 @@ with sekme_tahmin:
         satirlar = []
         for bolme, s in r["bolmeler"].items():
             satir = {"Bölme": BOLME_ADLARI.get(bolme, bolme),
-                     "Yemek": ad(s["sinif"]) if s["sinif"] else "— (boş / tanınamadı)",
+                     "Yemek": (ad(s["sinif"]) + (" (bölmenin tamamından; miktar ölçülemedi)"
+                                                 if s.get("kalan_olculemedi") else "")) if s["sinif"]
+                     else ("— (boş)" if s.get("model_bos_dedi") else "— (boş / tanınamadı)"),
                      "Menü kontrolü": menu_kontrol_metni(s),
-                     "Dolu %": s["kalan_yuzde"], "Boş %": round(100 - s["kalan_yuzde"], 1),
+                     "Dolu %": None if s.get("kalan_olculemedi") else s["kalan_yuzde"],
+                     "Boş %": None if s.get("kalan_olculemedi") else round(100 - s["kalan_yuzde"], 1),
                      "Güven": s["guven"]}
             if yolo is not None:
                 satir["k-NN (kıyas)"] = ad(s["knn_sinif"])
@@ -286,10 +297,14 @@ def hizli_analiz(duz, gunun_menusu):
     """Sentetik tepsiyi perspektif adımı olmadan analiz eder (yalnızca segmentasyon + tanıma)."""
     _, adimlar = on_isle(duz, maske=duvar)
     wb = adimlar["beyaz_dengesi"]
-    izinli = {b: izinli_siniflar(b, gunun_menusu if menu_kisiti else ay, bolme_ipucu) for b in BOLME_ADLARI}
-    acik = [b for b, s in izinli.items() if s and set(s) & acik_renkli]
+    izinli = {b: izinli_siniflar(b, gunun_menusu if menu_kisiti else None, bolme_ipucu) for b in BOLME_ADLARI}
+    acik = [b for b, s in izinli.items() if s is None or set(s) & acik_renkli]
+    gunun_set = {m["sinif"] for m in gunun_menusu if m["kategori"] != "icecek"}
     seg = yemek_segmentasyonu(wb, bilgi, acik_renkli=acik)
-    tanima = bolmeleri_tani(wb, seg["maskeler"], izinli, knn, grup, yolo)
+    tanima = bolmeleri_tani(wb, seg["maskeler"], izinli, knn, grup, yolo, gunun=gunun_set, bilgi=bilgi)
+    for b, t in tanima.items():
+        if t["model_bos_dedi"]:
+            seg["maskeler"][b][:] = 0
     oran = kalan_oranlari(seg["maskeler"], bilgi, yemekler={b: t["sinif"] for b, t in tanima.items() if t["sinif"]})
     return {b: {**t, "kalan_yuzde": oran[b]["kalan_yuzde"]} for b, t in tanima.items()}
 
@@ -312,7 +327,7 @@ with sekme_sim:
             foto, duz, _, gercek = tepsi_uret(gunun, rng, sablon_renkli, bilgi)
             if tam_hat:
                 tahmin = analiz_et(foto, gunun, knn, grup=grup, menu_kisiti=menu_kisiti, bolme_ipucu=bolme_ipucu,
-                                   ay_menusu=ay, bilgi=bilgi, sablon=sablon_gri,
+                                   ay_menusu=None, bilgi=bilgi, sablon=sablon_gri,
                                    acik_renkli_siniflar=acik_renkli, yolo=yolo)["bolmeler"]
             else:
                 tahmin = hizli_analiz(duz, gunun)
