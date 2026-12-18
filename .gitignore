@@ -32,7 +32,7 @@ TurkishFoods-25/
 data/gercek/**/*.jpg
 data/gercek/**/*.jpeg
 data/gercek/**/*.png
-data/dolu/
+data/dolu/*
 data/bos_tepsiler/
 
 # İndirilen diğer veri setleri (Roboflow, Kaggle); repoya girmez
@@ -68,3 +68,32 @@ nohup.out
 .vscode/
 Thumbs.db
 desktop.ini
+
+# İstisna: TEST tepsilerinin fotoğrafları repoya girer (~6,5 MB), böylece repoyu indiren herkes
+# python tools/gercek_karsilastir.py ile aynı test sonucunu alabilir. Eğitim fotoğrafları girmez.
+# Liste data/gercek/etiketler.csv'deki ayrim=test satırlarından alındı; test fotoğrafı eklenirse buraya da eklenmeli.
+!data/dolu/2026-12-08_dolu_002.jpg
+!data/dolu/2026-12-14_dolu_004.jpg
+!data/dolu/2026-12-14_dolu_005.jpg
+!data/dolu/2026-12-14_dolu_006.jpg
+!data/gercek/2026-12-08/2026-12-08_001.jpg
+!data/gercek/2026-12-08/2026-12-08_003.jpg
+!data/gercek/2026-12-08/2026-12-08_005.jpg
+!data/gercek/2026-12-09/2026-12-09_001.jpg
+!data/gercek/2026-12-10/2026-12-10_001.jpg
+!data/gercek/2026-12-10/2026-12-10_003.jpg
+!data/gercek/2026-12-10/2026-12-10_005.jpg
+!data/gercek/2026-12-10/2026-12-10_007.jpg
+!data/gercek/2026-12-10/2026-12-10_009.jpg
+!data/gercek/2026-12-10/2026-12-10_011.jpg
+!data/gercek/2026-12-14/2026-12-14_002.jpg
+!data/gercek/2026-12-14/2026-12-14_003.jpg
+!data/gercek/2026-12-14/2026-12-14_004.jpg
+!data/gercek/2026-12-14/2026-12-14_005.jpg
+!data/gercek/2026-12-14/2026-12-14_006.jpg
+!data/gercek/2026-12-14/2026-12-14_014.jpg
+!data/gercek/2026-12-14/2026-12-14_015.jpg
+!data/gercek/2026-12-14/2026-12-14_016.jpg
+!data/gercek/2026-12-14/2026-12-14_017.jpg
+!data/gercek/2026-12-14/2026-12-14_018.jpg
+!data/gercek/2026-12-14/2026-12-14_019.jpg
