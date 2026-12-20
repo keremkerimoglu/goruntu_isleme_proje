@@ -121,6 +121,23 @@ Eski test tepsilerinde v6 yemekte v5 kadar (24/31), boşta daha iyi (12/14, v5 6
 
 Arayüzdeki "Menü kısıtı" kutusu (son çare; varsayılan kapalı) açılırsa model yalnızca günün yemekleri arasından seçer: menüde olmayan bir yemek görürse menüdeki adaylardan en olasısı yazılır, model günün yemeklerinin hiçbirini tanımıyorsa k-NN kullanılır. "Bölme ipucu" yalnızca menü kısıtıyla birlikte çalışır ve adayları bölmenin kategorisiyle (çorba, ana/yan, ek) sınırlar.
 
+## Doluluk: ne kadar yendi?
+
+Her bölme için üç seviye verilir: **hiç yenmemiş**, **az yenmiş** (bir kısmı yenmiş, belirgin yemek kalmış), **bitmiş** (boş, yalnızca iz ya da peçete/bardak gibi yemek dışı nesne). Bunu `models/doluluk_cls.onnx` modeli bölmenin tamamına bakarak söyler (`src/doluluk.py`); arayüzde "Durum" sütunu, `src/servis.py` çıktısında `doluluk` alanıdır.
+
+**Neden alan oranı yetmedi.** Eski yöntem kalan yüzdeyi bölütmenin bulduğu yemek alanından hesaplıyordu: yemek pikseli / (bölme alanı × 0,85). Çorba, pilav ve yoğurt çeliğe renkçe çok yakın olduğu için bölütme dolu bir bölmede bile alan bulamayabiliyor; ince bir iz ise tam kalınlıkta yemek gibi sayılıyor. Test bölmelerinde eski yöntem hiç yenmemiş 24 bölmenin 8'ine "bitmiş" dedi.
+
+**Yöntem.** Etiketli gerçek tepsi bölmelerinin (beyaz dengesi yapılmış, düzeltilmiş tepsiden bölmenin tamamı) üç seviyeyle etiketlenmesi (`data/gercek/etiketler.csv`, `doluluk` sütunu) ve ImageNet'te önceden eğitilmiş yolo26s-cls'nin bu kırpımlarla ince ayarlanması (transfer öğrenme). Eğitim/test ayrımı yemek etiketleriyle aynıdır; boş tepsi fotoğraflarının bölmeleri eğitime "bitmiş" olarak eklenir. Veri az (160 eğitim bölmesi) olduğu için sabit 30 tur kullanılır, en iyi tur seçilmez. Ara denemeler (aynı test bölmelerinde): elle tasarlanmış doku/renk öznitelikleri + lojistik regresyon %77-78, ImageNet gömmeleri + lojistik regresyon (doğrusal yoklama) %83, ince ayar %90.
+
+**Sonuç** (99 test bölmesi, eğitimde hiç kullanılmadı; `python tools/doluluk_egit.py --olc`, ayrıntı `ciktilar/doluluk_testi.md`):
+
+| Yöntem | Doğru |
+|---|---|
+| Eski: bölütme alanı, eşik %10 / %60 | %72,7 (72/99) |
+| Doluluk modeli | %89,9 (89/99) |
+
+Hataların çoğu "az yenmiş" ile komşu seviyeler arasında (ör. dibinde çorba kalmış bölme). Etiketler tek kişinin gözüne dayanır ve sınırdaki bölmelerde tartışmalıdır; testler de eğitimle aynı günlerden. Yeniden eğitmek için: `python tools/doluluk_egit.py` (GPU'da birkaç dakika, CPU'da ~10 dakika). Bölütmenin alanından hesaplanan "Dolu %" sütunu karşılaştırma için arayüzde kalır.
+
 ## Günlük analiz
 
 Her tepsi bir kişi sayılır: o gün analiz edilen tepsi sayısı servis sayısıdır. Test için servis sayısı arayüzde elle girilebilir (ör. 3000); bu durumda fotoğraflanan tepsiler örneklem kabul edilir ve sonuçlar %95 güven aralığıyla genellenir (`src/analiz.py`).
@@ -145,7 +162,7 @@ fotoğraf ─► 1 yeniden boyutlandırma
 | Adım | Dosya | Yöntem |
 |---|---|---|
 | 1-3 | `src/preprocess.py` | Ayrılabilir Gauss filtresi (kendi konvolüsyonumuz), gray-world (tepsi duvarlarına göre), CLAHE (OpenCV, L kanalı) |
-| 2 | `src/tray_detect.py` | Aday dörtgenler: Canny + kontur + `approxPolyDP`, kenar şeridinden arka plan renk modeli (k-means), şablon eşleştirme (NCC). Adaylar şablonla yöne duyarlı kenar benzerliğiyle puanlanır, kaba-ince yerel aramayla ince ayarlanır. |
+| 2 | `src/tray_detect.py` | Aday dörtgenler: Canny + kontur + `approxPolyDP`, kenar şeridinden arka plan renk modeli (k-means), şablon eşleştirme (NCC). Tepsi kadrajı dolduruyorsa fotoğrafın kendisi de aday olur; tepsi için fazla uzun dörtgenler (kenar oranı > 2,1, ör. yalnızca üst sıra bölmeler) elenir. Adaylar şablonla yöne duyarlı kenar benzerliğiyle 4 dönmede ve 4 aynalı yönde puanlanır (kaşık bölmesi sağda olan aynalı tepsi modelleri için); aynalı yön ancak düz yönden 0,05 daha benzerse seçilir. Kaba-ince yerel aramayla ince ayarlanır. |
 | 2 | `src/tray_template.py` | Homografi, 4 yön arasından seçim, köşe ince ayarı, bölme maskeleri |
 | 5 | `src/segment.py` | Çelik rengi aynı fotoğraftaki tepsi duvarlarından öğrenilir (medyan/MAD). Bölme başına Otsu (kendi), duvarlardan alt sınır (en çok 6 birim: duvara dökülen yemek ya da ambalaj eşiği yükseltmesin), açma/kapama (kendi), bağlı bileşen. Beyaz yemekler için iki ipucu: parlaklık (ince parlama şeritleri yeniden inşa ile açmayla silinir) ve mat-pürüzsüz yüzey (Sobel gradyanı, kendi konvolüsyonumuz; düğün çorbası gibi kıvamlı yemekler). |
 | 6 | `src/yolo.py`, `tools/yolo_egit.py` | YOLO sınıflandırma (ONNX, onnxruntime), menüyle karşılaştırma |
@@ -166,10 +183,10 @@ Kalan oran: `kalan % = yemek pikselleri / tam porsiyon pikselleri × 100`. Tam p
 data/
   tepsi/          boş tepsi fotoğrafı, şablon (sablon.png), bölme geometrisi (bolmeler.json)
   ornekler/       gerçek artık fotoğrafları (+ elle işaretlenmiş köşeler)
-  gercek/<tarih>/ yemekhanede çekilen artık tepsiler (fotoğraflar repoya konmaz; <foto>.koseler.json elle köşeler repodadır)
+  gercek/<tarih>/ yemekhanede çekilen artık tepsiler (fotoğraflar ve <foto>.koseler.json elle köşeler repodadır)
   gercek/etiketler.csv  her tepsi bölmesinin yemeği ve eğitim/test ayrımı
-  dolu/           dolu tepsiler (tam porsiyon ölçümü) — repoya konmaz
-  bos_tepsiler/   yemek konmamış tepsi fotoğrafları (boş bölme sınıfı için) — repoya konmaz
+  dolu/           dolu tepsiler (tam porsiyon ölçümü)
+  bos_tepsiler/   yemek konmamış tepsi fotoğrafları (boş bölme sınıfı için)
   menu/           aylık menü (aralik_2026.jpg kaynak, aralik_2026.csv elle aktarılmış)
   referans/<sinif>/        k-NN referans görselleri (%70)  — repoya konmaz
   referans/<sinif>/test/   test görselleri (%30)           — repoya konmaz

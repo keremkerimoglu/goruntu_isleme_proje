@@ -30,6 +30,7 @@ def test_ornek_tepsi_json(servis):
     assert [b["bolme"] for b in r["bolmeler"]] == ["corba", "tatli_yogurt", "ana_yemek_1", "ana_yemek_2"]
     for b in r["bolmeler"]:
         assert b["durum"] in ("yemek", "bos")
+        assert b["doluluk"] in ("dolu", "kismen", "bitmis") and b["doluluk_adi"]   # models/doluluk_cls.onnx var
         if b["durum"] == "bos":
             assert b["yemek"] is None and b["kalan_yuzde"] is None and b["adaylar"] == []
         else:

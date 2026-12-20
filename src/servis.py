@@ -23,6 +23,8 @@ Dönüş:
          "guven": 0.93 | None,                 # modelin olasılığı (0-1)
          "kalan_yuzde": 41.5 | None,           # bölmede kalan yemek; ölçülemediyse None
          "miktar_olculemedi": False,           # yemek bölmenin tamamından tanındı, alanı bulunamadı
+         "doluluk": "dolu" | "kismen" | "bitmis" | None,   # doluluk modeli (src/doluluk.py) yoksa None
+         "doluluk_adi": "Hiç yenmemiş" | "Az yenmiş" | "Bitmiş", "doluluk_guven": 0.91 | None,
          "menu_uyarisi": "Menüde yok ..." | None,   # yalnızca tarih verildiyse
          "adaylar": [{"yemek", "yemek_adi", "olasilik"}, ...]},   # en olası 5
         ...],
@@ -44,6 +46,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src import menu as menu_mod  # noqa: E402
+from src.doluluk import model_yukle as doluluk_modeli_yukle  # noqa: E402
 from src.pipeline import analiz_et, siniflandirici_hazirla  # noqa: E402
 from src.segment import maskeleri_ciz  # noqa: E402
 from src.tray_template import KOK, bolmeleri_yukle, sablonu_yukle  # noqa: E402
@@ -75,6 +78,7 @@ class TepsiServisi:
         """model_yolu: ONNX modeli. knn=True: k-NN karşılaştırması da hesaplanır (açılışta referans
         görsellerinin öznitelikleri çıkarıldığı için yavaş açılır; sonuç değişmez, yalnızca knn_sinif eklenir)."""
         self.yolo = YoloSiniflandirici(model_yolu)
+        self.doluluk = doluluk_modeli_yukle()             # models/doluluk_cls.onnx yoksa None
         self.bilgi, self.sablon = bolmeleri_yukle(), sablonu_yukle()
         db = self._db()
         self.adlar = menu_mod.sinif_adlari(db)
@@ -105,7 +109,7 @@ class TepsiServisi:
         gunun = menu_mod.gunun_menusu(self._db(), tarih) if tarih else []
         try:
             r = analiz_et(goruntu, gunun, self.knn, menu_kisiti=False, bolme_ipucu=False, ay_menusu=None,
-                          bilgi=self.bilgi, sablon=self.sablon, yolo=self.yolo)
+                          bilgi=self.bilgi, sablon=self.sablon, yolo=self.yolo, doluluk_modeli=self.doluluk)
         except ValueError as e:
             return {"tepsi_bulundu": False,
                     "hata": f"Tepsi bulunamadı: {e}. Tepsinin tamamı kadrajda olacak şekilde, üstten çekin."}
@@ -126,6 +130,8 @@ class TepsiServisi:
                 "guven": None if s.get("guven") is None else round(float(s["guven"]), 3),
                 "kalan_yuzde": None if (not yemek or olculemedi) else float(s["kalan_yuzde"]),
                 "miktar_olculemedi": olculemedi,
+                "doluluk": s.get("doluluk"), "doluluk_adi": s.get("doluluk_adi"),
+                "doluluk_guven": s.get("doluluk_guven"),
                 "menu_uyarisi": uyari,
                 "adaylar": [{"yemek": a, "yemek_adi": self.ad(a), "olasilik": round(float(p), 3)}
                             for a, p in adaylar[:ADAY_SAYISI]] if yemek else [],

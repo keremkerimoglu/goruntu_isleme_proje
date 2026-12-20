@@ -8,12 +8,15 @@ Adımlar (raporda ve arayüzde aynı sırayla gösterilir):
   5. Yemek segmentasyonu ve kalan oran
   6. Öznitelik çıkarma ve k-NN (günün menüsü + bölme ipucu ile sınırlı)
 """
+import hashlib
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from src.classify import KNN, ana_bolmeleri_ayir, eksik_ana_yemegi_tamamla, izinli_siniflar
+from src.doluluk import SEVIYE_ADLARI, doluluk_tahmini
 from src.features import oznitelik_vektoru, renk_istatistikleri
 from src.preprocess import on_isle, yeniden_boyutlandir
 from src.segment import duvar_maskesi, kalan_oranlari, yemek_segmentasyonu
@@ -42,12 +45,53 @@ class ReferansKumesi:
                 if L > l_min and np.hypot(a - 0.5, b - 0.5) < renk_maks}
 
 
-def referans_kumesi(siniflar, grup="renk+doku", prosedurel_ornek=20, tohum=0, ayrim="referans"):
+ONBELLEK_KLASORU = Path(__file__).resolve().parent.parent / "data" / "onbellek" / "oznitelik"
+
+
+def _onbellek_anahtari(grup, yollar):
+    """Görsel listesi (ad, boyut, değişme zamanı) ve öznitelik grubundan karma: biri değişirse yeniden hesaplanır."""
+    h = hashlib.sha1(grup.encode())
+    for yol in yollar:
+        st = yol.stat()
+        h.update(f"{yol.name}|{st.st_size}|{int(st.st_mtime)}\n".encode())
+    return h.hexdigest()
+
+
+def _onbellek_dosyasi(sinif, grup, ayrim):
+    return ONBELLEK_KLASORU / grup / (f"{sinif}.npz" if ayrim == "referans" else f"{sinif}_{ayrim}.npz")
+
+
+def _onbellekten_oku(sinif, grup, yollar, ayrim="referans"):
+    dosya = _onbellek_dosyasi(sinif, grup, ayrim)
+    try:
+        with np.load(dosya) as d:
+            if str(d["anahtar"]) == _onbellek_anahtari(grup, yollar):
+                return d["X"], d["lab"]
+    except (OSError, KeyError, ValueError):
+        pass
+    return None
+
+
+def _onbellege_yaz(sinif, grup, yollar, X, lab, ayrim="referans"):
+    try:
+        dosya = _onbellek_dosyasi(sinif, grup, ayrim)
+        dosya.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(dosya, anahtar=_onbellek_anahtari(grup, yollar), X=X, lab=lab)
+    except OSError:
+        pass                                             # yazılamazsa önbelleksiz devam
+
+
+def referans_kumesi(siniflar, grup="renk+doku", prosedurel_ornek=20, tohum=0, ayrim="referans",
+                    onbellek_kullan=True):
     """Her sınıfın referans görsellerinden öznitelik çıkarır.
 
     Referans görselin tamamı yemek kabul edilir (görseller yalnızca yemek
     bölgesi kalacak şekilde kırpılmıştır). Bir sınıf için görsel yoksa
     TEST AMAÇLI prosedürel dokular kullanılır ve kaynak="prosedurel" işaretlenir.
+
+    Öznitelikler sınıf başına data/onbellek/oznitelik/<grup>/<sinif>.npz dosyasına yazılır: binlerce
+    görselin özniteliğini çıkarmak dakikalar sürdüğü için arayüz yalnızca ilk açılışta (ya da o
+    sınıfın görselleri değişince) bekler. Sonuç önbellekli ve önbelleksiz aynıdır.
     """
     rng = np.random.default_rng(tohum)
     bilgi = bolmeleri_yukle()
@@ -58,11 +102,25 @@ def referans_kumesi(siniflar, grup="renk+doku", prosedurel_ornek=20, tohum=0, ay
         yollar = referans_gorselleri(sinif, ayrim=ayrim)
         ornekler = []   # (görüntü, maske)
         if yollar:
-            for yol in yollar:
-                g = cv2.imread(str(yol))
-                if g is not None:
-                    ornekler.append((yeniden_boyutlandir(g, 400), None))
             kaynak[sinif] = "gorsel"
+            onbellek = _onbellekten_oku(sinif, grup, yollar, ayrim) if onbellek_kullan else None
+            if onbellek is None:
+                vektorler, renkler = [], []
+                for yol in yollar:
+                    g = cv2.imread(str(yol))
+                    if g is not None:
+                        g = yeniden_boyutlandir(g, 400)
+                        vektorler.append(oznitelik_vektoru(g, None, grup))
+                        renkler.append(renk_istatistikleri(g, None)[:3])
+                onbellek = (np.array(vektorler), np.array(renkler))
+                if onbellek_kullan:
+                    _onbellege_yaz(sinif, grup, yollar, *onbellek, ayrim=ayrim)
+            vektorler, renkler = onbellek
+            X.extend(vektorler)
+            Y.extend([sinif] * len(vektorler))
+            if len(renkler):
+                lab[sinif] = renkler.mean(axis=0)
+            continue
         else:
             for _ in range(prosedurel_ornek):
                 doku = prosedurel_doku(sinif, h, w, rng)
@@ -178,9 +236,23 @@ def bolmeleri_tani(wb_bgr, maskeler, izinli, knn, grup="renk+doku", yolo=None, g
 # --------------------------------------------------------------------------
 # Tahmin
 # --------------------------------------------------------------------------
+def doluluk_alanlari(model, wb_bgr, bilgi, bolme, tanima):
+    """Doluluk seviyesi (src.doluluk): hiç yenmemiş / az yenmiş / bitmiş.
+
+    Model yoksa alanlar None'dır. Yemek modeli bölmeye boş dediyse bölme bitmiştir.
+    Yemek tanınmadıysa da seviye yazılır (bölütmenin kaçırdığı bir kalıntıyı model görebilir).
+    """
+    if model is None:
+        return {"doluluk": None, "doluluk_adi": None, "doluluk_guven": None}
+    if tanima["model_bos_dedi"]:
+        return {"doluluk": "bitmis", "doluluk_adi": SEVIYE_ADLARI["bitmis"], "doluluk_guven": None}
+    d = doluluk_tahmini(model, bolme_kirpimi(wb_bgr, bilgi, bolme))
+    return {"doluluk": d["seviye"], "doluluk_adi": d["seviye_adi"], "doluluk_guven": d["guven"]}
+
+
 def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
               menu_kisiti=True, bolme_ipucu=True, ay_menusu=None, bilgi=None, sablon=None,
-              acik_renkli_siniflar=(), yolo=None):
+              acik_renkli_siniflar=(), yolo=None, doluluk_modeli=None):
     """Bir tepsi fotoğrafını analiz eder.
 
     goruntu: BGR fotoğraf
@@ -192,6 +264,8 @@ def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
     ay_menusu: menü kısıtı kapalıyken kullanılacak tüm ayın yemekleri (sinif, kategori);
                None ise hiç kısıt yoktur (bütün yemekler) ve menü yalnızca uyarı için kullanılır.
     acik_renkli_siniflar: beyaza yakın yemekler (ReferansKumesi.acik_renkliler()).
+    doluluk_modeli: src.doluluk.model_yukle() veya None; verilirse her bölmeye "doluluk"
+          (dolu / kismen / bitmis), "doluluk_adi" ve "doluluk_guven" eklenir.
     yolo: YoloSiniflandirici veya None. Verilirse tanımanın ana yöntemi YOLO'dur,
           k-NN her bölmede karşılaştırma olarak da hesaplanır.
 
@@ -240,5 +314,6 @@ def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
                         # yemek bölmenin tamamından tanındıysa bölütme alanı bulamamıştır
                         "kalan_olculemedi": t["kaynak"] == "bolme" and t["sinif"] is not None,
                         "yemek_piksel": oranlar[bolme]["yemek_piksel"],
-                        "esik": round(seg["esikler"][bolme], 2)}
+                        "esik": round(seg["esikler"][bolme], 2),
+                        **doluluk_alanlari(doluluk_modeli, on_adimlar["beyaz_dengesi"], bilgi, bolme, t)}
     return {"bolmeler": sonuc, "tespit": tespit, "ara": ara, "homografi": M, "olcek": olcek}

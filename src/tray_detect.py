@@ -196,21 +196,50 @@ class SablonKarsilastirici:
         duz = cv2.warpPerspective(self.gri, M, (self.w, self.h))
         return yonlu_benzerlik(yonlu_kenar(duz), self.sablon_harita)
 
-    def en_iyi_yon(self, dortgen):
-        """Dörtgenin 4 yönünü dener; (skor, o yönde sıralı köşeler) döndürür."""
+    def en_iyi_yon(self, dortgen, ayna=False):
+        """Dörtgenin 4 yönünü dener; (skor, o yönde sıralı köşeler) döndürür.
+
+        ayna=True: köşe sırası ters çevrilir (saat yönünün tersi), homografi görüntüyü aynalar. Bazı tepsi
+        modelleri bizimkinin ayna görüntüsüdür (kaşık bölmesi sağda, küçük bölme sol üstte); aynalanınca
+        düzeltilmiş tepsi yine şablon düzenine gelir.
+        """
         sirali = koseleri_sirala(dortgen)
+        if ayna:
+            sirali = sirali[::-1]
         adaylar = [np.roll(sirali, -k, axis=0).astype(np.float32) for k in range(4)]
         skorlar = [self(a) for a in adaylar]
         i = int(np.argmax(skorlar))
         return skorlar[i], adaylar[i]
 
 
-def makul_mu(dortgen, goruntu_boyutu, min_alan=0.10):
-    """Çok küçük, içbükey veya kendini kesen dörtgenleri eler."""
+AYNA_PAYI = 0.05   # aynalı yön ancak düz yönden bu kadar daha benzerse seçilir
+
+
+def kadraj_adaylari(goruntu, paylar=(0.0, 0.02, 0.05)):
+    """Tepsi kadrajı dolduruyorsa (yakın çekim, kenarları fotoğraftan taşmış) kontur ve arka plan
+    adayları tepsinin tamamını bulamaz; fotoğrafın kendisi ve biraz içerisi aday olarak eklenir.
+    Hangisinin seçileceğine yine şablon benzerliği ve ince ayar karar verir."""
+    h, w = goruntu.shape[:2]
+    return [np.float32([[w * p, h * p], [w * (1 - p) - 1, h * p], [w * (1 - p) - 1, h * (1 - p) - 1], [w * p, h * (1 - p) - 1]])
+            for p in paylar]
+
+
+def kenar_orani(dortgen):
+    """Karşılıklı kenar ortalamalarının oranı (uzun / kısa). Tepsimizde 1,5; gerçek çekimlerde 1,2-1,7."""
+    d = koseleri_sirala(np.float32(dortgen))
+    kenar = [float(np.linalg.norm(d[(i + 1) % 4] - d[i])) for i in range(4)]
+    a, b = (kenar[0] + kenar[2]) / 2, (kenar[1] + kenar[3]) / 2
+    return max(a, b) / max(min(a, b), 1e-6)
+
+
+def makul_mu(dortgen, goruntu_boyutu, min_alan=0.10, maks_oran=2.1):
+    """Çok küçük, içbükey, kendini kesen ya da tepsi için fazla uzun (ör. yalnızca üst sıra bölmeleri)
+    dörtgenleri eler."""
     d = np.float32(dortgen)
     h, w = goruntu_boyutu
     alan = cv2.contourArea(koseleri_sirala(d))
-    return cv2.isContourConvex(koseleri_sirala(d).reshape(-1, 1, 2)) and alan >= min_alan * h * w
+    return (cv2.isContourConvex(koseleri_sirala(d).reshape(-1, 1, 2)) and alan >= min_alan * h * w
+            and kenar_orani(d) <= maks_oran)
 
 
 def tepsiyi_bul(goruntu, sablon=None, bilgi=None, kac_aday=4):
@@ -227,33 +256,41 @@ def tepsiyi_bul(goruntu, sablon=None, bilgi=None, kac_aday=4):
 
     adaylar = ([("kontur", d) for d in kontur_adaylari(goruntu)]
                + [("arka_plan", d) for d in arka_plan_adaylari(goruntu)]
+               + [("kadraj", d) for d in kadraj_adaylari(goruntu)]
                + [("sablon_eslestirme", d) for d in sablon_eslestirme_adaylari(goruntu, sablon)])
     adaylar = [(k, d) for k, d in adaylar if makul_mu(d, gri.shape)]
     if not adaylar:
         raise ValueError("Tepsi adayı bulunamadı; köşeleri elle seçin.")
 
-    # Hızlı puan: 300x200 çözünürlükte, 4 yön
+    # Hızlı puan: 300x200 çözünürlükte, 4 yön; ayrıca 4 aynalı yön
     karsilastir = SablonKarsilastirici(gri, sablon, genislik, yukseklik, olcek=0.25)
-    puanli = sorted(((*karsilastir.en_iyi_yon(d), kaynak) for kaynak, d in adaylar),
-                    key=lambda t: -t[0])
-
-    # En iyi birkaç aday büyük adımlarla ince ayarlanır.
-    # Adımlar görüntü boyutuna göre ölçeklenir (2048 px için 64 -> 4 piksel).
     birim = max(goruntu.shape[:2]) / 2048
     adimlar = tuple(max(1, int(a * birim)) for a in (64, 32, 16, 8, 4))
-    inceltilmis = []
-    for s, k, kaynak in puanli[:kac_aday]:
-        k2, s2 = yerel_arama(k, karsilastir, adimlar)
-        inceltilmis.append((s2, kaynak, k2, s))
-    s2, kaynak, koseler, s = max(inceltilmis, key=lambda t: t[0])
+
+    def en_iyisi(ayna):
+        # En iyi birkaç aday büyük adımlarla ince ayarlanır.
+        # Adımlar görüntü boyutuna göre ölçeklenir (2048 px için 64 -> 4 piksel).
+        puanli = sorted(((*karsilastir.en_iyi_yon(d, ayna), kaynak) for kaynak, d in adaylar), key=lambda t: -t[0])
+        inceltilmis = [(*yerel_arama(k, karsilastir, adimlar)[::-1], kaynak, s) for s, k, kaynak in puanli[:kac_aday]]
+        s2, k2, kaynak, s = max(inceltilmis, key=lambda t: t[0])
+        return s2, kaynak, k2, s, puanli
+
+    duz_sonuc, ayna_sonuc = en_iyisi(False), en_iyisi(True)
+    # Ayna, düz yönden açıkça iyiyse seçilir: bizim tepsimizde de bazı aynalı yönler (üst ve alt sıra
+    # yer değiştirmiş) kenar benzerliğinde düz yöne yakın puan alabiliyor.
+    aynali = ayna_sonuc[0] > duz_sonuc[0] + AYNA_PAYI
+    s2, kaynak, koseler, s, puanli = ayna_sonuc if aynali else duz_sonuc
 
     rapor = {
         "aday_sayisi": {ad: sum(1 for a, _ in adaylar if a == ad)
-                        for ad in ("kontur", "arka_plan", "sablon_eslestirme")},
+                        for ad in ("kontur", "arka_plan", "kadraj", "sablon_eslestirme")},
         "kazanan_kaynak": kaynak,
         "benzerlik_ilk": round(float(s), 3),
         "benzerlik_ince_ayar": round(float(s2), 3),
         "denenen_adaylar": [(a, round(float(p), 3)) for p, _, a in puanli[:kac_aday]],
+        "aynali": bool(aynali),
+        "benzerlik_duz": round(float(duz_sonuc[0]), 3),
+        "benzerlik_ayna": round(float(ayna_sonuc[0]), 3),
     }
     return np.float32(koseler), rapor
 

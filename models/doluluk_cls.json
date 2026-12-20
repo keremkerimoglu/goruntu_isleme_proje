@@ -1,0 +1,20 @@
+{
+ "siniflar": [
+  "bitmis",
+  "dolu",
+  "kismen"
+ ],
+ "imgsz": 224,
+ "baslangic_modeli": "yolo26s-cls.pt",
+ "egitim_tarihi": "2026-12-20T08:33",
+ "tur": 30,
+ "agirlik": "last.pt",
+ "veri": {
+  "train/bitmis": 83,
+  "train/dolu": 35,
+  "train/kismen": 42,
+  "val/bitmis": 54,
+  "val/dolu": 24,
+  "val/kismen": 21
+ }
+}

@@ -1,225 +1,225 @@
-foto,bolme,sinif,ayrim,not
-data/gercek/2026-12-08/2026-12-08_001.jpg,corba,yemek_degil,test,biber paketleri
-data/gercek/2026-12-08/2026-12-08_001.jpg,tatli_yogurt,tursu,test,"havuç, lahana"
-data/gercek/2026-12-08/2026-12-08_001.jpg,ana_yemek_1,bos,test,
-data/gercek/2026-12-08/2026-12-08_001.jpg,ana_yemek_2,bos,test,
-data/gercek/2026-12-08/2026-12-08_002.jpg,corba,pirinc_pilavi,egitim,birkaç tane
-data/gercek/2026-12-08/2026-12-08_002.jpg,tatli_yogurt,pirinc_pilavi,egitim,pilav kalıntısı (önce boş etiketlenmişti)
-data/gercek/2026-12-08/2026-12-08_002.jpg,ana_yemek_1,pirinc_pilavi,egitim,
-data/gercek/2026-12-08/2026-12-08_002.jpg,ana_yemek_2,kuru_fasulye,egitim,
-data/gercek/2026-12-08/2026-12-08_003.jpg,corba,kuru_fasulye,test,
-data/gercek/2026-12-08/2026-12-08_003.jpg,tatli_yogurt,yemek_degil,test,paketler
-data/gercek/2026-12-08/2026-12-08_003.jpg,ana_yemek_1,bos,test,
-data/gercek/2026-12-08/2026-12-08_003.jpg,ana_yemek_2,pirinc_pilavi,test,
-data/gercek/2026-12-08/2026-12-08_004.jpg,corba,pirinc_pilavi,egitim,fasulyeyle karışık
-data/gercek/2026-12-08/2026-12-08_004.jpg,tatli_yogurt,tursu,egitim,
-data/gercek/2026-12-08/2026-12-08_004.jpg,ana_yemek_1,pirinc_pilavi,egitim,az
-data/gercek/2026-12-08/2026-12-08_004.jpg,ana_yemek_2,kuru_fasulye,egitim,
-data/gercek/2026-12-08/2026-12-08_005.jpg,corba,kuru_fasulye,test,düğün çorbasıyla karışık
-data/gercek/2026-12-08/2026-12-08_005.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-08/2026-12-08_005.jpg,ana_yemek_1,dugun_corbasi,test,
-data/gercek/2026-12-08/2026-12-08_005.jpg,ana_yemek_2,pirinc_pilavi,test,
-data/gercek/2026-12-08/2026-12-08_006.jpg,corba,kuru_fasulye,egitim,kalıntı
-data/gercek/2026-12-08/2026-12-08_006.jpg,tatli_yogurt,tursu,egitim,
-data/gercek/2026-12-08/2026-12-08_006.jpg,ana_yemek_1,bos,egitim,
-data/gercek/2026-12-08/2026-12-08_006.jpg,ana_yemek_2,pirinc_pilavi,egitim,fasulyeyle karışık
-data/dolu/2026-12-08_dolu_001.jpg,corba,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-08_dolu_001.jpg,tatli_yogurt,tursu,egitim,dolu
-data/dolu/2026-12-08_dolu_001.jpg,ana_yemek_1,dugun_corbasi,egitim,dolu
-data/dolu/2026-12-08_dolu_001.jpg,ana_yemek_2,kuru_fasulye,egitim,dolu
-data/dolu/2026-12-08_dolu_002.jpg,corba,kuru_fasulye,test,dolu
-data/dolu/2026-12-08_dolu_002.jpg,tatli_yogurt,tursu,test,dolu
-data/dolu/2026-12-08_dolu_002.jpg,ana_yemek_1,dugun_corbasi,test,dolu
-data/dolu/2026-12-08_dolu_002.jpg,ana_yemek_2,pirinc_pilavi,test,dolu
-data/gercek/2026-12-09/2026-12-09_001.jpg,corba,kremali_mantar_corbasi,test,kalıntı
-data/gercek/2026-12-09/2026-12-09_001.jpg,tatli_yogurt,yemek_degil,test,paket
-data/gercek/2026-12-09/2026-12-09_001.jpg,ana_yemek_1,belirsiz,test,kalıntı
-data/gercek/2026-12-09/2026-12-09_001.jpg,ana_yemek_2,belirsiz,test,kalıntı
-data/gercek/2026-12-09/2026-12-09_002.jpg,corba,yemek_degil,egitim,"boş bardak, peçete"
-data/gercek/2026-12-09/2026-12-09_002.jpg,tatli_yogurt,sutlac,egitim,plastik kapta
-data/gercek/2026-12-09/2026-12-09_002.jpg,ana_yemek_1,makarna,egitim,salçalı penne
-data/gercek/2026-12-09/2026-12-09_002.jpg,ana_yemek_2,rosto_kofte,egitim,patatesle
-data/gercek/2026-12-10/2026-12-10_001.jpg,corba,mercimek_corbasi,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_001.jpg,tatli_yogurt,yemek_degil,test,su bardağı
-data/gercek/2026-12-10/2026-12-10_001.jpg,ana_yemek_1,bos,test,
-data/gercek/2026-12-10/2026-12-10_001.jpg,ana_yemek_2,zeytinyagli_fasulye,test,sos
-data/gercek/2026-12-10/2026-12-10_002.jpg,corba,mercimek_corbasi,egitim,kalıntı
-data/gercek/2026-12-10/2026-12-10_002.jpg,tatli_yogurt,yogurt,egitim,
-data/gercek/2026-12-10/2026-12-10_002.jpg,ana_yemek_1,eriste,egitim,
-data/gercek/2026-12-10/2026-12-10_002.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,sos
-data/gercek/2026-12-10/2026-12-10_003.jpg,corba,mercimek_corbasi,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_003.jpg,tatli_yogurt,yogurt,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_003.jpg,ana_yemek_1,bos,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_003.jpg,ana_yemek_2,zeytinyagli_fasulye,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_004.jpg,corba,mercimek_corbasi,egitim,
-data/gercek/2026-12-10/2026-12-10_004.jpg,tatli_yogurt,yogurt,egitim,kalıntı
-data/gercek/2026-12-10/2026-12-10_004.jpg,ana_yemek_1,eriste,egitim,az
-data/gercek/2026-12-10/2026-12-10_004.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,
-data/gercek/2026-12-10/2026-12-10_005.jpg,corba,mercimek_corbasi,test,
-data/gercek/2026-12-10/2026-12-10_005.jpg,tatli_yogurt,yogurt,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_005.jpg,ana_yemek_1,zeytinyagli_fasulye,test,
-data/gercek/2026-12-10/2026-12-10_005.jpg,ana_yemek_2,eriste,test,az
-data/gercek/2026-12-10/2026-12-10_006.jpg,corba,mercimek_corbasi,egitim,dolu
-data/gercek/2026-12-10/2026-12-10_006.jpg,tatli_yogurt,yogurt,egitim,dolu
-data/gercek/2026-12-10/2026-12-10_006.jpg,ana_yemek_1,eriste,egitim,az
-data/gercek/2026-12-10/2026-12-10_006.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,dolu
-data/gercek/2026-12-10/2026-12-10_007.jpg,corba,yemek_degil,test,poşet (altında mercimek)
-data/gercek/2026-12-10/2026-12-10_007.jpg,tatli_yogurt,yemek_degil,test,su bardağı
-data/gercek/2026-12-10/2026-12-10_007.jpg,ana_yemek_1,yemek_degil,test,"peçete, biraz erişte"
-data/gercek/2026-12-10/2026-12-10_007.jpg,ana_yemek_2,zeytinyagli_fasulye,test,sos
-data/gercek/2026-12-10/2026-12-10_008.jpg,corba,mercimek_corbasi,egitim,kalıntı
-data/gercek/2026-12-10/2026-12-10_008.jpg,tatli_yogurt,yogurt,egitim,kalıntı
-data/gercek/2026-12-10/2026-12-10_008.jpg,ana_yemek_1,zeytinyagli_fasulye,egitim,sos
-data/gercek/2026-12-10/2026-12-10_008.jpg,ana_yemek_2,bos,egitim,
-data/gercek/2026-12-10/2026-12-10_009.jpg,corba,mercimek_corbasi,test,
-data/gercek/2026-12-10/2026-12-10_009.jpg,tatli_yogurt,yogurt,test,
-data/gercek/2026-12-10/2026-12-10_009.jpg,ana_yemek_1,zeytinyagli_fasulye,test,
-data/gercek/2026-12-10/2026-12-10_009.jpg,ana_yemek_2,eriste,test,az
-data/gercek/2026-12-10/2026-12-10_010.jpg,corba,mercimek_corbasi,egitim,ince kalıntı
-data/gercek/2026-12-10/2026-12-10_010.jpg,tatli_yogurt,yogurt,egitim,
-data/gercek/2026-12-10/2026-12-10_010.jpg,ana_yemek_1,eriste,egitim,fasulyeyle karışık
-data/gercek/2026-12-10/2026-12-10_010.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,sos
-data/gercek/2026-12-10/2026-12-10_011.jpg,corba,bos,test,kırıntı
-data/gercek/2026-12-10/2026-12-10_011.jpg,tatli_yogurt,yogurt,test,kalıntı
-data/gercek/2026-12-10/2026-12-10_011.jpg,ana_yemek_1,mercimek_corbasi,test,kare bölmede
-data/gercek/2026-12-10/2026-12-10_011.jpg,ana_yemek_2,eriste,test,
-data/ornekler/artik_001.jpg,corba,makarna,test,2 parça
-data/ornekler/artik_001.jpg,tatli_yogurt,yogurt,test,kalıntı
-data/ornekler/artik_001.jpg,ana_yemek_1,belirsiz,test,salçalı sebze yemeği
-data/ornekler/artik_001.jpg,ana_yemek_2,makarna,test,
-data/gercek/2026-12-14/2026-12-14_001.jpg,corba,bos,egitim,
-data/gercek/2026-12-14/2026-12-14_001.jpg,tatli_yogurt,bos,egitim,
-data/gercek/2026-12-14/2026-12-14_001.jpg,ana_yemek_1,yemek_degil,egitim,plastik bardak
-data/gercek/2026-12-14/2026-12-14_001.jpg,ana_yemek_2,yemek_degil,egitim,"ayran kabı, kaşık"
-data/dolu/2026-12-14_dolu_001.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_001.jpg,tatli_yogurt,bos,egitim,
-data/dolu/2026-12-14_dolu_001.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-14_dolu_001.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu
-data/dolu/2026-12-14_dolu_002.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_002.jpg,tatli_yogurt,bos,egitim,
-data/dolu/2026-12-14_dolu_002.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-14_dolu_002.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu
-data/dolu/2026-12-14_dolu_003.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_003.jpg,tatli_yogurt,bos,egitim,
-data/dolu/2026-12-14_dolu_003.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-14_dolu_003.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu
-data/gercek/2026-12-14/2026-12-14_002.jpg,corba,bos,test,
-data/gercek/2026-12-14/2026-12-14_002.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_002.jpg,ana_yemek_1,belirsiz,test,ince püre izi
-data/gercek/2026-12-14/2026-12-14_002.jpg,ana_yemek_2,bos,test,
-data/gercek/2026-12-14/2026-12-14_003.jpg,corba,bos,test,
-data/gercek/2026-12-14/2026-12-14_003.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_1,belirsiz,test,ince püre izi
-data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_2,bos,test,
-data/gercek/2026-12-14/2026-12-14_004.jpg,corba,yemek_degil,test,paketli ekmek
-data/gercek/2026-12-14/2026-12-14_004.jpg,tatli_yogurt,yemek_degil,test,plastik bardak
-data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık"
-data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_2,yemek_degil,test,peçete
-data/gercek/2026-12-14/2026-12-14_005.jpg,corba,yemek_degil,test,paketli ekmek
-data/gercek/2026-12-14/2026-12-14_005.jpg,tatli_yogurt,yemek_degil,test,plastik bardak
-data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık"
-data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_2,yemek_degil,test,peçete
-data/gercek/2026-12-14/2026-12-14_006.jpg,corba,yemek_degil,test,paketli ekmek
-data/gercek/2026-12-14/2026-12-14_006.jpg,tatli_yogurt,yemek_degil,test,plastik bardak
-data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık"
-data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_2,yemek_degil,test,peçete
-data/gercek/2026-12-14/2026-12-14_007.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_007.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_007.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_007.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_008.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_008.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_008.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_008.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_009.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_009.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_009.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_009.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_010.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_010.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_010.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_010.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_011.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_011.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_011.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_011.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_012.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_012.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_012.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_012.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_013.jpg,corba,bos,egitim,kaşık
-data/gercek/2026-12-14/2026-12-14_013.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları
-data/gercek/2026-12-14/2026-12-14_013.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_013.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_014.jpg,corba,brokoli_corbasi,test,kalıntı
-data/gercek/2026-12-14/2026-12-14_014.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_014.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri"
-data/gercek/2026-12-14/2026-12-14_014.jpg,ana_yemek_2,bos,test,lekeler
-data/gercek/2026-12-14/2026-12-14_015.jpg,corba,brokoli_corbasi,test,kalıntı
-data/gercek/2026-12-14/2026-12-14_015.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_015.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri"
-data/gercek/2026-12-14/2026-12-14_015.jpg,ana_yemek_2,bos,test,lekeler
-data/gercek/2026-12-14/2026-12-14_016.jpg,corba,brokoli_corbasi,test,kalıntı
-data/gercek/2026-12-14/2026-12-14_016.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_016.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri"
-data/gercek/2026-12-14/2026-12-14_016.jpg,ana_yemek_2,bos,test,lekeler
-data/gercek/2026-12-14/2026-12-14_017.jpg,corba,brokoli_corbasi,test,
-data/gercek/2026-12-14/2026-12-14_017.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_017.jpg,ana_yemek_1,patates_puresi,test,çatal
-data/gercek/2026-12-14/2026-12-14_017.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık
-data/gercek/2026-12-14/2026-12-14_018.jpg,corba,brokoli_corbasi,test,
-data/gercek/2026-12-14/2026-12-14_018.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_018.jpg,ana_yemek_1,patates_puresi,test,çatal
-data/gercek/2026-12-14/2026-12-14_018.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık
-data/gercek/2026-12-14/2026-12-14_019.jpg,corba,brokoli_corbasi,test,
-data/gercek/2026-12-14/2026-12-14_019.jpg,tatli_yogurt,bos,test,
-data/gercek/2026-12-14/2026-12-14_019.jpg,ana_yemek_1,patates_puresi,test,çatal
-data/gercek/2026-12-14/2026-12-14_019.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık
-data/gercek/2026-12-14/2026-12-14_020.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_020.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_020.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var
-data/gercek/2026-12-14/2026-12-14_020.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete"
-data/gercek/2026-12-14/2026-12-14_021.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_021.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_021.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var
-data/gercek/2026-12-14/2026-12-14_021.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete"
-data/gercek/2026-12-14/2026-12-14_022.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_022.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_022.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var
-data/gercek/2026-12-14/2026-12-14_022.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete"
-data/dolu/2026-12-14_dolu_004.jpg,corba,brokoli_corbasi,test,dolu
-data/dolu/2026-12-14_dolu_004.jpg,tatli_yogurt,ekmek,test,dolu
-data/dolu/2026-12-14_dolu_004.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu
-data/dolu/2026-12-14_dolu_004.jpg,ana_yemek_2,pirinc_pilavi,test,dolu
-data/dolu/2026-12-14_dolu_005.jpg,corba,brokoli_corbasi,test,dolu
-data/dolu/2026-12-14_dolu_005.jpg,tatli_yogurt,ekmek,test,dolu
-data/dolu/2026-12-14_dolu_005.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu
-data/dolu/2026-12-14_dolu_005.jpg,ana_yemek_2,pirinc_pilavi,test,dolu
-data/dolu/2026-12-14_dolu_006.jpg,corba,brokoli_corbasi,test,dolu
-data/dolu/2026-12-14_dolu_006.jpg,tatli_yogurt,ekmek,test,dolu
-data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu
-data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_2,pirinc_pilavi,test,dolu
-data/dolu/2026-12-14_dolu_007.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_007.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek
-data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu
-data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-14_dolu_008.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_008.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek
-data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu
-data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu
-data/dolu/2026-12-14_dolu_009.jpg,corba,brokoli_corbasi,egitim,dolu
-data/dolu/2026-12-14_dolu_009.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek
-data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu
-data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu
-data/gercek/2026-12-14/2026-12-14_023.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_023.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_023.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,
-data/gercek/2026-12-14/2026-12-14_023.jpg,ana_yemek_2,pirinc_pilavi,egitim,
-data/gercek/2026-12-14/2026-12-14_024.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_024.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_024.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,
-data/gercek/2026-12-14/2026-12-14_024.jpg,ana_yemek_2,pirinc_pilavi,egitim,
-data/gercek/2026-12-14/2026-12-14_025.jpg,corba,brokoli_corbasi,egitim,kalıntı
-data/gercek/2026-12-14/2026-12-14_025.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi
-data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,
-data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_2,pirinc_pilavi,egitim,
+foto,bolme,sinif,ayrim,not,doluluk
+data/gercek/2026-12-08/2026-12-08_001.jpg,corba,yemek_degil,test,biber paketleri,bitmis
+data/gercek/2026-12-08/2026-12-08_001.jpg,tatli_yogurt,tursu,test,"havuç, lahana",kismen
+data/gercek/2026-12-08/2026-12-08_001.jpg,ana_yemek_1,bos,test,,bitmis
+data/gercek/2026-12-08/2026-12-08_001.jpg,ana_yemek_2,bos,test,,bitmis
+data/gercek/2026-12-08/2026-12-08_002.jpg,corba,pirinc_pilavi,egitim,birkaç tane,bitmis
+data/gercek/2026-12-08/2026-12-08_002.jpg,tatli_yogurt,pirinc_pilavi,egitim,pilav kalıntısı (önce boş etiketlenmişti),bitmis
+data/gercek/2026-12-08/2026-12-08_002.jpg,ana_yemek_1,pirinc_pilavi,egitim,,kismen
+data/gercek/2026-12-08/2026-12-08_002.jpg,ana_yemek_2,kuru_fasulye,egitim,,dolu
+data/gercek/2026-12-08/2026-12-08_003.jpg,corba,kuru_fasulye,test,,dolu
+data/gercek/2026-12-08/2026-12-08_003.jpg,tatli_yogurt,yemek_degil,test,paketler,bitmis
+data/gercek/2026-12-08/2026-12-08_003.jpg,ana_yemek_1,bos,test,,bitmis
+data/gercek/2026-12-08/2026-12-08_003.jpg,ana_yemek_2,pirinc_pilavi,test,,dolu
+data/gercek/2026-12-08/2026-12-08_004.jpg,corba,pirinc_pilavi,egitim,fasulyeyle karışık,kismen
+data/gercek/2026-12-08/2026-12-08_004.jpg,tatli_yogurt,tursu,egitim,,dolu
+data/gercek/2026-12-08/2026-12-08_004.jpg,ana_yemek_1,pirinc_pilavi,egitim,az,bitmis
+data/gercek/2026-12-08/2026-12-08_004.jpg,ana_yemek_2,kuru_fasulye,egitim,,dolu
+data/gercek/2026-12-08/2026-12-08_005.jpg,corba,kuru_fasulye,test,düğün çorbasıyla karışık,kismen
+data/gercek/2026-12-08/2026-12-08_005.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-08/2026-12-08_005.jpg,ana_yemek_1,dugun_corbasi,test,,dolu
+data/gercek/2026-12-08/2026-12-08_005.jpg,ana_yemek_2,pirinc_pilavi,test,,dolu
+data/gercek/2026-12-08/2026-12-08_006.jpg,corba,kuru_fasulye,egitim,kalıntı,kismen
+data/gercek/2026-12-08/2026-12-08_006.jpg,tatli_yogurt,tursu,egitim,,kismen
+data/gercek/2026-12-08/2026-12-08_006.jpg,ana_yemek_1,bos,egitim,,bitmis
+data/gercek/2026-12-08/2026-12-08_006.jpg,ana_yemek_2,pirinc_pilavi,egitim,fasulyeyle karışık,kismen
+data/dolu/2026-12-08_dolu_001.jpg,corba,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-08_dolu_001.jpg,tatli_yogurt,tursu,egitim,dolu,dolu
+data/dolu/2026-12-08_dolu_001.jpg,ana_yemek_1,dugun_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-08_dolu_001.jpg,ana_yemek_2,kuru_fasulye,egitim,dolu,dolu
+data/dolu/2026-12-08_dolu_002.jpg,corba,kuru_fasulye,test,dolu,dolu
+data/dolu/2026-12-08_dolu_002.jpg,tatli_yogurt,tursu,test,dolu,dolu
+data/dolu/2026-12-08_dolu_002.jpg,ana_yemek_1,dugun_corbasi,test,dolu,dolu
+data/dolu/2026-12-08_dolu_002.jpg,ana_yemek_2,pirinc_pilavi,test,dolu,dolu
+data/gercek/2026-12-09/2026-12-09_001.jpg,corba,kremali_mantar_corbasi,test,kalıntı,bitmis
+data/gercek/2026-12-09/2026-12-09_001.jpg,tatli_yogurt,yemek_degil,test,paket,bitmis
+data/gercek/2026-12-09/2026-12-09_001.jpg,ana_yemek_1,belirsiz,test,kalıntı,
+data/gercek/2026-12-09/2026-12-09_001.jpg,ana_yemek_2,belirsiz,test,kalıntı,
+data/gercek/2026-12-09/2026-12-09_002.jpg,corba,yemek_degil,egitim,"boş bardak, peçete",bitmis
+data/gercek/2026-12-09/2026-12-09_002.jpg,tatli_yogurt,sutlac,egitim,plastik kapta,kismen
+data/gercek/2026-12-09/2026-12-09_002.jpg,ana_yemek_1,makarna,egitim,salçalı penne,kismen
+data/gercek/2026-12-09/2026-12-09_002.jpg,ana_yemek_2,rosto_kofte,egitim,patatesle,kismen
+data/gercek/2026-12-10/2026-12-10_001.jpg,corba,mercimek_corbasi,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_001.jpg,tatli_yogurt,yemek_degil,test,su bardağı,bitmis
+data/gercek/2026-12-10/2026-12-10_001.jpg,ana_yemek_1,bos,test,,bitmis
+data/gercek/2026-12-10/2026-12-10_001.jpg,ana_yemek_2,zeytinyagli_fasulye,test,sos,kismen
+data/gercek/2026-12-10/2026-12-10_002.jpg,corba,mercimek_corbasi,egitim,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_002.jpg,tatli_yogurt,yogurt,egitim,,kismen
+data/gercek/2026-12-10/2026-12-10_002.jpg,ana_yemek_1,eriste,egitim,,kismen
+data/gercek/2026-12-10/2026-12-10_002.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,sos,kismen
+data/gercek/2026-12-10/2026-12-10_003.jpg,corba,mercimek_corbasi,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_003.jpg,tatli_yogurt,yogurt,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_003.jpg,ana_yemek_1,bos,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_003.jpg,ana_yemek_2,zeytinyagli_fasulye,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_004.jpg,corba,mercimek_corbasi,egitim,,kismen
+data/gercek/2026-12-10/2026-12-10_004.jpg,tatli_yogurt,yogurt,egitim,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_004.jpg,ana_yemek_1,eriste,egitim,az,bitmis
+data/gercek/2026-12-10/2026-12-10_004.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,,kismen
+data/gercek/2026-12-10/2026-12-10_005.jpg,corba,mercimek_corbasi,test,,kismen
+data/gercek/2026-12-10/2026-12-10_005.jpg,tatli_yogurt,yogurt,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_005.jpg,ana_yemek_1,zeytinyagli_fasulye,test,,kismen
+data/gercek/2026-12-10/2026-12-10_005.jpg,ana_yemek_2,eriste,test,az,bitmis
+data/gercek/2026-12-10/2026-12-10_006.jpg,corba,mercimek_corbasi,egitim,dolu,dolu
+data/gercek/2026-12-10/2026-12-10_006.jpg,tatli_yogurt,yogurt,egitim,dolu,dolu
+data/gercek/2026-12-10/2026-12-10_006.jpg,ana_yemek_1,eriste,egitim,az,bitmis
+data/gercek/2026-12-10/2026-12-10_006.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,dolu,dolu
+data/gercek/2026-12-10/2026-12-10_007.jpg,corba,yemek_degil,test,poşet (altında mercimek),bitmis
+data/gercek/2026-12-10/2026-12-10_007.jpg,tatli_yogurt,yemek_degil,test,su bardağı,bitmis
+data/gercek/2026-12-10/2026-12-10_007.jpg,ana_yemek_1,yemek_degil,test,"peçete, biraz erişte",bitmis
+data/gercek/2026-12-10/2026-12-10_007.jpg,ana_yemek_2,zeytinyagli_fasulye,test,sos,kismen
+data/gercek/2026-12-10/2026-12-10_008.jpg,corba,mercimek_corbasi,egitim,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_008.jpg,tatli_yogurt,yogurt,egitim,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_008.jpg,ana_yemek_1,zeytinyagli_fasulye,egitim,sos,bitmis
+data/gercek/2026-12-10/2026-12-10_008.jpg,ana_yemek_2,bos,egitim,,bitmis
+data/gercek/2026-12-10/2026-12-10_009.jpg,corba,mercimek_corbasi,test,,kismen
+data/gercek/2026-12-10/2026-12-10_009.jpg,tatli_yogurt,yogurt,test,,kismen
+data/gercek/2026-12-10/2026-12-10_009.jpg,ana_yemek_1,zeytinyagli_fasulye,test,,dolu
+data/gercek/2026-12-10/2026-12-10_009.jpg,ana_yemek_2,eriste,test,az,bitmis
+data/gercek/2026-12-10/2026-12-10_010.jpg,corba,mercimek_corbasi,egitim,ince kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_010.jpg,tatli_yogurt,yogurt,egitim,,kismen
+data/gercek/2026-12-10/2026-12-10_010.jpg,ana_yemek_1,eriste,egitim,fasulyeyle karışık,kismen
+data/gercek/2026-12-10/2026-12-10_010.jpg,ana_yemek_2,zeytinyagli_fasulye,egitim,sos,kismen
+data/gercek/2026-12-10/2026-12-10_011.jpg,corba,bos,test,kırıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_011.jpg,tatli_yogurt,yogurt,test,kalıntı,bitmis
+data/gercek/2026-12-10/2026-12-10_011.jpg,ana_yemek_1,mercimek_corbasi,test,kare bölmede,kismen
+data/gercek/2026-12-10/2026-12-10_011.jpg,ana_yemek_2,eriste,test,,kismen
+data/ornekler/artik_001.jpg,corba,makarna,test,2 parça,bitmis
+data/ornekler/artik_001.jpg,tatli_yogurt,yogurt,test,kalıntı,kismen
+data/ornekler/artik_001.jpg,ana_yemek_1,belirsiz,test,salçalı sebze yemeği,
+data/ornekler/artik_001.jpg,ana_yemek_2,makarna,test,,kismen
+data/gercek/2026-12-14/2026-12-14_001.jpg,corba,bos,egitim,,bitmis
+data/gercek/2026-12-14/2026-12-14_001.jpg,tatli_yogurt,bos,egitim,,bitmis
+data/gercek/2026-12-14/2026-12-14_001.jpg,ana_yemek_1,yemek_degil,egitim,plastik bardak,bitmis
+data/gercek/2026-12-14/2026-12-14_001.jpg,ana_yemek_2,yemek_degil,egitim,"ayran kabı, kaşık",bitmis
+data/dolu/2026-12-14_dolu_001.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_001.jpg,tatli_yogurt,bos,egitim,,bitmis
+data/dolu/2026-12-14_dolu_001.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_001.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_002.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_002.jpg,tatli_yogurt,bos,egitim,,bitmis
+data/dolu/2026-12-14_dolu_002.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_002.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_003.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_003.jpg,tatli_yogurt,bos,egitim,,bitmis
+data/dolu/2026-12-14_dolu_003.jpg,ana_yemek_1,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_003.jpg,ana_yemek_2,patates_puresi+snitzel,egitim,dolu,dolu
+data/gercek/2026-12-14/2026-12-14_002.jpg,corba,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_002.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_002.jpg,ana_yemek_1,belirsiz,test,ince püre izi,
+data/gercek/2026-12-14/2026-12-14_002.jpg,ana_yemek_2,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_003.jpg,corba,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_003.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_1,belirsiz,test,ince püre izi,
+data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_2,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_004.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_004.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
+data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
+data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
+data/gercek/2026-12-14/2026-12-14_005.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_005.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
+data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
+data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
+data/gercek/2026-12-14/2026-12-14_006.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_006.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
+data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
+data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
+data/gercek/2026-12-14/2026-12-14_007.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_007.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_007.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_007.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_008.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_008.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_008.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_008.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_009.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_009.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_009.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_009.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_010.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_010.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_010.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_010.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_011.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_011.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_011.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_011.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_012.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_012.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_012.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_012.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_013.jpg,corba,bos,egitim,kaşık,bitmis
+data/gercek/2026-12-14/2026-12-14_013.jpg,tatli_yogurt,ekmek,egitim,ekmek parçaları,kismen
+data/gercek/2026-12-14/2026-12-14_013.jpg,ana_yemek_1,patates_puresi+snitzel,egitim,kalıntı,bitmis
+data/gercek/2026-12-14/2026-12-14_013.jpg,ana_yemek_2,pirinc_pilavi,egitim,kalıntı,bitmis
+data/gercek/2026-12-14/2026-12-14_014.jpg,corba,brokoli_corbasi,test,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_014.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_014.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri",bitmis
+data/gercek/2026-12-14/2026-12-14_014.jpg,ana_yemek_2,bos,test,lekeler,bitmis
+data/gercek/2026-12-14/2026-12-14_015.jpg,corba,brokoli_corbasi,test,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_015.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_015.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri",bitmis
+data/gercek/2026-12-14/2026-12-14_015.jpg,ana_yemek_2,bos,test,lekeler,bitmis
+data/gercek/2026-12-14/2026-12-14_016.jpg,corba,brokoli_corbasi,test,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_016.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_016.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, tuz/şeker paketleri",bitmis
+data/gercek/2026-12-14/2026-12-14_016.jpg,ana_yemek_2,bos,test,lekeler,bitmis
+data/gercek/2026-12-14/2026-12-14_017.jpg,corba,brokoli_corbasi,test,,dolu
+data/gercek/2026-12-14/2026-12-14_017.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_017.jpg,ana_yemek_1,patates_puresi,test,çatal,kismen
+data/gercek/2026-12-14/2026-12-14_017.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık,kismen
+data/gercek/2026-12-14/2026-12-14_018.jpg,corba,brokoli_corbasi,test,,dolu
+data/gercek/2026-12-14/2026-12-14_018.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_018.jpg,ana_yemek_1,patates_puresi,test,çatal,kismen
+data/gercek/2026-12-14/2026-12-14_018.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık,kismen
+data/gercek/2026-12-14/2026-12-14_019.jpg,corba,brokoli_corbasi,test,,dolu
+data/gercek/2026-12-14/2026-12-14_019.jpg,tatli_yogurt,bos,test,,bitmis
+data/gercek/2026-12-14/2026-12-14_019.jpg,ana_yemek_1,patates_puresi,test,çatal,kismen
+data/gercek/2026-12-14/2026-12-14_019.jpg,ana_yemek_2,pirinc_pilavi,test,kaşık,kismen
+data/gercek/2026-12-14/2026-12-14_020.jpg,corba,brokoli_corbasi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_020.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_020.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var,kismen
+data/gercek/2026-12-14/2026-12-14_020.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete",bitmis
+data/gercek/2026-12-14/2026-12-14_021.jpg,corba,brokoli_corbasi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_021.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_021.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var,kismen
+data/gercek/2026-12-14/2026-12-14_021.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete",bitmis
+data/gercek/2026-12-14/2026-12-14_022.jpg,corba,brokoli_corbasi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_022.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_022.jpg,ana_yemek_1,patates_puresi,egitim,ayran kabı da var,kismen
+data/gercek/2026-12-14/2026-12-14_022.jpg,ana_yemek_2,yemek_degil,egitim,"paketli ekmek, peçete",bitmis
+data/dolu/2026-12-14_dolu_004.jpg,corba,brokoli_corbasi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_004.jpg,tatli_yogurt,ekmek,test,dolu,dolu
+data/dolu/2026-12-14_dolu_004.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_004.jpg,ana_yemek_2,pirinc_pilavi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_005.jpg,corba,brokoli_corbasi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_005.jpg,tatli_yogurt,ekmek,test,dolu,dolu
+data/dolu/2026-12-14_dolu_005.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_005.jpg,ana_yemek_2,pirinc_pilavi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_006.jpg,corba,brokoli_corbasi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_006.jpg,tatli_yogurt,ekmek,test,dolu,dolu
+data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_2,pirinc_pilavi,test,dolu,dolu
+data/dolu/2026-12-14_dolu_007.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_007.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_008.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_008.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_009.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_009.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
+data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
+data/gercek/2026-12-14/2026-12-14_023.jpg,corba,brokoli_corbasi,egitim,kalıntı,bitmis
+data/gercek/2026-12-14/2026-12-14_023.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_023.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,,dolu
+data/gercek/2026-12-14/2026-12-14_023.jpg,ana_yemek_2,pirinc_pilavi,egitim,,dolu
+data/gercek/2026-12-14/2026-12-14_024.jpg,corba,brokoli_corbasi,egitim,kalıntı,dolu
+data/gercek/2026-12-14/2026-12-14_024.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_024.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,,dolu
+data/gercek/2026-12-14/2026-12-14_024.jpg,ana_yemek_2,pirinc_pilavi,egitim,,dolu
+data/gercek/2026-12-14/2026-12-14_025.jpg,corba,brokoli_corbasi,egitim,kalıntı,kismen
+data/gercek/2026-12-14/2026-12-14_025.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
+data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,,dolu
+data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_2,pirinc_pilavi,egitim,,dolu

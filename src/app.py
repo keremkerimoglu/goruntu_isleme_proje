@@ -21,6 +21,8 @@ import streamlit as st  # noqa: E402
 from src import menu as menu_mod  # noqa: E402
 from src.analiz import gunluk_analiz  # noqa: E402
 from src.classify import izinli_siniflar  # noqa: E402
+from src.doluluk import DOLULUK_MODELI  # noqa: E402
+from src.doluluk import model_yukle as doluluk_modeli_yukle  # noqa: E402
 from src.karsilastirma import karsilastir  # noqa: E402
 from src.pipeline import analiz_et, bolmeleri_tani, siniflandirici_hazirla  # noqa: E402
 from src.preprocess import on_isle  # noqa: E402
@@ -57,6 +59,11 @@ def siniflandirici(grup, k):
 def yolo_modeli(_degisim_zamani):
     """Model dosyası değişince (yeniden eğitim) önbellek yenilenir."""
     return model_yukle()
+
+
+@st.cache_resource(show_spinner="Doluluk modeli yükleniyor...")
+def doluluk_modeli(_degisim_zamani):
+    return doluluk_modeli_yukle()
 
 
 @st.cache_resource
@@ -165,7 +172,9 @@ with sekme_tahmin:
                 with st.spinner("Tepsi bulunuyor ve analiz ediliyor..."):
                     r = analiz_et(goruntu, gunun, knn, grup=grup, menu_kisiti=menu_kisiti,
                                   bolme_ipucu=bolme_ipucu, ay_menusu=None, bilgi=bilgi, sablon=sablon_gri,
-                                  acik_renkli_siniflar=acik_renkli, yolo=yolo)
+                                  acik_renkli_siniflar=acik_renkli, yolo=yolo,
+                                  doluluk_modeli=doluluk_modeli(DOLULUK_MODELI.stat().st_mtime
+                                                                if DOLULUK_MODELI.exists() else 0))
             except ValueError as e:
                 st.error(f"Tepsi bulunamadı: {e}. Tepsinin tamamı kadrajda olacak şekilde, üstten çekin.")
                 st.stop()
@@ -182,6 +191,7 @@ with sekme_tahmin:
                      "Yemek": (ad(s["sinif"]) + (" (bölmenin tamamından; miktar ölçülemedi)"
                                                  if s.get("kalan_olculemedi") else "")) if s["sinif"]
                      else ("— (boş)" if s.get("model_bos_dedi") else "— (boş / tanınamadı)"),
+                     "Durum": s.get("doluluk_adi") or "—",
                      "Menü kontrolü": menu_kontrol_metni(s),
                      "Dolu %": None if s.get("kalan_olculemedi") else s["kalan_yuzde"],
                      "Boş %": None if s.get("kalan_olculemedi") else round(100 - s["kalan_yuzde"], 1),
@@ -190,6 +200,9 @@ with sekme_tahmin:
                 satir["k-NN (kıyas)"] = ad(s["knn_sinif"])
             satirlar.append(satir)
         st.subheader("Sonuç")
+        st.caption("Durum: doluluk modeli bölmenin tamamına bakar (hiç yenmemiş / az yenmiş / bitmiş). "
+                   "Dolu %: bölütmenin bulduğu yemek alanı; açık renkli yemeklerde (çorba, pilav, yoğurt) "
+                   "düşük ya da ölçülemez çıkabilir.")
         st.dataframe(pd.DataFrame(satirlar), hide_index=True,
                      column_config={"Dolu %": st.column_config.ProgressColumn(min_value=0, max_value=100,
                                                                              format="%.0f%%")})
