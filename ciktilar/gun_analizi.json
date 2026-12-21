@@ -1,0 +1,2000 @@
+{
+ "gunler": {
+  "2026-12-08": {
+   "n_tepsi": 6,
+   "servis_sayisi": 6,
+   "orneklem": false,
+   "gramaj_kaynagi": "varsayilan",
+   "yemekler": [
+    {
+     "sinif": "kuru_fasulye",
+     "ad": "Kuru Fasulye",
+     "kategori": "ana",
+     "menudeki_sinif": "kuru_fasulye",
+     "ortalama_kalan_yuzde": 81.3,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 18.7,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 16.7,
+     "dokunulmamis_orani": 66.7,
+     "gorulen_tepsi": 5,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 4.9,
+     "cope_giden_kg": 0.98,
+     "servis_kg": 1.2
+    },
+    {
+     "sinif": "pirinc_pilavi",
+     "ad": "Pirinç Pilavı",
+     "kategori": "yan",
+     "menudeki_sinif": "pirinc_pilavi",
+     "ortalama_kalan_yuzde": 49.3,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 50.7,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 16.7,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 5,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.44,
+     "servis_kg": 0.9
+    },
+    {
+     "sinif": "dugun_corbasi",
+     "ad": "Düğün Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "dugun_corbasi",
+     "ortalama_kalan_yuzde": 16.7,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 83.3,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 83.3,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 1,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 1.0,
+     "cope_giden_kg": 0.25,
+     "servis_kg": 1.5
+    },
+    {
+     "sinif": "tursu",
+     "ad": "Turşu",
+     "kategori": "ek",
+     "menudeki_sinif": "tursu",
+     "ortalama_kalan_yuzde": 20.2,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 79.8,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 66.7,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 2,
+     "gramaj_g": 60,
+     "cope_giden_porsiyon": 1.2,
+     "cope_giden_kg": 0.07,
+     "servis_kg": 0.36
+    }
+   ],
+   "menude_olmayanlar": [],
+   "nadir_tanimalar": [
+    {
+     "sinif": "yogurt",
+     "ad": "Yoğurt",
+     "gorulen_tepsi": 1
+    }
+   ],
+   "menu_duzeltmeleri": [],
+   "begeni_siralamasi": [
+    {
+     "sinif": "dugun_corbasi",
+     "ad": "Düğün Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "dugun_corbasi",
+     "ortalama_kalan_yuzde": 16.7,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 83.3,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 83.3,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 1,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 1.0,
+     "cope_giden_kg": 0.25,
+     "servis_kg": 1.5,
+     "menude": true
+    },
+    {
+     "sinif": "tursu",
+     "ad": "Turşu",
+     "kategori": "ek",
+     "menudeki_sinif": "tursu",
+     "ortalama_kalan_yuzde": 20.2,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 79.8,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 66.7,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 2,
+     "gramaj_g": 60,
+     "cope_giden_porsiyon": 1.2,
+     "cope_giden_kg": 0.07,
+     "servis_kg": 0.36,
+     "menude": true
+    },
+    {
+     "sinif": "pirinc_pilavi",
+     "ad": "Pirinç Pilavı",
+     "kategori": "yan",
+     "menudeki_sinif": "pirinc_pilavi",
+     "ortalama_kalan_yuzde": 49.3,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 50.7,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 16.7,
+     "dokunulmamis_orani": 16.7,
+     "gorulen_tepsi": 5,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.44,
+     "servis_kg": 0.9,
+     "menude": true
+    },
+    {
+     "sinif": "kuru_fasulye",
+     "ad": "Kuru Fasulye",
+     "kategori": "ana",
+     "menudeki_sinif": "kuru_fasulye",
+     "ortalama_kalan_yuzde": 81.3,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 18.7,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 16.7,
+     "dokunulmamis_orani": 66.7,
+     "gorulen_tepsi": 5,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 4.9,
+     "cope_giden_kg": 0.98,
+     "servis_kg": 1.2,
+     "menude": true
+    }
+   ],
+   "toplam": {
+    "cope_giden_kg": 1.7,
+    "servis_kg": 4.0,
+    "israf_orani_yuzde": 43.9
+   },
+   "ozet": "6 kişiye servis edilen yaklaşık 4 kg yemeğin tahminen 2 kg'ı (%44) çöpe gitti. En çok israf edilen yemek Kuru Fasulye: 6 porsiyonun %81'i, yaklaşık 5 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Düğün Çorbası: porsiyonun %83'ü yendi (orta). En az sevilen Kuru Fasulye: %19'u yendi (sevilmedi; tepsilerin %67'sinde neredeyse hiç dokunulmamış).",
+   "menu": [
+    "Düğün Çorbası",
+    "Kuru Fasulye",
+    "Pirinç Pilavı",
+    "Turşu"
+   ]
+  },
+  "2026-12-09": {
+   "n_tepsi": 2,
+   "servis_sayisi": 2,
+   "orneklem": false,
+   "gramaj_kaynagi": "varsayilan",
+   "yemekler": [
+    {
+     "sinif": "sutlac",
+     "ad": "Sütlaç",
+     "kategori": "ek",
+     "menudeki_sinif": "sutlac",
+     "ortalama_kalan_yuzde": 24.5,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 75.5,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 50.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 1,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 0.5,
+     "cope_giden_kg": 0.07,
+     "servis_kg": 0.3
+    },
+    {
+     "sinif": "kremali_mantar_corbasi",
+     "ad": "Kremalı Mantar Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "kremali_mantar_corbasi",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.5
+    },
+    {
+     "sinif": "rosto_kofte",
+     "ad": "Rosto Köfte",
+     "kategori": "ana",
+     "menudeki_sinif": "rosto_kofte",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.4
+    },
+    {
+     "sinif": "makarna",
+     "ad": "Makarna",
+     "kategori": "yan",
+     "menudeki_sinif": "makarna",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.3
+    }
+   ],
+   "menude_olmayanlar": [],
+   "nadir_tanimalar": [
+    {
+     "sinif": "snitzel",
+     "ad": "Şnitzel",
+     "gorulen_tepsi": 1
+    },
+    {
+     "sinif": "brokoli_corbasi",
+     "ad": "Brokoli Çorbası",
+     "gorulen_tepsi": 1
+    }
+   ],
+   "menu_duzeltmeleri": [],
+   "begeni_siralamasi": [
+    {
+     "sinif": "kremali_mantar_corbasi",
+     "ad": "Kremalı Mantar Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "kremali_mantar_corbasi",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.5,
+     "menude": true
+    },
+    {
+     "sinif": "rosto_kofte",
+     "ad": "Rosto Köfte",
+     "kategori": "ana",
+     "menudeki_sinif": "rosto_kofte",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.4,
+     "menude": true
+    },
+    {
+     "sinif": "makarna",
+     "ad": "Makarna",
+     "kategori": "yan",
+     "menudeki_sinif": "makarna",
+     "ortalama_kalan_yuzde": 0.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 100.0,
+     "begeni": "Sevildi",
+     "bos_tepsi_orani": 100.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 0,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 0.0,
+     "cope_giden_kg": 0.0,
+     "servis_kg": 0.3,
+     "menude": true
+    },
+    {
+     "sinif": "sutlac",
+     "ad": "Sütlaç",
+     "kategori": "ek",
+     "menudeki_sinif": "sutlac",
+     "ortalama_kalan_yuzde": 24.5,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 75.5,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 50.0,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 1,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 0.5,
+     "cope_giden_kg": 0.07,
+     "servis_kg": 0.3,
+     "menude": true
+    }
+   ],
+   "toplam": {
+    "cope_giden_kg": 0.1,
+    "servis_kg": 1.5,
+    "israf_orani_yuzde": 4.7
+   },
+   "ozet": "2 kişiye servis edilen yaklaşık 2 kg yemeğin tahminen 0 kg'ı (%5) çöpe gitti. En çok israf edilen yemek Sütlaç: 2 porsiyonun %24'ü, yaklaşık 0 porsiyon (0 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Kremalı Mantar Çorbası: porsiyonun %100'ü yendi (sevildi). En az sevilen Sütlaç: %76'sı yendi (orta; tepsilerin %0'ında neredeyse hiç dokunulmamış). Kremalı Mantar Çorbası, Rosto Köfte, Makarna hiçbir tepside görülmedi: herkes bitirmiş sayıldı (menü bilgisi yanlışsa sonuç da yanlıştır).",
+   "menu": [
+    "Kremalı Mantar Çorbası",
+    "Rosto Köfte",
+    "Makarna",
+    "Sütlaç"
+   ]
+  },
+  "2026-12-10": {
+   "n_tepsi": 11,
+   "servis_sayisi": 11,
+   "orneklem": false,
+   "gramaj_kaynagi": "varsayilan",
+   "yemekler": [
+    {
+     "sinif": "zeytinyagli_fasulye",
+     "ad": "Zeytinyağlı Fasulye (menüde: Ispanak)",
+     "kategori": "ana",
+     "menudeki_sinif": "ispanak",
+     "ortalama_kalan_yuzde": 61.1,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 38.9,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 18.2,
+     "dokunulmamis_orani": 27.3,
+     "gorulen_tepsi": 11,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 6.7,
+     "cope_giden_kg": 1.34,
+     "servis_kg": 2.2
+    },
+    {
+     "sinif": "mercimek_corbasi",
+     "ad": "Mercimek Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "mercimek_corbasi",
+     "ortalama_kalan_yuzde": 27.6,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 72.4,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 54.5,
+     "dokunulmamis_orani": 9.1,
+     "gorulen_tepsi": 8,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.76,
+     "servis_kg": 2.75
+    },
+    {
+     "sinif": "yogurt",
+     "ad": "Yoğurt",
+     "kategori": "ek",
+     "menudeki_sinif": "yogurt",
+     "ortalama_kalan_yuzde": 18.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 82.0,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 72.7,
+     "dokunulmamis_orani": 9.1,
+     "gorulen_tepsi": 7,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 2.0,
+     "cope_giden_kg": 0.3,
+     "servis_kg": 1.65
+    },
+    {
+     "sinif": "eriste",
+     "ad": "Erişte",
+     "kategori": "yan",
+     "menudeki_sinif": "eriste",
+     "ortalama_kalan_yuzde": 13.4,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 86.6,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 72.7,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 6,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 1.5,
+     "cope_giden_kg": 0.22,
+     "servis_kg": 1.65
+    }
+   ],
+   "menude_olmayanlar": [],
+   "nadir_tanimalar": [
+    {
+     "sinif": "anne_koftesi",
+     "ad": "Anne Köftesi",
+     "gorulen_tepsi": 1
+    },
+    {
+     "sinif": "brokoli_corbasi",
+     "ad": "Brokoli Çorbası",
+     "gorulen_tepsi": 1
+    }
+   ],
+   "menu_duzeltmeleri": [
+    {
+     "menude": "ispanak",
+     "menude_ad": "Ispanak",
+     "yerine": "zeytinyagli_fasulye",
+     "yerine_ad": "Zeytinyağlı Fasulye",
+     "gorulen_tepsi": 11
+    }
+   ],
+   "begeni_siralamasi": [
+    {
+     "sinif": "eriste",
+     "ad": "Erişte",
+     "kategori": "yan",
+     "menudeki_sinif": "eriste",
+     "ortalama_kalan_yuzde": 13.4,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 86.6,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 72.7,
+     "dokunulmamis_orani": 0.0,
+     "gorulen_tepsi": 6,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 1.5,
+     "cope_giden_kg": 0.22,
+     "servis_kg": 1.65,
+     "menude": true
+    },
+    {
+     "sinif": "yogurt",
+     "ad": "Yoğurt",
+     "kategori": "ek",
+     "menudeki_sinif": "yogurt",
+     "ortalama_kalan_yuzde": 18.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 82.0,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 72.7,
+     "dokunulmamis_orani": 9.1,
+     "gorulen_tepsi": 7,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 2.0,
+     "cope_giden_kg": 0.3,
+     "servis_kg": 1.65,
+     "menude": true
+    },
+    {
+     "sinif": "mercimek_corbasi",
+     "ad": "Mercimek Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "mercimek_corbasi",
+     "ortalama_kalan_yuzde": 27.6,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 72.4,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 54.5,
+     "dokunulmamis_orani": 9.1,
+     "gorulen_tepsi": 8,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.76,
+     "servis_kg": 2.75,
+     "menude": true
+    },
+    {
+     "sinif": "zeytinyagli_fasulye",
+     "ad": "Zeytinyağlı Fasulye (menüde: Ispanak)",
+     "kategori": "ana",
+     "menudeki_sinif": "ispanak",
+     "ortalama_kalan_yuzde": 61.1,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 38.9,
+     "begeni": "Sevilmedi",
+     "bos_tepsi_orani": 18.2,
+     "dokunulmamis_orani": 27.3,
+     "gorulen_tepsi": 11,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 6.7,
+     "cope_giden_kg": 1.34,
+     "servis_kg": 2.2,
+     "menude": true
+    }
+   ],
+   "toplam": {
+    "cope_giden_kg": 2.6,
+    "servis_kg": 8.2,
+    "israf_orani_yuzde": 31.8
+   },
+   "ozet": "11 kişiye servis edilen yaklaşık 8 kg yemeğin tahminen 3 kg'ı (%32) çöpe gitti. En çok israf edilen yemek Zeytinyağlı Fasulye (menüde: Ispanak): 11 porsiyonun %61'i, yaklaşık 7 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Erişte: porsiyonun %87'si yendi (orta). En az sevilen Zeytinyağlı Fasulye (menüde: Ispanak): %39'u yendi (sevilmedi; tepsilerin %27'sinde neredeyse hiç dokunulmamış). Menüde Ispanak yazıyor ama hiçbir tepside görülmedi; 11 tepside Zeytinyağlı Fasulye tanındı ve analizde onun yerine sayıldı.",
+   "menu": [
+    "Mercimek Çorbası",
+    "Ispanak",
+    "Erişte",
+    "Yoğurt"
+   ]
+  },
+  "2026-12-14": {
+   "n_tepsi": 25,
+   "servis_sayisi": 25,
+   "orneklem": false,
+   "gramaj_kaynagi": "varsayilan",
+   "yemekler": [
+    {
+     "sinif": "brokoli_corbasi",
+     "ad": "Brokoli Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "brokoli_corbasi",
+     "ortalama_kalan_yuzde": 29.7,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 70.3,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 56.0,
+     "dokunulmamis_orani": 16.0,
+     "gorulen_tepsi": 12,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 7.4,
+     "cope_giden_kg": 1.86,
+     "servis_kg": 6.25
+    },
+    {
+     "sinif": "pirinc_pilavi",
+     "ad": "Pirinç Pilavı",
+     "kategori": "yan",
+     "menudeki_sinif": "pirinc_pilavi",
+     "ortalama_kalan_yuzde": 23.8,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 76.2,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 64.0,
+     "dokunulmamis_orani": 12.0,
+     "gorulen_tepsi": 10,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 5.9,
+     "cope_giden_kg": 0.89,
+     "servis_kg": 3.75
+    },
+    {
+     "sinif": "snitzel",
+     "ad": "Şnitzel",
+     "kategori": "ana",
+     "menudeki_sinif": "snitzel",
+     "ortalama_kalan_yuzde": 12.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 88.0,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 88.0,
+     "dokunulmamis_orani": 12.0,
+     "gorulen_tepsi": 3,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.6,
+     "servis_kg": 5.0
+    }
+   ],
+   "menude_olmayanlar": [
+    {
+     "sinif": "patates_puresi",
+     "ad": "Patates Püresi",
+     "kategori": "yan",
+     "gorulen_tepsi": 13,
+     "ortalama_kalan_yuzde": 43.1,
+     "yenen_yuzde": 56.9,
+     "begeni": "Sevilmedi",
+     "dokunulmamis_orani": 0.0
+    },
+    {
+     "sinif": "ekmek",
+     "ad": "Ekmek",
+     "kategori": "yan",
+     "gorulen_tepsi": 7,
+     "ortalama_kalan_yuzde": 49.0,
+     "yenen_yuzde": 51.0,
+     "begeni": "Sevilmedi",
+     "dokunulmamis_orani": 0.0
+    }
+   ],
+   "nadir_tanimalar": [
+    {
+     "sinif": "anne_koftesi",
+     "ad": "Anne Köftesi",
+     "gorulen_tepsi": 1
+    }
+   ],
+   "menu_duzeltmeleri": [],
+   "begeni_siralamasi": [
+    {
+     "sinif": "snitzel",
+     "ad": "Şnitzel",
+     "kategori": "ana",
+     "menudeki_sinif": "snitzel",
+     "ortalama_kalan_yuzde": 12.0,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 88.0,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 88.0,
+     "dokunulmamis_orani": 12.0,
+     "gorulen_tepsi": 3,
+     "gramaj_g": 200,
+     "cope_giden_porsiyon": 3.0,
+     "cope_giden_kg": 0.6,
+     "servis_kg": 5.0,
+     "menude": true
+    },
+    {
+     "sinif": "pirinc_pilavi",
+     "ad": "Pirinç Pilavı",
+     "kategori": "yan",
+     "menudeki_sinif": "pirinc_pilavi",
+     "ortalama_kalan_yuzde": 23.8,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 76.2,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 64.0,
+     "dokunulmamis_orani": 12.0,
+     "gorulen_tepsi": 10,
+     "gramaj_g": 150,
+     "cope_giden_porsiyon": 5.9,
+     "cope_giden_kg": 0.89,
+     "servis_kg": 3.75,
+     "menude": true
+    },
+    {
+     "sinif": "brokoli_corbasi",
+     "ad": "Brokoli Çorbası",
+     "kategori": "corba",
+     "menudeki_sinif": "brokoli_corbasi",
+     "ortalama_kalan_yuzde": 29.7,
+     "guven_araligi_yuzde": 0.0,
+     "yenen_yuzde": 70.3,
+     "begeni": "Orta",
+     "bos_tepsi_orani": 56.0,
+     "dokunulmamis_orani": 16.0,
+     "gorulen_tepsi": 12,
+     "gramaj_g": 250,
+     "cope_giden_porsiyon": 7.4,
+     "cope_giden_kg": 1.86,
+     "servis_kg": 6.25,
+     "menude": true
+    },
+    {
+     "sinif": "patates_puresi",
+     "ad": "Patates Püresi",
+     "kategori": "yan",
+     "gorulen_tepsi": 13,
+     "ortalama_kalan_yuzde": 43.1,
+     "yenen_yuzde": 56.9,
+     "begeni": "Sevilmedi",
+     "dokunulmamis_orani": 0.0,
+     "menude": false
+    },
+    {
+     "sinif": "ekmek",
+     "ad": "Ekmek",
+     "kategori": "yan",
+     "gorulen_tepsi": 7,
+     "ortalama_kalan_yuzde": 49.0,
+     "yenen_yuzde": 51.0,
+     "begeni": "Sevilmedi",
+     "dokunulmamis_orani": 0.0,
+     "menude": false
+    }
+   ],
+   "toplam": {
+    "cope_giden_kg": 3.4,
+    "servis_kg": 15.0,
+    "israf_orani_yuzde": 22.3
+   },
+   "ozet": "25 kişiye servis edilen yaklaşık 15 kg yemeğin tahminen 3 kg'ı (%22) çöpe gitti. En çok israf edilen yemek Brokoli Çorbası: 25 porsiyonun %30'u, yaklaşık 7 porsiyon (2 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Şnitzel: porsiyonun %88'i yendi (orta). En az sevilen Brokoli Çorbası: %70'i yendi (orta; tepsilerin %16'sında neredeyse hiç dokunulmamış). Menüde olmayan ama tepsilerde tanınan: Patates Püresi (13 tepsi, %57 yendi), Ekmek (7 tepsi, %51 yendi).",
+   "menu": [
+    "Brokoli Çorbası",
+    "Şnitzel",
+    "Pirinç Pilavı",
+    "Ayran"
+   ]
+  }
+ },
+ "tepsiler": {
+  "2026-12-08": [
+   {
+    "foto": "2026-12-08_001.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-08_002.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "kuru_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-08_003.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "kuru_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-08_004.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "tursu",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "yogurt",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "kuru_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-08_005.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "kuru_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "dugun_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-08_006.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "kuru_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 87.7,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "tatli_yogurt": {
+      "sinif": "tursu",
+      "doluluk": "kismen",
+      "kalan_yuzde": 21.0,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   }
+  ],
+  "2026-12-09": [
+   {
+    "foto": "2026-12-09_001.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "snitzel",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-09_002.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "sutlac",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   }
+  ],
+  "2026-12-10": [
+   {
+    "foto": "2026-12-10_001.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 38.8,
+      "kalan_yontemi": "seviye+alan"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_002.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "eriste",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 64.5,
+      "kalan_yontemi": "seviye+alan"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_003.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_004.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.3,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "tatli_yogurt": {
+      "sinif": "anne_koftesi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "eriste",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 67.8,
+      "kalan_yontemi": "seviye+alan"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_005.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 55.7,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 90.0,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_006.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "eriste",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_007.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 83.2,
+      "kalan_yontemi": "seviye+alan"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_008.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_009.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "mercimek_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.3,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "eriste",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_010.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "eriste",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 75.8,
+      "kalan_yontemi": "seviye+alan"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-10_011.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "yogurt",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "zeytinyagli_fasulye",
+      "doluluk": "kismen",
+      "kalan_yuzde": 51.6,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "eriste",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   }
+  ],
+  "2026-12-14": [
+   {
+    "foto": "2026-12-14_001.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_002.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_003.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_004.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_005.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_006.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_007.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 23.5,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_008.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 25.3,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_009.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 23.4,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_010.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 36.3,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_011.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 43.6,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "anne_koftesi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_012.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 65.6,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_013.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": "ekmek",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_014.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_015.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_016.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_017.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 63.7,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_018.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 56.6,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_019.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 75.0,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_020.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_021.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 29.5,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_022.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "patates_puresi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 69.4,
+      "kalan_yontemi": "seviye+alan"
+     },
+     "ana_yemek_2": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_023.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "snitzel",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_024.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "snitzel",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   },
+   {
+    "foto": "2026-12-14_025.jpg",
+    "bolmeler": {
+     "corba": {
+      "sinif": "brokoli_corbasi",
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
+      "kalan_yontemi": "seviye"
+     },
+     "tatli_yogurt": {
+      "sinif": null,
+      "doluluk": "bitmis",
+      "kalan_yuzde": 0.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_1": {
+      "sinif": "snitzel",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     },
+     "ana_yemek_2": {
+      "sinif": "pirinc_pilavi",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
+      "kalan_yontemi": "seviye"
+     }
+    }
+   }
+  ]
+ }
+}

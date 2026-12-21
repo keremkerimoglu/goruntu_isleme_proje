@@ -19,7 +19,8 @@ from src.classify import KNN, ana_bolmeleri_ayir, eksik_ana_yemegi_tamamla, izin
 from src.doluluk import SEVIYE_ADLARI, doluluk_tahmini
 from src.features import oznitelik_vektoru, renk_istatistikleri
 from src.preprocess import on_isle, yeniden_boyutlandir
-from src.segment import duvar_maskesi, kalan_oranlari, yemek_segmentasyonu
+from src.kalan import corba_kenar_olcumu, corba_mu, corba_seviyesini_duzelt, kalan_tahmini
+from src.segment import duvar_maskesi, tam_porsiyon_yukle, yemek_segmentasyonu
 from src.simulate import porsiyon_maskesi, prosedurel_doku, referans_gorselleri
 from src.tray_detect import otomatik_duzelt
 from src.tray_template import bolme_maskeleri, bolmeleri_yukle, sablonu_yukle, tepsiyi_duzelt
@@ -236,6 +237,24 @@ def bolmeleri_tani(wb_bgr, maskeler, izinli, knn, grup="renk+doku", yolo=None, g
 # --------------------------------------------------------------------------
 # Tahmin
 # --------------------------------------------------------------------------
+# Tepside yemek olmayan şeyler (bardak, peçete, paket) için ayrı bir sınıf yok; model en benzer yemeği
+# söylüyor. Etiketli 55 tepside: 31 yemek dışı bölmenin 28'ine model zaten "boş" dedi, 3'üne düşük
+# güvenle yemek dedi (Türk kahvesi %57, %62; yoğurt %47). Yemekli bölmelerde güveni %65'in altındaki
+# tahminlerin hepsi yanlıştı (6 bölme), doğru tahminlerin hepsi %75'in üstündeydi. Ayrıca tepside çay ve
+# Türk kahvesi hep bardaktı. Bu yüzden bu iki sınıf ve güveni düşük tahminler "tanınamadı" sayılır.
+YEMEK_DISI_SINIFLAR = {"cay", "turk_kahvesi"}
+YEMEK_GUVEN_ESIGI = 0.65
+
+
+def yemek_disi_eleme(tanima, esik=YEMEK_GUVEN_ESIGI):
+    """YOLO'nun tepside içecek bardağı ya da düşük güvenle tahmin ettiği bölmeleri "tanınamadı" yapar."""
+    for t in tanima.values():
+        if t.get("yontem") != "yolo" or not t.get("sinif"):
+            continue
+        if t["sinif"] in YEMEK_DISI_SINIFLAR or (t.get("guven") is not None and t["guven"] < esik):
+            t.update(elenen_tahmin=t["sinif"], sinif=None, menu_durumu="taninamadi")
+
+
 def doluluk_alanlari(model, wb_bgr, bilgi, bolme, tanima):
     """Doluluk seviyesi (src.doluluk): hiç yenmemiş / az yenmiş / bitmiş.
 
@@ -305,15 +324,65 @@ def analiz_et(goruntu, gunun_menusu, knn, koseler=None, grup="renk+doku",
         if t["model_bos_dedi"]:
             seg["maskeler"][b][:] = 0
 
-    yemekler = {b: t["sinif"] for b, t in tanima.items() if t["sinif"]}
-    oranlar = kalan_oranlari(seg["maskeler"], bilgi, yemekler=yemekler)
+    yemek_disi_eleme(tanima)
+
+    # Kalan miktar (src.kalan): doluluk seviyesi + yemeğin tam porsiyon alanına oranı
+    tp = tam_porsiyon_yukle()
     sonuc = {}
     for bolme, t in tanima.items():
-        sonuc[bolme] = {**t,
-                        "kalan_yuzde": round(oranlar[bolme]["kalan_yuzde"], 1),
-                        # yemek bölmenin tamamından tanındıysa bölütme alanı bulamamıştır
-                        "kalan_olculemedi": t["kaynak"] == "bolme" and t["sinif"] is not None,
-                        "yemek_piksel": oranlar[bolme]["yemek_piksel"],
+        dol = doluluk_alanlari(doluluk_modeli, on_adimlar["beyaz_dengesi"], bilgi, bolme, t)
+        # Çorba kenar kontrolü (src.kalan): model "dolu" dediği çorbada eğimli duvar görünüyorsa "az yenmiş"
+        dol["corba_kenar_px"], dol["doluluk_duzeltildi"] = None, False
+        if dol["doluluk"] == "dolu" and corba_mu(t["sinif"]):
+            olcum = corba_kenar_olcumu(on_adimlar["beyaz_dengesi"], analiz_bolmeleri[bolme], duvar)
+            dol["corba_kenar_px"] = olcum["kenar_px"]
+            yeni, dol["doluluk_duzeltildi"] = corba_seviyesini_duzelt(dol["doluluk"], t["sinif"], olcum)
+            if dol["doluluk_duzeltildi"]:
+                dol.update(doluluk=yeni, doluluk_adi=SEVIYE_ADLARI[yeni])
+        yemek_px = int((seg["maskeler"][bolme] > 0).sum())
+        alan_orani = yemek_px / max(int((analiz_bolmeleri[bolme] > 0).sum()), 1)
+        k = kalan_tahmini(dol["doluluk"], alan_orani, t["sinif"], bolme, tp)
+        sonuc[bolme] = {**t, **k,
+                        # doluluk modeli yoksa ve yemek bölmenin tamamından tanındıysa
+                        # bölütme alan bulamamıştır: miktar bilinmiyor
+                        "kalan_olculemedi": (dol["doluluk"] is None and t["kaynak"] == "bolme"
+                                             and t["sinif"] is not None),
+                        "yemek_piksel": yemek_px,
                         "esik": round(seg["esikler"][bolme], 2),
-                        **doluluk_alanlari(doluluk_modeli, on_adimlar["beyaz_dengesi"], bilgi, bolme, t)}
+                        **dol}
     return {"bolmeler": sonuc, "tespit": tespit, "ara": ara, "homografi": M, "olcek": olcek}
+
+
+# --------------------------------------------------------------------------
+# Aynı tepsinin birden fazla fotoğrafı
+# --------------------------------------------------------------------------
+def tepsileri_birlestir(bolme_sonuclari):
+    """Aynı tepsinin farklı açılardan çekilmiş fotoğraflarının sonuçlarını birleştirir.
+
+    bolme_sonuclari: [analiz_et(...)["bolmeler"], ...]
+    Her bölmede kalan yüzde fotoğrafların medyanıdır; doluluk seviyesi ve diğer alanlar medyana en yakın
+    fotoğraftan alınır (seviye ile yüzde tutarlı kalsın). Yemek, fotoğrafların çoğunun söylediği yemektir
+    (eşitlikte medyan fotoğrafınki). Açı ve ışık değiştikçe bölütmenin bulduğu alan ve modelin kararı
+    oynar; tek fotoğrafa göre daha kararlı bir sonuç verir.
+    Eklenen alanlar: "foto_sayisi", "kalan_degerleri" (fotoğraf başına), "kalan_aralik" (en düşük, en yüksek).
+    """
+    if len(bolme_sonuclari) == 1:
+        return {b: {**s, "foto_sayisi": 1, "kalan_degerleri": [s["kalan_yuzde"]],
+                    "kalan_aralik": (s["kalan_yuzde"], s["kalan_yuzde"])}
+                for b, s in bolme_sonuclari[0].items()}
+    sonuc = {}
+    for b in bolme_sonuclari[0]:
+        hepsi = [r[b] for r in bolme_sonuclari if b in r]
+        degerler = [float(s["kalan_yuzde"]) for s in hepsi]
+        medyan = float(np.median(degerler))
+        orta = min(hepsi, key=lambda s: abs(float(s["kalan_yuzde"]) - medyan))
+        oylar = {}
+        for s in hepsi:
+            oylar[s["sinif"]] = oylar.get(s["sinif"], 0) + 1
+        en_cok = max(oylar.values())
+        adaylar = [c for c, n in oylar.items() if n == en_cok]
+        sinif = orta["sinif"] if orta["sinif"] in adaylar else adaylar[0]
+        sonuc[b] = {**orta, "sinif": sinif, "kalan_yuzde": round(medyan, 1), "foto_sayisi": len(hepsi),
+                    "kalan_degerleri": [round(v, 1) for v in degerler],
+                    "kalan_aralik": (round(min(degerler), 1), round(max(degerler), 1))}
+    return sonuc

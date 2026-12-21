@@ -22,7 +22,8 @@ Dönüş:
          "yemek": "brokoli_corbasi" | None, "yemek_adi": "Brokoli Çorbası" | None,
          "guven": 0.93 | None,                 # modelin olasılığı (0-1)
          "kalan_yuzde": 41.5 | None,           # bölmede kalan yemek; ölçülemediyse None
-         "miktar_olculemedi": False,           # yemek bölmenin tamamından tanındı, alanı bulunamadı
+         "miktar_olculemedi": False,           # doluluk modeli yok ve yemeğin alanı bulunamadı
+         "kalan_yontemi": "seviye" | "seviye+alan" | "alan",   # kalanın nasıl ölçüldüğü (src/kalan.py)
          "doluluk": "dolu" | "kismen" | "bitmis" | None,   # doluluk modeli (src/doluluk.py) yoksa None
          "doluluk_adi": "Hiç yenmemiş" | "Az yenmiş" | "Bitmiş", "doluluk_guven": 0.91 | None,
          "menu_uyarisi": "Menüde yok ..." | None,   # yalnızca tarih verildiyse
@@ -130,8 +131,10 @@ class TepsiServisi:
                 "guven": None if s.get("guven") is None else round(float(s["guven"]), 3),
                 "kalan_yuzde": None if (not yemek or olculemedi) else float(s["kalan_yuzde"]),
                 "miktar_olculemedi": olculemedi,
+                "kalan_yontemi": s.get("kalan_yontemi"),
                 "doluluk": s.get("doluluk"), "doluluk_adi": s.get("doluluk_adi"),
                 "doluluk_guven": s.get("doluluk_guven"),
+                "doluluk_duzeltildi": bool(s.get("doluluk_duzeltildi")),   # çorba kenar kontrolü
                 "menu_uyarisi": uyari,
                 "adaylar": [{"yemek": a, "yemek_adi": self.ad(a), "olasilik": round(float(p), 3)}
                             for a, p in adaylar[:ADAY_SAYISI]] if yemek else [],

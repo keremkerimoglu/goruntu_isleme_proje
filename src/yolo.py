@@ -121,6 +121,48 @@ def on_isle_yolo(bgr, boyut=224):
     return np.ascontiguousarray(rgb.transpose(2, 0, 1)[None])
 
 
+def kare_doldur(bgr, renk=(114, 114, 114)):
+    """Fotoğrafı kırpmadan kareye tamamlar (kısa kenarlara gri şerit ekler)."""
+    h, w = bgr.shape[:2]
+    k = max(h, w)
+    ust, sol = (k - h) // 2, (k - w) // 2
+    return cv2.copyMakeBorder(bgr, ust, k - h - ust, sol, k - w - sol, cv2.BORDER_CONSTANT, value=renk)
+
+
+YEMEK_DEGIL_ESIGI = 0.40
+
+
+def genel_tahmin(model, bgr, aday_sayisi=5, emin_esigi=0.5):
+    """Tabldot dışı, serbest bir yemek fotoğrafında tahmin (tepsi aranmaz).
+
+    Test zamanı çoğaltma: üç görünümün olasılıkları ortalanır.
+      orta     : ortadan kare kırpım (ultralytics'in varsayılan ön işlemesi)
+      tamami   : fotoğrafın tamamı, kareye doldurulmuş (kenardaki yemek kırpılmasın)
+      ayna     : ortadan kırpımın yatay aynası
+    Dönüş: {"adaylar": [(sinif, olasilik), ...] (boş sınıfı hariç, en olası önce),
+            "bos_olasiligi", "bos": en olası sınıf boş bölme mi, "emin": en olası yemek >= emin_esigi,
+            "gorunumler": {ad: bgr}}
+    """
+    gorunumler = {"orta": bgr, "tamami": kare_doldur(bgr), "ayna": cv2.flip(bgr, 1)}
+    toplam, gorus = {}, []
+    for g in gorunumler.values():
+        p_g = model.olasiliklar(g)
+        gorus.append(max(p_g, key=p_g.get))
+        for s, p in p_g.items():
+            toplam[s] = toplam.get(s, 0.0) + p / len(gorunumler)
+    bos_p = toplam.pop(BOS_SINIF, 0.0)
+    adaylar = sorted(toplam.items(), key=lambda kv: -kv[1])[:aday_sayisi]
+    en = adaylar[0] if adaylar else (None, 0.0)
+    birlik = sum(1 for s in gorus if s == en[0])
+    # Yemek değil: model bildiği yemeklerden birini seçmek zorunda; yemek olmayan fotoğrafta (logo, eşya,
+    # insan) olasılık dağılır ya da üç görünüm farklı yemek söyler. Bu iki işaretten biri varsa reddedilir.
+    yemek_degil = (not (bool(adaylar) and bos_p > en[1])) and (en[1] < YEMEK_DEGIL_ESIGI or
+                                                             (en[1] < 0.6 and birlik < 2))
+    return {"adaylar": adaylar, "bos_olasiligi": bos_p, "gorus_birligi": birlik, "yemek_degil": yemek_degil,
+            "bos": bool(adaylar) and bos_p > adaylar[0][1] or not adaylar,
+            "emin": bool(adaylar) and adaylar[0][1] >= emin_esigi, "gorunumler": gorunumler}
+
+
 def _softmax(x):
     e = np.exp(x - x.max())
     return e / e.sum()
@@ -233,4 +275,5 @@ MENU_DURUMU_METNI = {
     "kisitsiz": "Menü kısıtı kapalı",
     "knn": "k-NN menüdeki adaylar arasından seçti",
     "bos": "Bölme boş",
+    "taninamadi": "Yemek sayılmadı: model emin değil ya da bardak, peçete gibi yemek dışı bir şey",
 }

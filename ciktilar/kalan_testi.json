@@ -1,0 +1,1766 @@
+{
+ "ozet": {
+  "alan_eski": {
+   "dogruluk": 0.6262626262626263,
+   "makro_f1": 0.4378531073446328,
+   "siniflar": {
+    "dolu": {
+     "kesinlik": 0.0,
+     "duyarlilik": 0.0,
+     "f1": 0.0,
+     "destek": 24
+    },
+    "kismen": {
+     "kesinlik": 0.4,
+     "duyarlilik": 0.6666666666666666,
+     "f1": 0.5,
+     "destek": 21
+    },
+    "bitmis": {
+     "kesinlik": 0.75,
+     "duyarlilik": 0.8888888888888888,
+     "f1": 0.8135593220338982,
+     "destek": 54
+    }
+   },
+   "karisiklik": [
+    [
+     0,
+     15,
+     9
+    ],
+    [
+     0,
+     14,
+     7
+    ],
+    [
+     0,
+     6,
+     48
+    ]
+   ],
+   "mae_dolu": 64.88940603798157,
+   "mae_bitmis": 3.8687588016159054,
+   "kismen_ortalama": 27.330703802564997
+  },
+  "alan_yeni": {
+   "dogruluk": 0.6363636363636364,
+   "makro_f1": 0.5559969442322384,
+   "siniflar": {
+    "dolu": {
+     "kesinlik": 0.7272727272727273,
+     "duyarlilik": 0.3333333333333333,
+     "f1": 0.4571428571428572,
+     "destek": 24
+    },
+    "kismen": {
+     "kesinlik": 0.43478260869565216,
+     "duyarlilik": 0.47619047619047616,
+     "f1": 0.4545454545454545,
+     "destek": 21
+    },
+    "bitmis": {
+     "kesinlik": 0.6923076923076923,
+     "duyarlilik": 0.8333333333333334,
+     "f1": 0.7563025210084034,
+     "destek": 54
+    }
+   },
+   "karisiklik": [
+    [
+     8,
+     4,
+     12
+    ],
+    [
+     3,
+     10,
+     8
+    ],
+    [
+     0,
+     9,
+     45
+    ]
+   ],
+   "mae_dolu": 58.92500000000001,
+   "mae_bitmis": 5.935185185185185,
+   "kismen_ortalama": 40.44761904761905
+  },
+  "hibrit": {
+   "dogruluk": 0.898989898989899,
+   "makro_f1": 0.8687824075389048,
+   "siniflar": {
+    "dolu": {
+     "kesinlik": 0.8148148148148148,
+     "duyarlilik": 0.9166666666666666,
+     "f1": 0.8627450980392156,
+     "destek": 24
+    },
+    "kismen": {
+     "kesinlik": 0.8823529411764706,
+     "duyarlilik": 0.7142857142857143,
+     "f1": 0.7894736842105262,
+     "destek": 21
+    },
+    "bitmis": {
+     "kesinlik": 0.9454545454545454,
+     "duyarlilik": 0.9629629629629629,
+     "f1": 0.9541284403669724,
+     "destek": 54
+    }
+   },
+   "karisiklik": [
+    [
+     22,
+     1,
+     1
+    ],
+    [
+     4,
+     15,
+     2
+    ],
+    [
+     1,
+     1,
+     52
+    ]
+   ],
+   "mae_dolu": 6.291666666666667,
+   "mae_bitmis": 2.759259259259259,
+   "kismen_ortalama": 60.25714285714286
+  },
+  "hibrit_kenar": {
+   "dogruluk": 0.9191919191919192,
+   "makro_f1": 0.9000211332388554,
+   "siniflar": {
+    "dolu": {
+     "kesinlik": 0.9166666666666666,
+     "duyarlilik": 0.9166666666666666,
+     "f1": 0.9166666666666666,
+     "destek": 24
+    },
+    "kismen": {
+     "kesinlik": 0.85,
+     "duyarlilik": 0.8095238095238095,
+     "f1": 0.8292682926829269,
+     "destek": 21
+    },
+    "bitmis": {
+     "kesinlik": 0.9454545454545454,
+     "duyarlilik": 0.9629629629629629,
+     "f1": 0.9541284403669724,
+     "destek": 54
+    }
+   },
+   "karisiklik": [
+    [
+     22,
+     1,
+     1
+    ],
+    [
+     2,
+     17,
+     2
+    ],
+    [
+     0,
+     2,
+     52
+    ]
+   ],
+   "mae_dolu": 6.291666666666667,
+   "mae_bitmis": 1.8148148148148149,
+   "kismen_ortalama": 55.400000000000006
+  }
+ },
+ "kayitlar": [
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_001.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 6.460122851801475,
+    "alan_yeni": 6.5,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_001.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "tursu",
+   "gercek": "kismen",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 19.753644450905693,
+    "alan_yeni": 95.3,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_001.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_001.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_003.jpg",
+   "bolme": "corba",
+   "yemek": "kuru_fasulye",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 70.50159309843671,
+    "alan_yeni": 90.7,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_003.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.70822236879945,
+    "alan_yeni": 2.7,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_003.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_003.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 7.867718361675114,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_005.jpg",
+   "bolme": "corba",
+   "yemek": "kuru_fasulye",
+   "gercek": "kismen",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 76.2994776624619,
+    "alan_yeni": 94.6,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_005.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 1.8892803022848483,
+    "alan_yeni": 1.9,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_005.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "dugun_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 18.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 84.34976252517974,
+    "alan_yeni": 96.9,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-08/2026-12-08_005.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 19.553153115008413,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-08_dolu_002.jpg",
+   "bolme": "corba",
+   "yemek": "kuru_fasulye",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 63.28141012502563,
+    "alan_yeni": 90.2,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-08_dolu_002.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "tursu",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 3.982978701792721,
+    "alan_yeni": 15.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-08_dolu_002.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "dugun_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 81.63601208626712,
+    "alan_yeni": 93.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-08_dolu_002.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 15.389066582455794,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-09/2026-12-09_001.jpg",
+   "bolme": "corba",
+   "yemek": "kremali_mantar_corbasi",
+   "gercek": "bitmis",
+   "model_seviye": "dolu",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": 55.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-09/2026-12-09_001.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_001.jpg",
+   "bolme": "corba",
+   "yemek": "mercimek_corbasi",
+   "gercek": "bitmis",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_001.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 4.018529675222813,
+    "alan_yeni": 4.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_001.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_001.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "zeytinyagli_fasulye",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 38.57351956168006,
+    "alan_yeni": 38.8,
+    "hibrit": 38.8,
+    "hibrit_kenar": 38.8
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_003.jpg",
+   "bolme": "corba",
+   "yemek": "mercimek_corbasi",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 20.792574235902787,
+    "alan_yeni": 24.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_003.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "yogurt",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_003.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.5128347286134058,
+    "alan_yeni": 0.9,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_003.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "zeytinyagli_fasulye",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 21.269126071086447,
+    "alan_yeni": 42.4,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_005.jpg",
+   "bolme": "corba",
+   "yemek": "mercimek_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 45.33343270789469,
+    "alan_yeni": 55.7,
+    "hibrit": 55.7,
+    "hibrit_kenar": 55.7
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_005.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "yogurt",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_005.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "zeytinyagli_fasulye",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 41.51535732106226,
+    "alan_yeni": 92.8,
+    "hibrit": 90.0,
+    "hibrit_kenar": 90.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_005.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "eriste",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 3.2543503560438065,
+    "alan_yeni": 5.9,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_007.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 20.817417876241407,
+    "alan_yeni": 32.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_007.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 17.1850866205816,
+    "alan_yeni": 17.2,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_007.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 6.468185766295208,
+    "alan_yeni": 11.7,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_007.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "zeytinyagli_fasulye",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 64.12140479261014,
+    "alan_yeni": 83.2,
+    "hibrit": 83.2,
+    "hibrit_kenar": 83.2
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_009.jpg",
+   "bolme": "corba",
+   "yemek": "mercimek_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 42.75590502276298,
+    "alan_yeni": 49.3,
+    "hibrit": 49.3,
+    "hibrit_kenar": 49.3
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_009.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "yogurt",
+   "gercek": "kismen",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_009.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "zeytinyagli_fasulye",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 72.9305270647373,
+    "alan_yeni": 88.4,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_009.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "eriste",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 4.7915516264989035,
+    "alan_yeni": 8.6,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_011.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.647400423584068,
+    "alan_yeni": 2.6,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_011.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "yogurt",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_011.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "mercimek_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 46.39421744192493,
+    "alan_yeni": 59.1,
+    "hibrit": 59.1,
+    "hibrit_kenar": 59.1
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-10/2026-12-10_011.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "eriste",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 30.60877051537407,
+    "alan_yeni": 55.1,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/ornekler/artik_001.jpg",
+   "bolme": "corba",
+   "yemek": "makarna",
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 3.05809685293186,
+    "alan_yeni": 3.1,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/ornekler/artik_001.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "yogurt",
+   "gercek": "kismen",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/ornekler/artik_001.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "makarna",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 16.772782951767518,
+    "alan_yeni": 30.2,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_002.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_002.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 1.1020801763328283,
+    "alan_yeni": 1.1,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_002.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.1146808601976015,
+    "alan_yeni": 3.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_003.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.5674349562441385,
+    "alan_yeni": 2.6,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_003.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.0225964526476905,
+    "alan_yeni": 2.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_003.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.7891829016643996,
+    "alan_yeni": 1.4,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_004.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 17.964281056103154,
+    "alan_yeni": 25.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_004.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_004.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.441162610190165,
+    "alan_yeni": 4.4,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_004.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_005.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 19.829106809020725,
+    "alan_yeni": 20.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_005.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_005.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.8650597845170114,
+    "alan_yeni": 5.2,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_005.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_006.jpg",
+   "bolme": "corba",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 9.669610638046795,
+    "alan_yeni": 18.7,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_006.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_006.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 3.326495536951821,
+    "alan_yeni": 6.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_006.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_014.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "dolu",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": 55.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_014.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_014.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 8.964789968767905,
+    "alan_yeni": 16.2,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_014.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_015.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "dolu",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": 62.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_015.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_015.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 5.991734582617212,
+    "alan_yeni": 22.2,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_015.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 4.686288035293295,
+    "alan_yeni": 8.4,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_016.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 39.995931853894554,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_016.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_016.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 5.413640479754578,
+    "alan_yeni": 13.8,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_016.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.633345741499671,
+    "alan_yeni": 1.1,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_017.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 35.3,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_017.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_017.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "patates_puresi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 39.867124983829534,
+    "alan_yeni": 63.7,
+    "hibrit": 63.7,
+    "hibrit_kenar": 63.7
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_017.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_018.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 49.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_018.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_018.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "patates_puresi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 35.42197981926041,
+    "alan_yeni": 56.6,
+    "hibrit": 56.6,
+    "hibrit_kenar": 56.6
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_018.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_019.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 47.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 49.472227915556466,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_019.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": null,
+   "gercek": "bitmis",
+   "model_seviye": "bitmis",
+   "seviye_kenar": "bitmis",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 2.6587049415218225,
+    "alan_yeni": 2.7,
+    "hibrit": 0.0,
+    "hibrit_kenar": 0.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_019.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "patates_puresi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye+alan",
+   "kalan": {
+    "alan_eski": 35.12340374415554,
+    "alan_yeni": 75.0,
+    "hibrit": 75.0,
+    "hibrit_kenar": 75.0
+   }
+  },
+  {
+   "foto": "data/gercek/2026-12-14/2026-12-14_019.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "kismen",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 1.4078270242806057,
+    "alan_yeni": 0.0,
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_004.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 31.5,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_004.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "ekmek",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 68.47498385922322,
+    "alan_yeni": 68.5,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_004.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "snitzel",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 28.984979948624126,
+    "alan_yeni": 86.1,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_004.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_005.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 23.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 1.4424838671610551,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_005.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "ekmek",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 63.07377525309437,
+    "alan_yeni": 78.1,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_005.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "snitzel",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 48.92431760640165,
+    "alan_yeni": 100.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_005.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 28.02716623943762,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_006.jpg",
+   "bolme": "corba",
+   "yemek": "brokoli_corbasi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 20.0,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 0.0,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_006.jpg",
+   "bolme": "tatli_yogurt",
+   "yemek": "ekmek",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 64.66341163646845,
+    "alan_yeni": 78.1,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_006.jpg",
+   "bolme": "ana_yemek_1",
+   "yemek": "snitzel",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 56.07628301084807,
+    "alan_yeni": 100.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  },
+  {
+   "foto": "data/dolu/2026-12-14_dolu_006.jpg",
+   "bolme": "ana_yemek_2",
+   "yemek": "pirinc_pilavi",
+   "gercek": "dolu",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": null,
+   "hibrit_yontem": "seviye",
+   "kalan": {
+    "alan_eski": 14.022404091048891,
+    "alan_yeni": 0.0,
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
+   }
+  }
+ ]
+}

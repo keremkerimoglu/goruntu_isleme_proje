@@ -266,8 +266,20 @@ def krem_maskesi(duz_bgr, ic_maskeler, l_min=170, renk_maks=12, puruz_maks=15, a
     return sonuc
 
 
+def histerezis(zayif, guclu, komsuluk=8):
+    """Zayıf maskenin, en az bir güçlü piksel içeren bağlı bileşenleri (varsayılan 8-komşuluk)."""
+    zayif = np.asarray(zayif, bool) | np.asarray(guclu, bool)
+    if not np.any(guclu):
+        return np.zeros_like(zayif)
+    _, etiket = cv2.connectedComponents(zayif.astype(np.uint8), connectivity=komsuluk)
+    tutulan = np.unique(etiket[np.asarray(guclu, bool)])
+    tutulan = tutulan[tutulan > 0]
+    return np.isin(etiket, tutulan)
+
+
 def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0, taban_ust=6.0,
-                        acma_r=3, kapama_r=6, min_parca=0.004, acik_renkli=(), beyaz_kenar=0):
+                        acma_r=3, kapama_r=6, min_parca=0.004, acik_renkli=(), beyaz_kenar=0,
+                        histerezis_esik=True):
     """Düzeltilmiş tepside her analiz bölmesi için yemek maskesi çıkarır.
 
     acik_renkli: bu bölmelerde beyaz yemek ipuçları da kullanılır (acik_renk_maskesi,
@@ -278,6 +290,7 @@ def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0, taban_
     süzgeci (kalin_parcalar) siler; kenarı kesmek yemeğin kenara değen kısmını da kaybettirir.
     taban_ust: alt sınırın üst sınırı (ölçeklenmiş uzaklık birimi). Temiz çelikte
     uzaklığın %99'u ~3 birimin altındadır; 6 birimden uzak bir renk her durumda çelik değildir.
+    histerezis_esik: False ise yalnızca güçlü eşik kullanılır (eski davranış; karşılaştırma için).
 
     Dönüş: sözlük
       "maskeler": {bolme: 0/255 maske}
@@ -308,13 +321,23 @@ def yemek_segmentasyonu(duz_bgr, bilgi=None, kenar_payi=12, min_esik=4.0, taban_
     # Otsu her bölmede ayrı çalışır: koyu renkli bir yemek (ör. salçalı
     # sulu yemek) eşiği yükseltip başka bölmedeki soluk yemeği (makarna)
     # kaybettirmesin.
+    #
+    # Histerezis (Canny'deki gibi iki eşik): Otsu eşiğini geçen pikseller kesin yemektir
+    # (güçlü); yalnızca alt sınırı geçen pikseller (zayıf) ancak güçlü bir piksele bağlıysa
+    # yemek sayılır. Salçalı bir yemekte Otsu eşiği kırmızı sosa göre yüksek kalır ve
+    # sosun içindeki koyu yeşil fasulye, et gibi parçalar "çelik" sayılırdı; bu parçalar
+    # sosa bitişik olduğu için histerezisle maskeye girer. Çeliğe yakın renkli, yemeğe
+    # bağlı olmayan zayıf pikseller (parlama, leke) yine dışarıda kalır.
     esikler, otsu_esikleri = {}, {}
     on_plan = np.zeros_like(duvar)
     for ad, m in ic.items():
         otsu = otsu_esigi(d8[m > 0])
         otsu_esikleri[ad] = otsu / olcek
         esikler[ad] = max(otsu, taban) / olcek
-        on_plan |= ((d8 > max(otsu, taban)) & (m > 0)).astype(np.uint8) * 255
+        guclu = (d8 > max(otsu, taban)) & (m > 0)
+        zayif = (d8 > taban) & (m > 0)
+        secilen = histerezis(zayif, guclu) if histerezis_esik else guclu
+        on_plan |= secilen.astype(np.uint8) * 255
     on_plan = acma(on_plan, disk(acma_r))
     acik = [ad for ad in acik_renkli if ad in ic]
     if acik:

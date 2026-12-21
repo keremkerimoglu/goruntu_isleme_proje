@@ -65,3 +65,6 @@ nohup.out
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Yemek / yemek değil kapı modeli (tools/kapi_onnx.py ile üretilir, ~123 MB)
+models/kapi_yemek.onnx

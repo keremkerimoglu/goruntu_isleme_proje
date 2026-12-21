@@ -1,0 +1,23 @@
+{
+  "kaynak": "https://huggingface.co/mrdbourke/food-not-food-classifier-nextvit-v2",
+  "lisans": "Apache-2.0",
+  "timm": "nextvit_small.bd_ssld_6m_in1k_384",
+  "siniflar": [
+    "food_or_drink",
+    "not_food_or_drink"
+  ],
+  "yemek_sinifi": "food_or_drink",
+  "boyut": 384,
+  "ortalama": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "sapma": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "kirpma_orani": 1.0,
+  "aradegerleme": "bicubic"
+}

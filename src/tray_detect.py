@@ -104,7 +104,11 @@ def arka_plan_adaylari(goruntu, calisma=400, min_alan=0.15):
     serit = np.concatenate([lab[:b].reshape(-1, 3), lab[-b:].reshape(-1, 3),
                             lab[:, :b].reshape(-1, 3), lab[:, -b:].reshape(-1, 3)])
     kriter = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 20, 1.0)
-    _, _, merkezler = cv2.kmeans(serit, 4, None, kriter, 3, cv2.KMEANS_PP_CENTERS)
+    # k-means++ başlangıcı OpenCV'nin genel rastgele sayı üretecini kullanır: tohum sabitlenmezse
+    # aynı fotoğraf, daha önce kaç fotoğraf işlendiğine göre farklı köşeler (~40 piksel) verebiliyordu.
+    # 10 deneme: en sıkı kümelenme seçilir, sonuç başlangıca daha az bağlı kalır.
+    cv2.setRNGSeed(0)
+    _, _, merkezler = cv2.kmeans(serit, 4, None, kriter, 10, cv2.KMEANS_PP_CENTERS)
 
     # Her pikselin en yakın arka plan rengine uzaklığı
     uzaklik = np.min(np.linalg.norm(lab[:, :, None, :] - merkezler[None, None], axis=3), axis=2)

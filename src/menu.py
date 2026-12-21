@@ -57,6 +57,14 @@ def tr_baslik(metin):
     return " ".join(buyut(k[0]) + k[1:] for k in metin.split() if k)
 
 
+_TR_ALFABE = "abcçdefgğhıijklmnoöprsştuüvyz"
+
+
+def tr_sira_anahtari(metin):
+    """Türkçe alfabe sırasıyla sıralama anahtarı (Ç, Ğ, İ, Ö, Ş, Ü doğru yere girer)."""
+    return tuple(_TR_ALFABE.index(h) if h in _TR_ALFABE else 100 + ord(h) for h in tr_kucuk(str(metin)))
+
+
 def normal_ad(ham):
     """Ham menü adını karşılaştırılabilir küçük harfli biçime getirir."""
     ad = tr_kucuk(ham.strip())
@@ -194,8 +202,46 @@ def ay_menusu(db):
     return [{"sinif": s, "kategori": k} for s, k in db.execute(q)]
 
 
+# Sınıf kimliklerindeki ASCII sözcüklerin Türkçe yazımı (okunur_ad için)
+TR_SOZCUKLER = {
+    "corbasi": "çorbası", "pirinc": "pirinç", "puresi": "püresi", "snitzel": "şnitzel", "kofte": "köfte",
+    "koftesi": "köftesi", "yogurt": "yoğurt", "yogurtlu": "yoğurtlu", "zeytinyagli": "zeytinyağlı",
+    "tursu": "turşu", "sutlac": "sütlaç", "eriste": "erişte", "dugun": "düğün", "kremali": "kremalı",
+    "kizartmasi": "kızartması", "sogan": "soğan", "boregi": "böreği", "borek": "börek", "kiymali": "kıymalı",
+    "tatlisi": "tatlısı", "sehriye": "şehriye", "salatasi": "salatası", "salatalik": "salatalık",
+    "haslanmis": "haşlanmış", "patlican": "patlıcan", "kabagi": "kabağı", "doner": "döner",
+    "sote": "sote", "cig": "çiğ", "icli": "içli", "mucver": "mücver", "pirasa": "pırasa",
+    "yesil": "yeşil", "sis": "şiş", "begendi": "beğendi", "hunkar": "hünkar", "cay": "çay",
+    "kofteli": "köfteli", "bezelye": "bezelye", "gozleme": "gözleme", "kokorec": "kokoreç",
+    "kemalpasa": "kemalpaşa", "asure": "aşure", "lahmacun": "lahmacun", "manti": "mantı",
+    "mumbar": "mumbar", "yayla": "yayla", "sucuklu": "sucuklu", "turk": "türk", "kahvesi": "kahvesi",
+    "kazandibi": "kazandibi", "karniyarik": "karnıyarık", "kisir": "kısır", "firin": "fırın",
+    "pilavi": "pilavı", "yemegi": "yemeği", "kebabi": "kebabı", "dolmasi": "dolması", "sarmasi": "sarması",
+    "lahanasi": "lahanası", "tatlisi_": "tatlısı", "sefasi": "sefası", "kizartma": "kızartma",
+}
+
+
+def okunur_ad(sinif):
+    """Veritabanında adı olmayan sınıflar için okunur ad: "patates_puresi" -> "Patates Püresi"."""
+    if not sinif:
+        return "—"
+    return tr_baslik(" ".join(TR_SOZCUKLER.get(s, s) for s in sinif.split("_")))
+
+
+class _Adlar(dict):
+    """Adı kayıtlı olmayan sınıflarda okunur_ad'a düşen sözlük."""
+
+    def get(self, anahtar, varsayilan=None):
+        if anahtar in self:
+            return self[anahtar]
+        return okunur_ad(anahtar) if anahtar else varsayilan
+
+    def __missing__(self, anahtar):
+        return okunur_ad(anahtar)
+
+
 def sinif_adlari(db):
-    return dict(db.execute("SELECT sinif, ad FROM siniflar"))
+    return _Adlar(db.execute("SELECT sinif, ad FROM siniflar"))
 
 
 def sonuc_kaydet(db, tarih, kaynak, bolme_sonuclari):

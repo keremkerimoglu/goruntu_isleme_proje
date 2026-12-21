@@ -1,0 +1,12 @@
+# Arayüz teması: paslanmaz çelik tepsi tonları, yazılar grafit. Durum renkleri (zeytin / hardal / domates)
+# src/app.py içindeki RENK sözlüğünde.
+[theme]
+base = "light"
+primaryColor = "#56702F"
+backgroundColor = "#F2F4F5"
+secondaryBackgroundColor = "#E3E7E9"
+textColor = "#1E2A30"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

@@ -2,7 +2,7 @@
 
 Tabldot tepsisinin fotoğrafından her bölmedeki yemeği tanıyan, ne kadarının kaldığını tahmin eden ve günün israf özetini çıkaran bir MVP ("3000 kişiye verilen ıspanağın %27'si, yaklaşık 160 kg, çöpe gitti"). Görüntü İşleme dersi projesi.
 
-Akış: tepsi çöpe dökülmeden hemen önce fotoğraflanır → tepsi bulunup düzeltilir → her bölmedeki yemek bölgesi ayrılır → **YOLO** yemeğin ne olduğunu söyler → tahmin **günün menüsüyle karşılaştırılır** → bölmenin yüzde kaçının dolu olduğu hesaplanır → gün sonunda servis sayısıyla genellenip yemek bazında porsiyon ve kg olarak raporlanır.
+Akış: tepsi çöpe dökülmeden hemen önce fotoğraflanır → tepsi bulunup düzeltilir → her bölmedeki yemek bölgesi ayrılır → **YOLO** yemeğin ne olduğunu söyler → tahmin **günün menüsüyle karşılaştırılır** → **doluluk modeli + alan oranı** yemeğin ne kadarının kaldığını ölçer → gün sonunda **hangi yemeğin ne kadar sevildiği** (yenen oran: sevildi / orta / sevilmedi) ve servis sayısıyla genellenmiş israf (porsiyon, kg) raporlanır. Yemek tanıma tabldot dışındaki fotoğraflarda da (tabak, kâse) çalışır.
 
 Tepsi tespiti, segmentasyon ve kalan oran ekibin yazdığı klasik görüntü işleme hattıdır. Yemek tanımada YOLO ana yöntemdir; ekibin NumPy ile yazdığı k-NN her sonuçta karşılaştırma olarak da hesaplanır ve değerlendirmede iki yöntem kıyaslanır. Günün menüsü 4 yemekle sınırlı olduğu için tanıma, yüzlerce sınıf yerine yalnızca o günün yemekleri arasında doğrulanır.
 
@@ -41,7 +41,31 @@ pytest -q                                          # kendi algoritmalarımız vs
 | Son eğitimin model, ONNX ve raporunu yeniden üret (eğitmeden) | `python tools/yolo_egit.py --sonuclari-yenile` |
 | Gerçek tepsilerde modelleri karşılaştır (etiketli test) | `python tools/gercek_karsilastir.py` |
 | Referans görsel durumu / %70-%30 ayırma | `python tools/referans_hazirla.py 2026-12-10 [--ayir]` |
-| Dolu tepsilerden tam porsiyon ölçümü | `python tools/tam_porsiyon.py data/dolu/*.jpg` |
+| Yemek başına tam porsiyon alanı (etiketli dolu bölmelerden) | `python tools/tam_porsiyon.py` |
+| Kalan miktar yöntemlerini test tepsilerinde karşılaştır | `python tools/kalan_degerlendir.py` |
+| Günlük beğeni/israf raporu (data/gercek/<tarih> fotoğraflarından) | `python tools/gun_analizi.py [--tarih 2026-12-14]` |
+
+### Arayüz (`streamlit run src/app.py`)
+
+Sayfanın üstünden seçilen dört bölüm; gün seçimi Tepsi analizi ve Gün sonu raporu sayfalarının üstünde. Tema `.streamlit/config.toml`'da (çelik tepsi tonları, grafit yazı); bölme durumu ve beğeni aynı üç renkle gösterilir: zeytin yeşili bitmiş / sevildi, hardal az yenmiş / orta, domates kırmızısı hiç yenmemiş / sevilmedi. Yazı tipi Barlow (Google Fonts; internet yoksa sistem yazı tipi).
+
+| Bölüm | Ne yapar |
+|---|---|
+| Tepsi analizi | Tepsi fotoğrafı yüklenir (ya da örnek tepsi seçilir): her bölmenin yemeği, menü kontrolü, doluluk seviyesi ve kalan yüzde. Aynı tepsinin birkaç fotoğrafı birlikte verilirse bölme başına medyan alınır. Sonuç güne kaydedilir. |
+| Gün sonu raporu | Günün tepsileri: hangi yemek ne kadar sevildi (yenen oran), israf (porsiyon, kg), `data/gercek/<tarih>` klasörü için toplu analiz, CSV / Markdown indirme |
+| Yemek tanıma | **Tabldot şart değil:** herhangi bir yemek fotoğrafında 108 yemekten hangisi olduğu ve ilk 5 aday. Fotoğrafın ortası, tamamı ve aynası modele gösterilip olasılıklar ortalanır (`src/yolo.py` → `genel_tahmin`). |
+| Yöntem ve doğruluk | Ölçülen sonuçlar ve işlem sırası; tanıma ve kalan miktar testleri, yemek kapsamı, kendi algoritmalarımız vs kütüphaneler, gün simülasyonu, tanıma ayarları (yöntem, menü kısıtı, k-NN) |
+
+### Hangi yemekte ne çalışıyor
+
+| | Yemek sayısı | Not |
+|---|---|---|
+| Tanıma (YOLO) | 108 | Hepsi; gerçek tepsi kırpımıyla eğitilen 15 yemek |
+| Doluluk seviyesi (hiç yenmemiş / az yenmiş / bitmiş) | 108'inde çalışır, **16'sında ölçüldü** | Model bölmenin görüntüsüne bakar, yemeğe özgü değildir; etiketli veri yalnızca tepsilerde gördüğümüz 16 yemekte var |
+| Alanla inceltilmiş kalan yüzdesi | 7 | Tam porsiyon alanı ölçülen yemekler; diğerlerinde "az yenmiş" = %49 |
+| Gün sonu raporu (beğeni, israf) | Menüdeki her yemek | |
+
+Yemek başına tablo: arayüzde Doğruluk ve yöntem bölümü, Yemek kapsamı sekmesi (`src/kapsam.py`). Yeni bir yemeğin dolu ve artık tepsileri çekilip `data/gercek/etiketler.csv`'ye eklendikçe doluluk modeli (`tools/doluluk_egit.py`) ve tam porsiyon alanları (`tools/tam_porsiyon.py`) o yemeği de kapsar.
 
 ### Telefondan erişim
 
@@ -136,15 +160,71 @@ Her bölme için üç seviye verilir: **hiç yenmemiş**, **az yenmiş** (bir k�
 | Eski: bölütme alanı, eşik %10 / %60 | %72,7 (72/99) |
 | Doluluk modeli | %89,9 (89/99) |
 
-Hataların çoğu "az yenmiş" ile komşu seviyeler arasında (ör. dibinde çorba kalmış bölme). Etiketler tek kişinin gözüne dayanır ve sınırdaki bölmelerde tartışmalıdır; testler de eğitimle aynı günlerden. Yeniden eğitmek için: `python tools/doluluk_egit.py` (GPU'da birkaç dakika, CPU'da ~10 dakika). Bölütmenin alanından hesaplanan "Dolu %" sütunu karşılaştırma için arayüzde kalır.
+Hataların çoğu "az yenmiş" ile komşu seviyeler arasında (ör. dibinde çorba kalmış bölme). Etiketler tek kişinin gözüne dayanır ve sınırdaki bölmelerde tartışmalıdır; testler de eğitimle aynı günlerden. Yeniden eğitmek için: `python tools/doluluk_egit.py` (GPU'da birkaç dakika, CPU'da ~10 dakika).
+
+### Kalan miktar: piyasada nasıl ölçülüyor, biz nasıl ölçüyoruz
+
+**Piyasa.** Yemek atığı ölçen ticari sistemler (Winnow, Leanpath, Orbisk, KITRO) miktarı kameradan değil, çöp kutusunun altındaki **teraziden** alır; kamera yalnızca atılan yemeğin ne olduğunu tanır. Yani "köftenin ne kadarı kaldı" sorusunu görüntüden çözmeye çalışmazlar, tartarlar.
+
+**Terazisiz araştırmalar.** Okul ve yemekhane çalışmalarında iki yol var:
+- *Görsel tahmin* (quarter-waste, fotoğrafla tahmin): eğitimli bir gözlemci tabağa bakıp kalanı birkaç seviyeden birine koyar (hepsi kaldı / yarısı / hiç kalmadı ...). Tartıyla karşılaştırıldığında toplu sonuçlarda güvenilir bulunmuştur.
+- *Alan oranı*: yemeğin fotoğraftaki alanı, aynı yemeğin **tam porsiyonunun** alanıyla oranlanır. Piccoli vd. (2026, üniversite yemekhanesi, tepsiler ±1 g tartılmış) kütleyi `alan × yemeğe özgü katsayı` ile tahmin eder; katsayı her yemek için birkaç dolu tepsiden öğrenilir. Hata tam tabağın ~%10'u; kemikli tavuk ve karışık makarna en zor yemekler. 2B fotoğraf yüksekliği (çorba derinliği) göremez.
+
+**Bizim yöntem (iki aşamalı, `src/kalan.py`).**
+1. *Seviye, her yemekte:* doluluk modeli bölmenin tamamına bakıp hiç yenmemiş / az yenmiş / bitmiş der. Bu, görsel tahmin yönteminin otomatik hâlidir ve renkten bağımsızdır: pilav, yoğurt, açık renkli çorba da ölçülür.
+2. *Miktar:* bitmiş → %0, hiç yenmemiş → %100. Az yenmişte:
+   - alanı ölçülebilen yemekte (fasulye, şnitzel, püre, mercimek, düğün çorbası...) `alan / o yemeğin tam porsiyon alanı`, %10-%90 aralığına kırpılarak (seviye zaten "ne dolu ne bitmiş" diyor);
+   - alanı ölçülemeyen yemekte (pilav, yoğurt, brokoli çorbası: bölütme dolu bölmede bile alan bulamıyor) eğitim tepsilerindeki az yenmiş bölmelerin tipik kalanı: **%49** ("yarısı kaldı"; `tam_porsiyon.json` → `kismen_yuzde`).
+
+Tam porsiyon alanları `tools/tam_porsiyon.py` ile etiketli dolu bölmelerden (yalnızca eğitim ayrımı) yemek başına medyan olarak ölçülür; dolu bölmedeki medyan alanı bölmenin %30'undan küçük çıkan yemek "ölçülemeyen" listesine girer. Yeni dolu tepsi fotoğrafı eklenip `etiketler.csv`'de `doluluk = dolu` diye etiketlendikçe liste kendiliğinden büyür.
+
+**Çorba kenar kontrolü.** Tepeden çekilen 2B fotoğrafta 3 cm'lik çorba ile dibe yayılmış ince bir çorba tabakası aynı renkte görünür; doluluk modeli bazı "dibi görünen" çorbalara "hiç yenmemiş" diyordu. Bölme duvarları eğimli olduğu için çorba azaldıkça sıvı yüzeyi kenardan içeri çekilir ve çelik duvar şerit hâlinde görünür. Model bir çorbaya "hiç yenmemiş" derse (`src/kalan.py` → `corba_kenar_olcumu`): çorbanın rengi bölmenin ortasından, çeliğin rengi tepsi duvarlarından alınır, her piksel en yakın renge atanır (en yakın merkez sınıflandırıcı, Lab), en büyük çorba bölgesinin sınırının bölme kenarına uzaklığı (uzaklık dönüşümü, medyan) ölçülür. Yüzey kenardan 52 pikselden (düzeltilmiş 1200×800 tepside) fazla içerideyse bölme "az yenmiş" sayılır. Etiketli çorbalarda gerçekten dolu bölmelerde bu uzaklık 15-49 piksel, modelin yanlışlıkla "dolu" dediği bölmelerde 55-62 piksel çıktı; eşik ikisinin arasıdır. Dolu çorba örneği az olduğu için (17 bölme) eşik test tepsileri de görülerek seçildi; aşağıdaki tablonun son satırı bu yüzden iyimserdir, yeni fotoğraflarla doğrulanmalıdır.
+
+**Aynı tepsi, farklı açılar.** 14 Aralık klasöründe tepsilerin çoğu 3 kez, farklı açılardan çekildi; bu, ölçümün ne kadar oynadığını gösteriyor. Doluluk seviyesi (hiç yenmemiş / az yenmiş / bitmiş) aynı tepsinin fotoğraflarında neredeyse hep aynı çıktı. Oynayan, az yenmiş bölmelerde alandan hesaplanan yüzde: patates püresinde aynı tepsi için %64 / %57 / %75, başka bir tepside %36 / %44 / %66 (fotoğraf başına ±10-15 puan). Sebepleri:
+- *Perspektif:* homografi tepsinin düzlemini düzeltir, ama püre ve şnitzel gibi yüksek yemekler eğik bakınca yandan da görünür ve alanları büyük ölçülür.
+- *Işık ve yansıma:* çelikteki parlamalar ve ıslak yemeğin yansıması fotoğraftan fotoğrafa değişir; bölme başına Otsu eşiği de onunla birlikte oynar.
+- *Tepsi tespiti:* köşelerdeki birkaç piksellik hata bölme maskesini kaydırır.
+- Etiketler de açıya bağlı: 23-25 numaralı fotoğraflar aynı tepsi, çorba bölmesi elle "bitmiş", "hiç yenmemiş" ve "az yenmiş" diye üç farklı etiket almış.
+
+Önlemler: Tepsi analizinde aynı tepsinin birden fazla fotoğrafı birlikte verilebilir; her bölmede fotoğrafların medyanı alınır ve tepsi güne tek kayıt olarak eklenir (`src/pipeline.py` → `tepsileri_birlestir`). Fotoğraf belirgin eğikse (bulunan dörtgenin karşılıklı kenar oranı > 1,35) arayüz uyarır. Gün sonu raporunda tepsi başına oynamalar ortalanır. Not: 14 Aralık klasörü toplu analize verildiğinde aynı tepsinin 3 fotoğrafı 3 tepsi sayılır (oranlar etkilenmez, tepsi sayısı şişer); gerçek kullanımda her tepsiden bir fotoğraf ya da birleştirilmiş kayıt olmalı.
+
+**Yemek dışı nesneler.** Model kapalı kümeli bir sınıflandırıcı: "yemek değil" diye bir sınıfı yok, her girdiye bildiği 109 sınıftan birini söyler. Etiketli tepsilerdeki 31 yemek dışı bölmenin (bardak, peçete, paket) 28'ine zaten "boş bölme" dedi, 3'üne düşük güvenle yemek dedi (Türk kahvesi %57 ve %62, yoğurt %47). Yemekli bölmelerde güveni %65'in altındaki 6 tahminin hepsi yanlıştı, doğru tahminlerin hepsi %75'in üstündeydi; tepside "çay" ve "Türk kahvesi" tahminleri de hep bardaktı. Bu yüzden tepside bu iki sınıf ve güveni %65'in altındaki tahminler "yemek tanınamadı" sayılır ve gün raporuna girmez (`src/pipeline.py` → `yemek_disi_eleme`). Eşik aynı 55 tepsiye bakılarak seçildi. Yemek tanıma sayfasında fotoğraf reddedilir ("Yemek tanınamadı", aday listesi gösterilmez) eğer en olası yemek %40'ın altındaysa ya da %60'ın altındayken fotoğrafın ortası, tamamı ve aynası farklı yemekler söylüyorsa (görünümler arası tutarsızlık, dağılım dışı girdinin bilinen bir işareti). Bu eşikler yemek dışı test fotoğrafı olmadan seçildi; tahminidir. Kalıcı çözüm, modele "yemek değil" sınıfı ekleyip yeniden eğitmek: bardak, peçete, paket, çatal-kaşık, el ve masa görselleri ile genel yemek dışı fotoğraflar. Bu iş için hazır bir veri seti var: Food-5K (EPFL; 2500 yemek, 2500 yemek dışı fotoğraf).
+
+**Yemek / yemek değil kapısı (Yemek tanıma sayfası).** Güven eşiği her şeyi engelleyemiyor: model futbolcu fotoğrafına %100 "meyve" diyebiliyor. Bu yüzden fotoğraf yemek modelinden önce hazır bir ikili sınıflandırıcıdan geçer: [mrdbourke/food-not-food-classifier-nextvit-v2](https://huggingface.co/mrdbourke/food-not-food-classifier-nextvit-v2) (Apache 2.0, NextViT Small, ~3,5 milyon görselle eğitilmiş). "Yemek değil" derse fotoğraf reddedilir. Model dosyası yoksa sayfa yalnızca güven eşiğiyle çalışır. Tepsi analizinde kullanılmaz. Kurulum (torch'u olan bir bilgisayarda, bir kez):
+
+```
+pip install torch timm onnx huggingface_hub safetensors pillow
+python tools/kapi_onnx.py                 # models/kapi_yemek.onnx (~123 MB, git dışında) ve .json
+python tools/kapi_onnx.py --kucult        # isteğe bağlı: 8 bit ağırlık, ~32 MB
+```
+
+Uygulama modeli onnxruntime ile çalıştırır (`src/kapi.py`); torch yalnızca bu çeviri için gerekir. Çiğ sebze ve meyveyi büyük ihtimalle "yiyecek" sayar.
+
+Bölütmeye de **histerezis eşikleme** eklendi (Canny'deki gibi iki eşik): Otsu eşiğini geçen pikseller kesin yemek, yalnızca alt sınırı geçen pikseller ancak kesin yemeğe bitişikse yemek sayılır. Salçalı yemeklerde Otsu eşiği kırmızı sosa göre yüksek kaldığı için sosun içindeki koyu yeşil fasulye "çelik" sayılıyordu (10 Aralık tepsisinde taze fasulye %59 → %99).
+
+**Sonuç** (99 test bölmesi; tam porsiyon alanları ve doluluk modeli eğitim ayrımından öğrenildi; `python tools/kalan_degerlendir.py`, ayrıntı `ciktilar/kalan_testi.md`). Yüzde veren yöntemler seviyeye <%15 bitmiş, ≥%85 hiç yenmemiş diye çevrildi:
+
+| Yöntem | Doğruluk | Makro F1 | Hiç yenmemişte hata (gerçek %100) | Bitmişte hata (gerçek %0) |
+|---|---|---|---|---|
+| Alan (eski: Otsu, sabit %85 payda) | %62,6 | 0,44 | 64,9 puan | 3,9 puan |
+| Alan (histerezis + yemek başına tam porsiyon) | %63,6 | 0,56 | 58,9 puan | 5,9 puan |
+| Doluluk modeli + alan | %89,9 | 0,87 | 6,3 puan | 2,8 puan |
+| **+ çorba kenar kontrolü (uygulama)** | **%91,9** | **0,90** | **6,3 puan** | **1,8 puan** |
+
+Alan tek başına dolu bölmelerin çoğunu kaçırıyor (açık renkli yemekler); iki aşamalı yöntemde dolu bölmedeki hata ~60 puandan 6 puana iniyor. Sınıf başına kesinlik/duyarlılık/F1 ve karışıklık matrisleri `ciktilar/kalan_testi.md` ve `ciktilar/kalan_testi.png` içinde. Tartı olmadığı için az yenmiş bölmelerde yüzdenin doğruluğu ölçülemedi, yalnızca seviye doğruluğu ölçüldü.
 
 ## Günlük analiz
 
 Her tepsi bir kişi sayılır: o gün analiz edilen tepsi sayısı servis sayısıdır. Test için servis sayısı arayüzde elle girilebilir (ör. 3000); bu durumda fotoğraflanan tepsiler örneklem kabul edilir ve sonuçlar %95 güven aralığıyla genellenir (`src/analiz.py`).
 
 - Tepside bulunamayan yemek tamamen yenmiş (%0) sayılır.
+- **Beğeni:** yenen oran = 100 − ortalama kalan. Yenen ≥ %90 **sevildi**, %70-90 **orta**, < %70 **sevilmedi**. Eşikler Brezilya okul yemeği programının (PNAE) artık yöntemiyle kabul testinden alındı: bir yemeğin kabul edilmesi için tabaklarda en az %90'ının yenmesi gerekir; %70 programın eski asgari eşiğidir (FNDE, *Manual para aplicação dos testes de aceitabilidade no PNAE*, 2017). Ayrıca her yemek için "hiç dokunulmamış tepsi %" (kalan ≥ %90) gösterilir.
+- **Menü yanlışsa:** menü yanlış ya da eksik olabiliyor (10 Aralık: menüde ıspanak, tepsilerde zeytinyağlı fasulye; 14 Aralık: şnitzelin yanında patates püresi). Menüdeki bir yemek hiçbir tepside görülmediyse ve menüde olmayan, aynı türden (çorba / çorba değil) bir yemek tepsilerin en az %20'sinde tanındıysa analizde menüdekinin yerine o sayılır: "Zeytinyağlı Fasulye (menüde: Ispanak)". Diğer menü dışı yemekler tepsilerin en az %10'unda görüldüyse ayrıca listelenir; kaç kişiye verildikleri bilinmediğinden yalnızca görüldükleri tepsilerden ortalama alınır ve kg toplamına katılmazlar. Tek tük tanımalar (çoğu bardak, paket gibi nesnelerde modelin yanılması) sıralamaya girmez, not olarak gösterilir.
 - Çöpe giden porsiyon = servis sayısı × ortalama kalan oran; kg = porsiyon × gramaj.
 - Porsiyon gramajları `data/menu/gramajlar.json` dosyasındadır. Şu anki değerler **varsayılandır**; yemekhaneden alınıp güncellenmelidir.
+- **Toplu analiz:** Günlük analiz sekmesinde `data/gercek/<tarih>` klasöründeki bütün fotoğraflar tek düğmeyle analiz edilip kaydedilir. Komut satırı karşılığı `python tools/gun_analizi.py` (rapor: `ciktilar/gun_analizi.md`, grafik: `ciktilar/gun_analizi.png`).
+
+Elimizdeki 4 günün sonucu (`ciktilar/gun_analizi.md`; tepsi sayısı az, yalnızca örnek): 14 Aralık'ta (25 tepsi) şnitzelin %88'i, pilavın %76'sı, brokoli çorbasının %70'i yendi: üçü de "orta"; çorbaya tepsilerin %16'sında neredeyse hiç dokunulmamış, israfın en büyük kalemi o. 10 Aralık'ta menüde ıspanak yazmasına rağmen 11 tepsinin hepsinde zeytinyağlı fasulye tanındı; fasulyenin yalnızca %39'u yendi.
 
 ## Görüntü işleme hattı
 
@@ -153,29 +233,32 @@ fotoğraf ─► 1 yeniden boyutlandırma
          ─► 2 tepsi tespiti + perspektif düzeltme ──► 1200×800 üstten görünüm
          ─► 3 ön işleme: Gauss, gray-world beyaz dengesi, CLAHE
          ─► 4 bölmeler: şablon maskeleri (bolmeler.json)
-         ─► 5 segmentasyon: Lab'da çelikten uzaklık, Otsu, açma/kapama, bağlı bileşen ─► kalan %
+         ─► 5 segmentasyon: Lab'da çelikten uzaklık, Otsu + histerezis, açma/kapama, bağlı bileşen
          ─► 6 tanıma: YOLO (yemek kırpımı) ─► günün menüsüyle karşılaştırma
                       k-NN (HSV histogramı, LBP, Lab) karşılaştırma için
-         ─► SQLite ─► günlük analiz (servis sayısı × kalan oran → porsiyon, kg)
+         ─► 7 kalan: doluluk seviyesi (bölmenin tamamı) + alan / yemeğin tam porsiyon alanı
+         ─► SQLite ─► günlük analiz (yenen oran → beğeni; servis sayısı × kalan oran → porsiyon, kg)
 ```
 
 | Adım | Dosya | Yöntem |
 |---|---|---|
 | 1-3 | `src/preprocess.py` | Ayrılabilir Gauss filtresi (kendi konvolüsyonumuz), gray-world (tepsi duvarlarına göre), CLAHE (OpenCV, L kanalı) |
-| 2 | `src/tray_detect.py` | Aday dörtgenler: Canny + kontur + `approxPolyDP`, kenar şeridinden arka plan renk modeli (k-means), şablon eşleştirme (NCC). Tepsi kadrajı dolduruyorsa fotoğrafın kendisi de aday olur; tepsi için fazla uzun dörtgenler (kenar oranı > 2,1, ör. yalnızca üst sıra bölmeler) elenir. Adaylar şablonla yöne duyarlı kenar benzerliğiyle 4 dönmede ve 4 aynalı yönde puanlanır (kaşık bölmesi sağda olan aynalı tepsi modelleri için); aynalı yön ancak düz yönden 0,05 daha benzerse seçilir. Kaba-ince yerel aramayla ince ayarlanır. |
+| 2 | `src/tray_detect.py` | Aday dörtgenler: Canny + kontur + `approxPolyDP`, kenar şeridinden arka plan renk modeli (k-means; tohum sabit, aynı fotoğraf her seferinde aynı sonucu verir), şablon eşleştirme (NCC). Tepsi kadrajı dolduruyorsa fotoğrafın kendisi de aday olur; tepsi için fazla uzun dörtgenler (kenar oranı > 2,1, ör. yalnızca üst sıra bölmeler) elenir. Adaylar şablonla yöne duyarlı kenar benzerliğiyle 4 dönmede ve 4 aynalı yönde puanlanır (kaşık bölmesi sağda olan aynalı tepsi modelleri için); aynalı yön ancak düz yönden 0,05 daha benzerse seçilir. Kaba-ince yerel aramayla ince ayarlanır. |
 | 2 | `src/tray_template.py` | Homografi, 4 yön arasından seçim, köşe ince ayarı, bölme maskeleri |
-| 5 | `src/segment.py` | Çelik rengi aynı fotoğraftaki tepsi duvarlarından öğrenilir (medyan/MAD). Bölme başına Otsu (kendi), duvarlardan alt sınır (en çok 6 birim: duvara dökülen yemek ya da ambalaj eşiği yükseltmesin), açma/kapama (kendi), bağlı bileşen. Beyaz yemekler için iki ipucu: parlaklık (ince parlama şeritleri yeniden inşa ile açmayla silinir) ve mat-pürüzsüz yüzey (Sobel gradyanı, kendi konvolüsyonumuz; düğün çorbası gibi kıvamlı yemekler). |
+| 5 | `src/segment.py` | Çelik rengi aynı fotoğraftaki tepsi duvarlarından öğrenilir (medyan/MAD). Bölme başına Otsu (kendi) ve histerezis (güçlü: Otsu, zayıf: alt sınır; scikit-image ile karşılaştırılır), duvarlardan alt sınır (en çok 6 birim: duvara dökülen yemek ya da ambalaj eşiği yükseltmesin), açma/kapama (kendi), bağlı bileşen. Beyaz yemekler için iki ipucu: parlaklık (ince parlama şeritleri yeniden inşa ile açmayla silinir) ve mat-pürüzsüz yüzey (Sobel gradyanı, kendi konvolüsyonumuz; düğün çorbası gibi kıvamlı yemekler). |
 | 6 | `src/yolo.py`, `tools/yolo_egit.py` | YOLO sınıflandırma (ONNX, onnxruntime), menüyle karşılaştırma |
 | 6 | `src/features.py`, `src/classify.py` | HSV histogramı (18+8+8), riu2 LBP (P=8, R=1, ara değerlemeli), Lab ortalama/std; z-skor + Öklid k-NN (karşılaştırma) |
-| — | `src/analiz.py` | Günlük analiz: servis sayısı, porsiyon, kg, güven aralığı |
+| 7 | `src/kalan.py`, `src/doluluk.py` | Kalan miktar: doluluk seviyesi + yemek başına tam porsiyon alanı |
+| — | `src/analiz.py` | Günlük analiz: beğeni (yenen oran), servis sayısı, porsiyon, kg, güven aralığı |
 | — | `src/menu.py` | Ad normalleştirme ("KRE.MANTAR" → "Kremalı Mantar"), rapidfuzz ile birleştirme, SQLite |
 | — | `src/simulate.py` | Sentetik tepsi: doku yapıştırma, düzensiz silme, perspektif/ışık/gürültü, JSON doğru değerler |
 | — | `src/evaluate.py` | Köşe hatası, IoU, doğruluk + karışıklık matrisi, kalan oran MAE, deneyler (YOLO ve k-NN) |
-| — | `src/app.py` | Streamlit: tahmin, günlük analiz, gün simülasyonu, algoritma karşılaştırma |
+| — | `src/app.py` | Streamlit: ana sayfa, yemek tanıma (tabldot dışı), tepsi analizi, gün sonu raporu, doğruluk ve yöntem |
+| — | `src/kapsam.py` | Yemek başına kapsam: tanıma, doluluk etiketi, tam porsiyon alanı |
 
 **Kendi yazdığımız algoritmalar** (NumPy; YOLO dışındaki tüm adımlar): konvolüsyon, Gauss çekirdeği ve filtresi, gray-world, Otsu, aşınma/genleşme/açma/kapama, histogram, LBP, k-NN, NCC. Her biri `tests/test_karsilastirma.py` içinde OpenCV / scikit-learn / scikit-image karşılığıyla karşılaştırılır; arayüzdeki "Algoritma karşılaştırma" sekmesi aynı karşılaştırmayı gerçek tepsi görüntüsünde yüzde olarak gösterir.
 
-Kalan oran: `kalan % = yemek pikselleri / tam porsiyon pikselleri × 100`. Tam porsiyon, bölme alanının `data/tepsi/tam_porsiyon.json`'daki oranıdır (dosya yoksa %85). Dolu tepsi fotoğrafları toplanınca `tools/tam_porsiyon.py` bu dosyayı ölçerek üretir.
+Kalan oran: bkz. "Kalan miktar" bölümü. Doluluk modeli yoksa eski formül kullanılır: `kalan % = yemek pikselleri / tam porsiyon pikselleri × 100`; tam porsiyon, bölme alanının `data/tepsi/tam_porsiyon.json`'daki yemek (yoksa bölme) oranıdır, dosya yoksa %85.
 
 ## Veri
 
@@ -211,5 +294,6 @@ Telifli görseller repoya konmaz; `data/kaynaklar.csv` listesi ve `tools/referan
 - Elle toplanan 17 yemeğin yalnızca 20-27 görseli var; eğitimde kopyalanarak dengelenseler de çeşitlilikleri düşük kalır.
 - Günlük analizde her kişinin menüdeki her yemekten bir porsiyon aldığı varsayılır; kg değerleri gramajlar kadar doğrudur.
 - Beyaz ve açık renkli yemekler (yoğurt, pilav, sütlaç) çelikten renkle ayrılamıyor. Bu yemekler için parlaklık ipucu ekli, ama segmentasyon diğer yemeklerden belirgin şekilde zayıf.
-- Kalan oran piksel alanına dayanır; yemek yüksekliği (çorba derinliği) ölçülemez.
+- Kalan miktar 2B görüntüden ölçülür; yemek yüksekliği (çorba derinliği) doğrudan görülemez, çorbada yalnızca eğimli duvarların görünürlüğünden dolaylı olarak çıkarılır. Az yenmiş bölmelerde yüzde, alanı ölçülemeyen yemeklerde tipik değerdir (%49); tartı olmadan bu yüzdenin doğruluğu ölçülemedi. Ticari sistemler bu yüzden terazi kullanır.
+- Beğeni, yemeğin ne kadarının yendiğinden çıkarılır; porsiyonun büyüklüğü, öğrencinin tok gelmesi gibi etkenler ayrılamaz.
 - Sistem tek bir tepsi modeline göre ayarlıdır. Sentetik tepsiler aynı şablondan üretildiği için tepsi tespiti sentetik veride gerçeğe göre daha kolaydır.

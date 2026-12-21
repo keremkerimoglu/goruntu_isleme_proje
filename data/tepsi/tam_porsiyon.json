@@ -1,0 +1,37 @@
+{
+  "aciklama": "Tam porsiyonun bölme alanına oranı (yemek başına, dolu bölmelerin medyanı). tools/tam_porsiyon.py ile üretildi.",
+  "varsayilan_oran": 0.85,
+  "min_oran": 0.3,
+  "yemekler": {
+    "dugun_corbasi": 0.74,
+    "kuru_fasulye": 0.736,
+    "mercimek_corbasi": 0.737,
+    "patates_puresi": 0.532,
+    "snitzel": 0.469,
+    "tursu": 0.378,
+    "zeytinyagli_fasulye": 0.844
+  },
+  "olculemeyen": [
+    "brokoli_corbasi",
+    "pirinc_pilavi",
+    "yogurt"
+  ],
+  "ornek_sayisi": {
+    "brokoli_corbasi": 7,
+    "dugun_corbasi": 1,
+    "kuru_fasulye": 3,
+    "mercimek_corbasi": 1,
+    "patates_puresi": 3,
+    "pirinc_pilavi": 10,
+    "snitzel": 6,
+    "tursu": 2,
+    "yogurt": 1,
+    "zeytinyagli_fasulye": 1
+  },
+  "bolmeler": {
+    "ana_yemek_1": 0.469,
+    "ana_yemek_2": 0.472
+  },
+  "kismen_yuzde": 49.0,
+  "kismen_ornek_sayisi": 15
+}
