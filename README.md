@@ -44,17 +44,24 @@ pytest -q                                          # kendi algoritmalarımız vs
 | Yemek başına tam porsiyon alanı (etiketli dolu bölmelerden) | `python tools/tam_porsiyon.py` |
 | Kalan miktar yöntemlerini test tepsilerinde karşılaştır | `python tools/kalan_degerlendir.py` |
 | Günlük beğeni/israf raporu (data/gercek/<tarih> fotoğraflarından) | `python tools/gun_analizi.py [--tarih 2026-12-14]` |
+| Sitedeki hazır görselleri yenile (altı adım, örnek yemekler) | `python tools/site_gorselleri.py` |
 
 ### Arayüz (`streamlit run src/app.py`)
 
-Sayfanın üstünden seçilen dört bölüm; gün seçimi Tepsi analizi ve Gün sonu raporu sayfalarının üstünde. Tema `.streamlit/config.toml`'da (çelik tepsi tonları, grafit yazı); bölme durumu ve beğeni aynı üç renkle gösterilir: zeytin yeşili bitmiş / sevildi, hardal az yenmiş / orta, domates kırmızısı hiç yenmemiş / sevilmedi. Yazı tipi Barlow (Google Fonts; internet yoksa sistem yazı tipi).
+Dört sayfa: masaüstünde üstteki, telefonda ekranın altındaki menüden geçilir ve her birinin kendi adresi vardır. **Streamlit 1.55 ya da üstü gerekir** (1.55 ve 1.67 ile denendi). Daha eski sürümde site ne yapılacağını yazıp durur: `pip install -U streamlit`.
 
-| Bölüm | Ne yapar |
+| Sayfa | Ne yapar |
 |---|---|
-| Tepsi analizi | Tepsi fotoğrafı yüklenir (ya da örnek tepsi seçilir): her bölmenin yemeği, menü kontrolü, doluluk seviyesi ve kalan yüzde. Aynı tepsinin birkaç fotoğrafı birlikte verilirse bölme başına medyan alınır. Sonuç güne kaydedilir. |
-| Gün sonu raporu | Günün tepsileri: hangi yemek ne kadar sevildi (yenen oran), israf (porsiyon, kg), `data/gercek/<tarih>` klasörü için toplu analiz, CSV / Markdown indirme |
-| Yemek tanıma | **Tabldot şart değil:** herhangi bir yemek fotoğrafında 108 yemekten hangisi olduğu ve ilk 5 aday. Fotoğrafın ortası, tamamı ve aynası modele gösterilip olasılıklar ortalanır (`src/yolo.py` → `genel_tahmin`). |
-| Yöntem ve doğruluk | Ölçülen sonuçlar ve işlem sırası; tanıma ve kalan miktar testleri, yemek kapsamı, kendi algoritmalarımız vs kütüphaneler, gün simülasyonu, tanıma ayarları (yöntem, menü kısıtı, k-NN) |
+| Tepsi (`/`) | Tepsi fotoğrafı yüklenir ya da galeriden örnek seçilir. Tepsi sahnesi analizi adım adım oynatır: fotoğraf, köşeler, perspektif düzeltme, çelikten renk farkı, yemek alanları, sonuç. Bölmeye dokununca modelin ilk üç tahmini ve menü kontrolü açılır. Aynı tepsinin birkaç fotoğrafı birlikte verilirse bölme başına medyan alınır. Sonuç günün raporuna eklenir. |
+| Gün sonu (`/gun-sonu`) | Günün bütün tepsileri küçük tepsiler olarak yan yana, hangi yemek ne kadar sevildi (yenen oran), ne kadar çöpe gitti (kg). `data/gercek/<tarih>` klasörü için toplu analiz (daha önce eklenen fotoğrafı ikinci kez eklemez), CSV / Markdown indirme |
+| Yemek tanıma (`/yemek`) | **Tabldot şart değil:** herhangi bir yemek fotoğrafında 108 yemekten hangisi olduğu ve en olası adaylar. Fotoğrafın ortası, tamamı ve aynası modele gösterilip olasılıklar ortalanır (`src/yolo.py` → `genel_tahmin`). |
+| Yöntem (`/yontem`) | Ölçülen sonuçlar ve işlem hattının altı adımı; tanıma ve kalan miktar testleri, yemek kapsamı, kendi algoritmalarımız vs kütüphaneler, gün simülasyonu, tanıma ayarları (yöntem, menü kısıtı, k-NN) |
+
+- **Sahnedeki her şey gerçek ara sonuçtur:** köşeler, homografi, uzaklık haritası ve maskeler `analiz_et` çıktısından gelir (`src/arayuz/sahne_verisi.py`). Tarayıcı aynı homografiyi yeniden hesaplayıp ara karelerini oynatır.
+- **k-NN yalnızca gerekince hazırlanır.** Referans görsellerinin öznitelikleri açılışı uzatıyordu; menü kısıtı kapalıyken k-NN sonucu değiştirmez (56 tepsinin 56'sında aynı sonuç). Kıyas sütunu için: Yöntem → Ayarlar → "Tepsilerde k-NN tahminini de göster".
+- **Tepsi olmayan fotoğrafta uyarır.** Şablona uyum 0,36'nın altındaysa "tabldot tepsisi seçilemedi" yazar. Ölçüm: 57 tepsinin hepsi 0,37 ve üstünde, tepsi olmayan 60 görselin 53'ü altında.
+- **Görünüm** `src/arayuz/` altındadır: `stil.css` (bütün sayfa), `sahne.js` / `.css` / `.html` (tepsi sahnesi), `galeri.*`, `parcalar.py` (küçük tepsiler, çubuklar), `bilesenler.py` (Streamlit bağlantısı). Tema `.streamlit/config.toml`'da. Renklerin anlamı sabittir: yeşil bitmiş / sevildi, hardal az yenmiş / orta, domates hiç yenmemiş / sevilmedi; mavi yalnızca tıklanan şeyler. Yazı tipleri (Anybody, Barlow; SIL OFL) `src/static/` içinde olduğu için site internetsiz de aynı görünür.
+- Yöntem ve Yemek tanıma sayfalarındaki hazır görseller kendi tepsilerimizden üretilir; model değişince `python tools/site_gorselleri.py` ile yenilenir.
 
 ### Hangi yemekte ne çalışıyor
 
@@ -65,12 +72,12 @@ Sayfanın üstünden seçilen dört bölüm; gün seçimi Tepsi analizi ve Gün 
 | Alanla inceltilmiş kalan yüzdesi | 7 | Tam porsiyon alanı ölçülen yemekler; diğerlerinde "az yenmiş" = %49 |
 | Gün sonu raporu (beğeni, israf) | Menüdeki her yemek | |
 
-Yemek başına tablo: arayüzde Doğruluk ve yöntem bölümü, Yemek kapsamı sekmesi (`src/kapsam.py`). Yeni bir yemeğin dolu ve artık tepsileri çekilip `data/gercek/etiketler.csv`'ye eklendikçe doluluk modeli (`tools/doluluk_egit.py`) ve tam porsiyon alanları (`tools/tam_porsiyon.py`) o yemeği de kapsar.
+Yemek başına tablo: sitede Yöntem sayfası, Yemek kapsamı sekmesi (`src/kapsam.py`). Yeni bir yemeğin dolu ve artık tepsileri çekilip `data/gercek/etiketler.csv`'ye eklendikçe doluluk modeli (`tools/doluluk_egit.py`) ve tam porsiyon alanları (`tools/tam_porsiyon.py`) o yemeği de kapsar.
 
 ### Telefondan erişim
 
-- **Aynı Wi-Fi:** `streamlit run src/app.py --server.address 0.0.0.0` ve telefonda `http://<bilgisayar-ip>:8501`. Fotoğraf yükleme alanı telefonda kamerayı da açabilir.
-- **Canlı kamera (`st.camera_input`):** tarayıcılar kamerayı yalnızca HTTPS'te açar. `ngrok http 8501` ile HTTPS adresi alın veya uygulamayı Streamlit Community Cloud'a yükleyin.
+- **Aynı Wi-Fi:** `streamlit run src/app.py --server.address 0.0.0.0` ve telefonda `http://<bilgisayar-ip>:8501`. "Fotoğraf seç" düğmesi telefonda kamerayı da açar.
+- **Bilgisayar kamerası (`st.camera_input`):** tarayıcılar kamerayı yalnızca `localhost`'ta ve HTTPS'te açar. `ngrok http 8501` ile HTTPS adresi alın veya uygulamayı Streamlit Community Cloud'a yükleyin.
 - Sunumda internet sorunu yaşanırsa uygulama dizüstünde yerelde çalışır; yedek ekran kaydı alın.
 
 ### Başka bir arayüzden kullanmak (web sitesi, API)
@@ -128,7 +135,7 @@ Boş test bölmeleri (14; yemek yok ya da yalnızca peçete, bardak, paket): v4 
 |---|---|---|---|
 | v4 | %38,2 (21/55) | %58,2 | 19/44 |
 | v5 | %56,4 (31/55) | %54,5 | 21/44 |
-| v6 (uygulamadaki model) | %80,0 (44/55) | %78,2 | 42/44 |
+| v6 | %80,0 (44/55) | %78,2 | 42/44 |
 
 Eski test tepsilerinde v6 yemekte v5 kadar (24/31), boşta daha iyi (12/14, v5 6/14). 14 Aralık test tepsilerinde yemek 7/24'ten 20/24'e, boş 15/30'dan 30/30'a çıktı. Bu ikinci sayı iyimserdir: test tepsileri eğitimdekilerden farklı tepsiler ama aynı gün, aynı menü ve aynı ışıkta çekildi. Kalan hatalar: bütün hamburger ekmeği (eğitimde yalnızca ekmek parçaları vardı), kremalı mantar çorbası → brokoli çorbası (ikisi de krem çorba), bir kahve fincanı (yemek sanılıyor), makarna ↔ erişte.
 
@@ -145,6 +152,32 @@ Eski test tepsilerinde v6 yemekte v5 kadar (24/31), boşta daha iyi (12/14, v5 6
 
 Arayüzdeki "Menü kısıtı" kutusu (son çare; varsayılan kapalı) açılırsa model yalnızca günün yemekleri arasından seçer: menüde olmayan bir yemek görürse menüdeki adaylardan en olasısı yazılır, model günün yemeklerinin hiçbirini tanımıyorsa k-NN kullanılır. "Bölme ipucu" yalnızca menü kısıtıyla birlikte çalışır ve adayları bölmenin kategorisiyle (çorba, ana/yan, ek) sınırlar.
 
+**Yeni internet görselleri ve internet testi (22 Aralık).** İki paketten (`Yeni50.zip`, `Yemekler.zip`; aynı 108 yemek) 5.750 fotoğraf geldi. `tools/yeni_gorsel_aktar.py` bunları eldeki bütün görsellerle dHash ile karşılaştırdı: 82 kopya ve elle bakılan 11 hatalı görsel elendi. 4.811'i eğitime eklendi, 846'sı eğitime hiç girmeyen internet testine ayrıldı (`data/internet_test/`; aynı tarif sayfasından gelenler bölünmez). `tools/internet_testi.py` modelleri bu testte karşılaştırır (`ciktilar/internet_testi.md`). Doğrulama seti değişmedi. Görsellerin 3.015'inin açık lisansı doğrulanmadı: yalnızca ders projesinde eğitim için yerelde kullanılır, repoya konmaz; kaynakları `data/kaynaklar.csv`'dedir.
+
+**v7 (v6'dan ince ayar, 20 tur, 22 Aralık).**
+
+| Model | İnternet testi, ilk tahmin (846) | İnternet testi, ilk 5 | Tepsi testi, yemekli bölme (55) | Tepsi testi, boş bölme (44) |
+|---|---|---|---|---|
+| v6 | %69,0 | %88,3 | %80,0 | 42/44 |
+| v7 | %79,3 | %96,6 | %80,0 | 44/44 |
+
+En çok artanlar v6'nın neredeyse hiç tanımadığı yemekler: ezogelin (0/8 → 6/8), fırın tavuk (1/11 → 7/11), tavuk suyu çorbası (1/11 → 7/11), brokoli çorbası (0/11 → 6/11). Mercimek çorbası düştü (9/11 → 5/11): model artık benzer çorbaları da tahmin ettiği için çorbalar birbirine karışabiliyor. İnternet testi yeni eğitim görselleriyle aynı kaynaklardan geldiği için iyimserdir.
+
+**Ekmek görselleri (22 Aralık, v8 için).** v7 eğitimde olmayan 44 yuvarlak ekmeğin yalnızca 12'sine "ekmek" diyordu. `Kerem_Ekmek_Corba.zip` paketinden 167 ekmek yakın planı eğitime (3'er kopya) eklendi, 44 ekmek ve 35 çorba `data/ekmek_testi/` altına ayrıldı (`tools/ekmek_aktar.py`, `tools/ekmek_testi.py`). Etiket kuralı da düzeltildi: içi dolu paketli ekmek artık "ekmek"tir (önce yabancı madde sayılıyordu ve model paketli ekmeğe "boş" demeyi öğrenmişti); boş ekmek ambalajı yine `yemek_degil`dir. Paketteki tam tepsi fotoğrafları kutu etiketi olmadığı, çorbalar da türü belirsiz olduğu için eğitime konmadı.
+
+**v8 (uygulamadaki model; v7'den ince ayar, 12 tur, 22 Aralık).**
+
+| Test | v7 | v8 |
+|---|---|---|
+| Ekmek testi, açık ekmek (25) | 11 | 24 |
+| Ekmek testi, paketli ekmek (19) | 1 | 15 |
+| Ekmeğe çorba denmesi (44 ekmek) | 4 | 0 |
+| İnternet testi, ilk tahmin (846) | %79,3 | %79,0 |
+| Tepsi testi, yemekli bölme (55) | %80,0 | %87,3 |
+| Tepsi testi, boş bölmeye "boş" (44) | 44 | 38 |
+
+Boş bölmelerdeki kaybın çoğu, boş ekmek ambalajına ve ayran kabına "ekmek" denmesidir; eğitimde boş ambalajın yalnızca 3 karesi var. Doluluk modeli de yeni etiketlerle yeniden eğitildi (dolu paket "hiç yenmemiş"): test %89,9 → %90,9 (90/99). Boş ambalajlı bir test bölmesi (14 Aralık, 004) hâlâ dolu ekmek sanılıyor.
+
 ## Doluluk: ne kadar yendi?
 
 Her bölme için üç seviye verilir: **hiç yenmemiş**, **az yenmiş** (bir kısmı yenmiş, belirgin yemek kalmış), **bitmiş** (boş, yalnızca iz ya da peçete/bardak gibi yemek dışı nesne). Bunu `models/doluluk_cls.onnx` modeli bölmenin tamamına bakarak söyler (`src/doluluk.py`); arayüzde "Durum" sütunu, `src/servis.py` çıktısında `doluluk` alanıdır.
@@ -159,6 +192,7 @@ Her bölme için üç seviye verilir: **hiç yenmemiş**, **az yenmiş** (bir k�
 |---|---|
 | Eski: bölütme alanı, eşik %10 / %60 | %72,7 (72/99) |
 | Doluluk modeli | %89,9 (89/99) |
+| Doluluk modeli, 22 Aralık (paketli ekmek etiketleri düzeltildi) | %90,9 (90/99) |
 
 Hataların çoğu "az yenmiş" ile komşu seviyeler arasında (ör. dibinde çorba kalmış bölme). Etiketler tek kişinin gözüne dayanır ve sınırdaki bölmelerde tartışmalıdır; testler de eğitimle aynı günlerden. Yeniden eğitmek için: `python tools/doluluk_egit.py` (GPU'da birkaç dakika, CPU'da ~10 dakika).
 
@@ -186,7 +220,7 @@ Tam porsiyon alanları `tools/tam_porsiyon.py` ile etiketli dolu bölmelerden (y
 - *Tepsi tespiti:* köşelerdeki birkaç piksellik hata bölme maskesini kaydırır.
 - Etiketler de açıya bağlı: 23-25 numaralı fotoğraflar aynı tepsi, çorba bölmesi elle "bitmiş", "hiç yenmemiş" ve "az yenmiş" diye üç farklı etiket almış.
 
-Önlemler: Tepsi analizinde aynı tepsinin birden fazla fotoğrafı birlikte verilebilir; her bölmede fotoğrafların medyanı alınır ve tepsi güne tek kayıt olarak eklenir (`src/pipeline.py` → `tepsileri_birlestir`). Fotoğraf belirgin eğikse (bulunan dörtgenin karşılıklı kenar oranı > 1,35) arayüz uyarır. Gün sonu raporunda tepsi başına oynamalar ortalanır. Not: 14 Aralık klasörü toplu analize verildiğinde aynı tepsinin 3 fotoğrafı 3 tepsi sayılır (oranlar etkilenmez, tepsi sayısı şişer); gerçek kullanımda her tepsiden bir fotoğraf ya da birleştirilmiş kayıt olmalı.
+Önlemler: Tepsi sayfasında aynı tepsinin birden fazla fotoğrafı birlikte verilebilir; her bölmede fotoğrafların medyanı alınır ve tepsi güne tek kayıt olarak eklenir (`src/pipeline.py` → `tepsileri_birlestir`). Fotoğraf belirgin eğikse (bulunan dörtgenin karşılıklı kenar oranı > 1,35) arayüz uyarır. Gün sonu raporunda tepsi başına oynamalar ortalanır. Not: 14 Aralık klasörü toplu analize verildiğinde aynı tepsinin 3 fotoğrafı 3 tepsi sayılır (oranlar etkilenmez, tepsi sayısı şişer); gerçek kullanımda her tepsiden bir fotoğraf ya da birleştirilmiş kayıt olmalı.
 
 **Yemek dışı nesneler.** Model kapalı kümeli bir sınıflandırıcı: "yemek değil" diye bir sınıfı yok, her girdiye bildiği 109 sınıftan birini söyler. Etiketli tepsilerdeki 31 yemek dışı bölmenin (bardak, peçete, paket) 28'ine zaten "boş bölme" dedi, 3'üne düşük güvenle yemek dedi (Türk kahvesi %57 ve %62, yoğurt %47). Yemekli bölmelerde güveni %65'in altındaki 6 tahminin hepsi yanlıştı, doğru tahminlerin hepsi %75'in üstündeydi; tepside "çay" ve "Türk kahvesi" tahminleri de hep bardaktı. Bu yüzden tepside bu iki sınıf ve güveni %65'in altındaki tahminler "yemek tanınamadı" sayılır ve gün raporuna girmez (`src/pipeline.py` → `yemek_disi_eleme`). Eşik aynı 55 tepsiye bakılarak seçildi. Yemek tanıma sayfasında fotoğraf reddedilir ("Yemek tanınamadı", aday listesi gösterilmez) eğer en olası yemek %40'ın altındaysa ya da %60'ın altındayken fotoğrafın ortası, tamamı ve aynası farklı yemekler söylüyorsa (görünümler arası tutarsızlık, dağılım dışı girdinin bilinen bir işareti). Bu eşikler yemek dışı test fotoğrafı olmadan seçildi; tahminidir. Kalıcı çözüm, modele "yemek değil" sınıfı ekleyip yeniden eğitmek: bardak, peçete, paket, çatal-kaşık, el ve masa görselleri ile genel yemek dışı fotoğraflar. Bu iş için hazır bir veri seti var: Food-5K (EPFL; 2500 yemek, 2500 yemek dışı fotoğraf).
 
@@ -208,10 +242,10 @@ Bölütmeye de **histerezis eşikleme** eklendi (Canny'deki gibi iki eşik): Ots
 |---|---|---|---|---|
 | Alan (eski: Otsu, sabit %85 payda) | %62,6 | 0,44 | 64,9 puan | 3,9 puan |
 | Alan (histerezis + yemek başına tam porsiyon) | %63,6 | 0,56 | 58,9 puan | 5,9 puan |
-| Doluluk modeli + alan | %89,9 | 0,87 | 6,3 puan | 2,8 puan |
-| **+ çorba kenar kontrolü (uygulama)** | **%91,9** | **0,90** | **6,3 puan** | **1,8 puan** |
+| Doluluk modeli + alan | %90,9 | 0,88 | 2,5 puan | 4,6 puan |
+| **+ çorba kenar kontrolü (uygulama)** | **%92,9** | **0,91** | **2,5 puan** | **3,7 puan** |
 
-Alan tek başına dolu bölmelerin çoğunu kaçırıyor (açık renkli yemekler); iki aşamalı yöntemde dolu bölmedeki hata ~60 puandan 6 puana iniyor. Sınıf başına kesinlik/duyarlılık/F1 ve karışıklık matrisleri `ciktilar/kalan_testi.md` ve `ciktilar/kalan_testi.png` içinde. Tartı olmadığı için az yenmiş bölmelerde yüzdenin doğruluğu ölçülemedi, yalnızca seviye doğruluğu ölçüldü.
+Alan tek başına dolu bölmelerin çoğunu kaçırıyor (açık renkli yemekler); iki aşamalı yöntemde dolu bölmedeki hata ~60 puandan 2,5 puana iniyor. Sınıf başına kesinlik/duyarlılık/F1 ve karışıklık matrisleri `ciktilar/kalan_testi.md` ve `ciktilar/kalan_testi.png` içinde. Tartı olmadığı için az yenmiş bölmelerde yüzdenin doğruluğu ölçülemedi, yalnızca seviye doğruluğu ölçüldü.
 
 ## Günlük analiz
 
@@ -253,7 +287,8 @@ fotoğraf ─► 1 yeniden boyutlandırma
 | — | `src/menu.py` | Ad normalleştirme ("KRE.MANTAR" → "Kremalı Mantar"), rapidfuzz ile birleştirme, SQLite |
 | — | `src/simulate.py` | Sentetik tepsi: doku yapıştırma, düzensiz silme, perspektif/ışık/gürültü, JSON doğru değerler |
 | — | `src/evaluate.py` | Köşe hatası, IoU, doğruluk + karışıklık matrisi, kalan oran MAE, deneyler (YOLO ve k-NN) |
-| — | `src/app.py` | Streamlit: ana sayfa, yemek tanıma (tabldot dışı), tepsi analizi, gün sonu raporu, doğruluk ve yöntem |
+| — | `src/app.py` | Streamlit sayfaları: tepsi, gün sonu, yemek tanıma (tabldot dışı), yöntem |
+| — | `src/arayuz/` | Sitenin görünümü: tepsi sahnesi (JavaScript, analiz çıktısını oynatır), galeri, küçük tepsiler, stil |
 | — | `src/kapsam.py` | Yemek başına kapsam: tanıma, doluluk etiketi, tam porsiyon alanı |
 
 **Kendi yazdığımız algoritmalar** (NumPy; YOLO dışındaki tüm adımlar): konvolüsyon, Gauss çekirdeği ve filtresi, gray-world, Otsu, aşınma/genleşme/açma/kapama, histogram, LBP, k-NN, NCC. Her biri `tests/test_karsilastirma.py` içinde OpenCV / scikit-learn / scikit-image karşılığıyla karşılaştırılır; arayüzdeki "Algoritma karşılaştırma" sekmesi aynı karşılaştırmayı gerçek tepsi görüntüsünde yüzde olarak gösterir.

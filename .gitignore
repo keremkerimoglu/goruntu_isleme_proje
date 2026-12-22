@@ -16,6 +16,8 @@ data/referans/*/*.jpeg
 data/referans/*/*.png
 data/referans/*/*.webp
 data/referans/*/test/
+data/internet_test/
+data/ekmek_testi/
 
 # macOS
 .DS_Store

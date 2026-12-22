@@ -8,14 +8,14 @@ Her gün için o günün tepsi fotoğrafları (yemek sonrası) analiz edildi: YO
 
 Menü: Düğün Çorbası, Kuru Fasulye, Pirinç Pilavı, Turşu
 
-6 kişiye servis edilen yaklaşık 4 kg yemeğin tahminen 2 kg'ı (%44) çöpe gitti. En çok israf edilen yemek Kuru Fasulye: 6 porsiyonun %81'i, yaklaşık 5 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Düğün Çorbası: porsiyonun %83'ü yendi (orta). En az sevilen Kuru Fasulye: %19'u yendi (sevilmedi; tepsilerin %67'sinde neredeyse hiç dokunulmamış).
+6 kişiye servis edilen yaklaşık 4 kg yemeğin tahminen 2 kg'ı (%46) çöpe gitti. En çok israf edilen yemek Kuru Fasulye: 6 porsiyonun %80'i, yaklaşık 5 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Düğün Çorbası: porsiyonun %83'ü yendi (orta). En az sevilen Kuru Fasulye: %20'si yendi (sevilmedi; tepsilerin %67'sinde neredeyse hiç dokunulmamış).
 
 | Yemek | Yenen % | Beğeni | Hiç dokunulmamış tepsi % | Görüldüğü tepsi | Çöpe giden porsiyon |
 |---|---|---|---|---|---|
 | Düğün Çorbası | %83 | Orta | %17 | 1 | 1.0 |
 | Turşu | %80 | Orta | %17 | 2 | 1.2 |
-| Pirinç Pilavı | %51 | Sevilmedi | %17 | 5 | 3.0 |
-| Kuru Fasulye | %19 | Sevilmedi | %67 | 5 | 4.9 |
+| Pirinç Pilavı | %42 | Sevilmedi | %33 | 5 | 3.5 |
+| Kuru Fasulye | %20 | Sevilmedi | %67 | 5 | 4.8 |
 
 Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Yoğurt (1)
 
@@ -32,28 +32,28 @@ Menü: Kremalı Mantar Çorbası, Rosto Köfte, Makarna, Sütlaç
 | Makarna | %100 | Sevildi | %0 | 0 | 0.0 |
 | Sütlaç | %76 | Orta | %0 | 1 | 0.5 |
 
-Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Şnitzel (1), Brokoli Çorbası (1)
+Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Brokoli Çorbası (1)
 
 ## 2026-12-10 (11 tepsi)
 
 Menü: Mercimek Çorbası, Ispanak, Erişte, Yoğurt
 
-11 kişiye servis edilen yaklaşık 8 kg yemeğin tahminen 3 kg'ı (%32) çöpe gitti. En çok israf edilen yemek Zeytinyağlı Fasulye (menüde: Ispanak): 11 porsiyonun %61'i, yaklaşık 7 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Erişte: porsiyonun %87'si yendi (orta). En az sevilen Zeytinyağlı Fasulye (menüde: Ispanak): %39'u yendi (sevilmedi; tepsilerin %27'sinde neredeyse hiç dokunulmamış). Menüde Ispanak yazıyor ama hiçbir tepside görülmedi; 11 tepside Zeytinyağlı Fasulye tanındı ve analizde onun yerine sayıldı.
+11 kişiye servis edilen yaklaşık 8 kg yemeğin tahminen 3 kg'ı (%33) çöpe gitti. En çok israf edilen yemek Zeytinyağlı Fasulye (menüde: Ispanak): 11 porsiyonun %61'i, yaklaşık 7 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Erişte: porsiyonun %87'si yendi (orta). En az sevilen Zeytinyağlı Fasulye (menüde: Ispanak): %39'u yendi (sevilmedi; tepsilerin %27'sinde neredeyse hiç dokunulmamış). Menüde Ispanak yazıyor ama hiçbir tepside görülmedi; 11 tepside Zeytinyağlı Fasulye tanındı ve analizde onun yerine sayıldı.
 
 | Yemek | Yenen % | Beğeni | Hiç dokunulmamış tepsi % | Görüldüğü tepsi | Çöpe giden porsiyon |
 |---|---|---|---|---|---|
 | Erişte | %87 | Orta | %0 | 6 | 1.5 |
-| Yoğurt | %82 | Orta | %9 | 7 | 2.0 |
-| Mercimek Çorbası | %72 | Orta | %9 | 8 | 3.0 |
+| Yoğurt | %78 | Orta | %9 | 8 | 2.5 |
+| Mercimek Çorbası | %72 | Orta | %9 | 9 | 3.0 |
 | Zeytinyağlı Fasulye (menüde: Ispanak) | %39 | Sevilmedi | %27 | 11 | 6.7 |
 
-Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Anne Köftesi (1), Brokoli Çorbası (1)
+Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Ekmek (1), Anne Köftesi (1)
 
 ## 2026-12-14 (25 tepsi)
 
 Menü: Brokoli Çorbası, Şnitzel, Pirinç Pilavı, Ayran
 
-25 kişiye servis edilen yaklaşık 15 kg yemeğin tahminen 3 kg'ı (%22) çöpe gitti. En çok israf edilen yemek Brokoli Çorbası: 25 porsiyonun %30'u, yaklaşık 7 porsiyon (2 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Şnitzel: porsiyonun %88'i yendi (orta). En az sevilen Brokoli Çorbası: %70'i yendi (orta; tepsilerin %16'sında neredeyse hiç dokunulmamış). Menüde olmayan ama tepsilerde tanınan: Patates Püresi (13 tepsi, %57 yendi), Ekmek (7 tepsi, %51 yendi).
+25 kişiye servis edilen yaklaşık 15 kg yemeğin tahminen 3 kg'ı (%22) çöpe gitti. En çok israf edilen yemek Brokoli Çorbası: 25 porsiyonun %30'u, yaklaşık 7 porsiyon (2 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Şnitzel: porsiyonun %88'i yendi (orta). En az sevilen Brokoli Çorbası: %70'i yendi (orta; tepsilerin %16'sında neredeyse hiç dokunulmamış). Menüde olmayan ama tepsilerde tanınan: Patates Püresi (13 tepsi, %57 yendi), Ekmek (9 tepsi, %51 yendi).
 
 | Yemek | Yenen % | Beğeni | Hiç dokunulmamış tepsi % | Görüldüğü tepsi | Çöpe giden porsiyon |
 |---|---|---|---|---|---|
@@ -61,6 +61,6 @@ Menü: Brokoli Çorbası, Şnitzel, Pirinç Pilavı, Ayran
 | Pirinç Pilavı | %76 | Orta | %12 | 10 | 5.9 |
 | Brokoli Çorbası | %70 | Orta | %16 | 12 | 7.4 |
 | Patates Püresi | %57 | Sevilmedi | %0 | 13 | — (menüde yok) |
-| Ekmek | %51 | Sevilmedi | %0 | 7 | — (menüde yok) |
+| Ekmek | %51 | Sevilmedi | %11 | 9 | — (menüde yok) |
 
 Tek tük tanımalar (sıralamaya alınmadı; çoğu bardak, paket gibi nesnelerde modelin yanılması): Anne Köftesi (1)

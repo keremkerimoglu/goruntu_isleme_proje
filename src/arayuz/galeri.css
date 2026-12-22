@@ -1,0 +1,12 @@
+/* Örnek galerisi */
+.galeri { display: grid; grid-template-columns: repeat(var(--sutun, 3), minmax(0, 1fr)); gap: .7rem; font: 500 .9rem/1.2 Barlow, "Segoe UI", system-ui, sans-serif; }
+.galeri button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; border-radius: 16px; }
+.galeri img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; box-shadow: 0 0 0 1.5px rgb(21 34 43 / .28); transition: box-shadow .15s linear; }
+.galeri span { display: block; padding: .4rem .15rem 0; color: #15222b; }
+.galeri button:hover img, .galeri button[aria-pressed] img { box-shadow: 0 0 0 3.5px #2149c4; }
+.galeri button:focus-visible { outline: 3px solid #2149c4; outline-offset: 3px; }
+.galeri.bekliyor button:not(.secilen) { opacity: .4; pointer-events: none; }
+.galeri .secilen img { box-shadow: 0 0 0 3.5px #2149c4; animation: nabiz .7s ease-in-out infinite alternate; }
+@keyframes nabiz { to { filter: brightness(1.18); } }
+@container (max-width: 380px) { .galeri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .galeri * { transition: none; animation: none !important; } }

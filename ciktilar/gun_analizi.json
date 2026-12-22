@@ -11,16 +11,16 @@
      "ad": "Kuru Fasulye",
      "kategori": "ana",
      "menudeki_sinif": "kuru_fasulye",
-     "ortalama_kalan_yuzde": 81.3,
+     "ortalama_kalan_yuzde": 79.6,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 18.7,
+     "yenen_yuzde": 20.4,
      "begeni": "Sevilmedi",
      "bos_tepsi_orani": 16.7,
      "dokunulmamis_orani": 66.7,
      "gorulen_tepsi": 5,
      "gramaj_g": 200,
-     "cope_giden_porsiyon": 4.9,
-     "cope_giden_kg": 0.98,
+     "cope_giden_porsiyon": 4.8,
+     "cope_giden_kg": 0.96,
      "servis_kg": 1.2
     },
     {
@@ -28,16 +28,16 @@
      "ad": "Pirinç Pilavı",
      "kategori": "yan",
      "menudeki_sinif": "pirinc_pilavi",
-     "ortalama_kalan_yuzde": 49.3,
+     "ortalama_kalan_yuzde": 57.8,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 50.7,
+     "yenen_yuzde": 42.2,
      "begeni": "Sevilmedi",
      "bos_tepsi_orani": 16.7,
-     "dokunulmamis_orani": 16.7,
+     "dokunulmamis_orani": 33.3,
      "gorulen_tepsi": 5,
      "gramaj_g": 150,
-     "cope_giden_porsiyon": 3.0,
-     "cope_giden_kg": 0.44,
+     "cope_giden_porsiyon": 3.5,
+     "cope_giden_kg": 0.52,
      "servis_kg": 0.9
     },
     {
@@ -126,16 +126,16 @@
      "ad": "Pirinç Pilavı",
      "kategori": "yan",
      "menudeki_sinif": "pirinc_pilavi",
-     "ortalama_kalan_yuzde": 49.3,
+     "ortalama_kalan_yuzde": 57.8,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 50.7,
+     "yenen_yuzde": 42.2,
      "begeni": "Sevilmedi",
      "bos_tepsi_orani": 16.7,
-     "dokunulmamis_orani": 16.7,
+     "dokunulmamis_orani": 33.3,
      "gorulen_tepsi": 5,
      "gramaj_g": 150,
-     "cope_giden_porsiyon": 3.0,
-     "cope_giden_kg": 0.44,
+     "cope_giden_porsiyon": 3.5,
+     "cope_giden_kg": 0.52,
      "servis_kg": 0.9,
      "menude": true
     },
@@ -144,26 +144,26 @@
      "ad": "Kuru Fasulye",
      "kategori": "ana",
      "menudeki_sinif": "kuru_fasulye",
-     "ortalama_kalan_yuzde": 81.3,
+     "ortalama_kalan_yuzde": 79.6,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 18.7,
+     "yenen_yuzde": 20.4,
      "begeni": "Sevilmedi",
      "bos_tepsi_orani": 16.7,
      "dokunulmamis_orani": 66.7,
      "gorulen_tepsi": 5,
      "gramaj_g": 200,
-     "cope_giden_porsiyon": 4.9,
-     "cope_giden_kg": 0.98,
+     "cope_giden_porsiyon": 4.8,
+     "cope_giden_kg": 0.96,
      "servis_kg": 1.2,
      "menude": true
     }
    ],
    "toplam": {
-    "cope_giden_kg": 1.7,
+    "cope_giden_kg": 1.8,
     "servis_kg": 4.0,
-    "israf_orani_yuzde": 43.9
+    "israf_orani_yuzde": 45.5
    },
-   "ozet": "6 kişiye servis edilen yaklaşık 4 kg yemeğin tahminen 2 kg'ı (%44) çöpe gitti. En çok israf edilen yemek Kuru Fasulye: 6 porsiyonun %81'i, yaklaşık 5 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Düğün Çorbası: porsiyonun %83'ü yendi (orta). En az sevilen Kuru Fasulye: %19'u yendi (sevilmedi; tepsilerin %67'sinde neredeyse hiç dokunulmamış).",
+   "ozet": "6 kişiye servis edilen yaklaşık 4 kg yemeğin tahminen 2 kg'ı (%46) çöpe gitti. En çok israf edilen yemek Kuru Fasulye: 6 porsiyonun %80'i, yaklaşık 5 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Düğün Çorbası: porsiyonun %83'ü yendi (orta). En az sevilen Kuru Fasulye: %20'si yendi (sevilmedi; tepsilerin %67'sinde neredeyse hiç dokunulmamış).",
    "menu": [
     "Düğün Çorbası",
     "Kuru Fasulye",
@@ -248,11 +248,6 @@
    ],
    "menude_olmayanlar": [],
    "nadir_tanimalar": [
-    {
-     "sinif": "snitzel",
-     "ad": "Şnitzel",
-     "gorulen_tepsi": 1
-    },
     {
      "sinif": "brokoli_corbasi",
      "ad": "Brokoli Çorbası",
@@ -381,7 +376,7 @@
      "begeni": "Orta",
      "bos_tepsi_orani": 54.5,
      "dokunulmamis_orani": 9.1,
-     "gorulen_tepsi": 8,
+     "gorulen_tepsi": 9,
      "gramaj_g": 250,
      "cope_giden_porsiyon": 3.0,
      "cope_giden_kg": 0.76,
@@ -392,16 +387,16 @@
      "ad": "Yoğurt",
      "kategori": "ek",
      "menudeki_sinif": "yogurt",
-     "ortalama_kalan_yuzde": 18.0,
+     "ortalama_kalan_yuzde": 22.5,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 82.0,
+     "yenen_yuzde": 77.5,
      "begeni": "Orta",
-     "bos_tepsi_orani": 72.7,
+     "bos_tepsi_orani": 63.6,
      "dokunulmamis_orani": 9.1,
-     "gorulen_tepsi": 7,
+     "gorulen_tepsi": 8,
      "gramaj_g": 150,
-     "cope_giden_porsiyon": 2.0,
-     "cope_giden_kg": 0.3,
+     "cope_giden_porsiyon": 2.5,
+     "cope_giden_kg": 0.37,
      "servis_kg": 1.65
     },
     {
@@ -425,13 +420,13 @@
    "menude_olmayanlar": [],
    "nadir_tanimalar": [
     {
-     "sinif": "anne_koftesi",
-     "ad": "Anne Köftesi",
+     "sinif": "ekmek",
+     "ad": "Ekmek",
      "gorulen_tepsi": 1
     },
     {
-     "sinif": "brokoli_corbasi",
-     "ad": "Brokoli Çorbası",
+     "sinif": "anne_koftesi",
+     "ad": "Anne Köftesi",
      "gorulen_tepsi": 1
     }
    ],
@@ -468,16 +463,16 @@
      "ad": "Yoğurt",
      "kategori": "ek",
      "menudeki_sinif": "yogurt",
-     "ortalama_kalan_yuzde": 18.0,
+     "ortalama_kalan_yuzde": 22.5,
      "guven_araligi_yuzde": 0.0,
-     "yenen_yuzde": 82.0,
+     "yenen_yuzde": 77.5,
      "begeni": "Orta",
-     "bos_tepsi_orani": 72.7,
+     "bos_tepsi_orani": 63.6,
      "dokunulmamis_orani": 9.1,
-     "gorulen_tepsi": 7,
+     "gorulen_tepsi": 8,
      "gramaj_g": 150,
-     "cope_giden_porsiyon": 2.0,
-     "cope_giden_kg": 0.3,
+     "cope_giden_porsiyon": 2.5,
+     "cope_giden_kg": 0.37,
      "servis_kg": 1.65,
      "menude": true
     },
@@ -492,7 +487,7 @@
      "begeni": "Orta",
      "bos_tepsi_orani": 54.5,
      "dokunulmamis_orani": 9.1,
-     "gorulen_tepsi": 8,
+     "gorulen_tepsi": 9,
      "gramaj_g": 250,
      "cope_giden_porsiyon": 3.0,
      "cope_giden_kg": 0.76,
@@ -519,11 +514,11 @@
     }
    ],
    "toplam": {
-    "cope_giden_kg": 2.6,
+    "cope_giden_kg": 2.7,
     "servis_kg": 8.2,
-    "israf_orani_yuzde": 31.8
+    "israf_orani_yuzde": 32.6
    },
-   "ozet": "11 kişiye servis edilen yaklaşık 8 kg yemeğin tahminen 3 kg'ı (%32) çöpe gitti. En çok israf edilen yemek Zeytinyağlı Fasulye (menüde: Ispanak): 11 porsiyonun %61'i, yaklaşık 7 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Erişte: porsiyonun %87'si yendi (orta). En az sevilen Zeytinyağlı Fasulye (menüde: Ispanak): %39'u yendi (sevilmedi; tepsilerin %27'sinde neredeyse hiç dokunulmamış). Menüde Ispanak yazıyor ama hiçbir tepside görülmedi; 11 tepside Zeytinyağlı Fasulye tanındı ve analizde onun yerine sayıldı.",
+   "ozet": "11 kişiye servis edilen yaklaşık 8 kg yemeğin tahminen 3 kg'ı (%33) çöpe gitti. En çok israf edilen yemek Zeytinyağlı Fasulye (menüde: Ispanak): 11 porsiyonun %61'i, yaklaşık 7 porsiyon (1 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Erişte: porsiyonun %87'si yendi (orta). En az sevilen Zeytinyağlı Fasulye (menüde: Ispanak): %39'u yendi (sevilmedi; tepsilerin %27'sinde neredeyse hiç dokunulmamış). Menüde Ispanak yazıyor ama hiçbir tepside görülmedi; 11 tepside Zeytinyağlı Fasulye tanındı ve analizde onun yerine sayıldı.",
    "menu": [
     "Mercimek Çorbası",
     "Ispanak",
@@ -604,11 +599,11 @@
      "sinif": "ekmek",
      "ad": "Ekmek",
      "kategori": "yan",
-     "gorulen_tepsi": 7,
-     "ortalama_kalan_yuzde": 49.0,
-     "yenen_yuzde": 51.0,
+     "gorulen_tepsi": 9,
+     "ortalama_kalan_yuzde": 49.2,
+     "yenen_yuzde": 50.8,
      "begeni": "Sevilmedi",
-     "dokunulmamis_orani": 0.0
+     "dokunulmamis_orani": 11.1
     }
    ],
    "nadir_tanimalar": [
@@ -689,11 +684,11 @@
      "sinif": "ekmek",
      "ad": "Ekmek",
      "kategori": "yan",
-     "gorulen_tepsi": 7,
-     "ortalama_kalan_yuzde": 49.0,
-     "yenen_yuzde": 51.0,
+     "gorulen_tepsi": 9,
+     "ortalama_kalan_yuzde": 49.2,
+     "yenen_yuzde": 50.8,
      "begeni": "Sevilmedi",
-     "dokunulmamis_orani": 0.0,
+     "dokunulmamis_orani": 11.1,
      "menude": false
     }
    ],
@@ -702,7 +697,7 @@
     "servis_kg": 15.0,
     "israf_orani_yuzde": 22.3
    },
-   "ozet": "25 kişiye servis edilen yaklaşık 15 kg yemeğin tahminen 3 kg'ı (%22) çöpe gitti. En çok israf edilen yemek Brokoli Çorbası: 25 porsiyonun %30'u, yaklaşık 7 porsiyon (2 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Şnitzel: porsiyonun %88'i yendi (orta). En az sevilen Brokoli Çorbası: %70'i yendi (orta; tepsilerin %16'sında neredeyse hiç dokunulmamış). Menüde olmayan ama tepsilerde tanınan: Patates Püresi (13 tepsi, %57 yendi), Ekmek (7 tepsi, %51 yendi).",
+   "ozet": "25 kişiye servis edilen yaklaşık 15 kg yemeğin tahminen 3 kg'ı (%22) çöpe gitti. En çok israf edilen yemek Brokoli Çorbası: 25 porsiyonun %30'u, yaklaşık 7 porsiyon (2 kg). Porsiyon gramajları varsayılandır; kg değerleri yaklaşıktır. En çok sevilen Şnitzel: porsiyonun %88'i yendi (orta). En az sevilen Brokoli Çorbası: %70'i yendi (orta; tepsilerin %16'sında neredeyse hiç dokunulmamış). Menüde olmayan ama tepsilerde tanınan: Patates Püresi (13 tepsi, %57 yendi), Ekmek (9 tepsi, %51 yendi).",
    "menu": [
     "Brokoli Çorbası",
     "Şnitzel",
@@ -776,9 +771,9 @@
     "bolmeler": {
      "corba": {
       "sinif": "kuru_fasulye",
-      "doluluk": "dolu",
-      "kalan_yuzde": 100.0,
-      "kalan_yontemi": "seviye"
+      "doluluk": "kismen",
+      "kalan_yuzde": 90.0,
+      "kalan_yontemi": "seviye+alan"
      },
      "tatli_yogurt": {
       "sinif": null,
@@ -794,8 +789,8 @@
      },
      "ana_yemek_2": {
       "sinif": "pirinc_pilavi",
-      "doluluk": "kismen",
-      "kalan_yuzde": 49.0,
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
       "kalan_yontemi": "seviye"
      }
     }
@@ -911,7 +906,7 @@
       "kalan_yontemi": "seviye"
      },
      "ana_yemek_2": {
-      "sinif": "snitzel",
+      "sinif": null,
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1075,7 +1070,7 @@
       "kalan_yontemi": "seviye+alan"
      },
      "tatli_yogurt": {
-      "sinif": null,
+      "sinif": "yogurt",
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1127,7 +1122,7 @@
     "foto": "2026-12-10_007.jpg",
     "bolmeler": {
      "corba": {
-      "sinif": null,
+      "sinif": "ekmek",
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1192,8 +1187,8 @@
      },
      "tatli_yogurt": {
       "sinif": "yogurt",
-      "doluluk": "bitmis",
-      "kalan_yuzde": 0.0,
+      "doluluk": "kismen",
+      "kalan_yuzde": 49.0,
       "kalan_yontemi": "seviye"
      },
      "ana_yemek_1": {
@@ -1214,7 +1209,7 @@
     "foto": "2026-12-10_010.jpg",
     "bolmeler": {
      "corba": {
-      "sinif": "brokoli_corbasi",
+      "sinif": "mercimek_corbasi",
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1361,9 +1356,9 @@
     "foto": "2026-12-14_004.jpg",
     "bolmeler": {
      "corba": {
-      "sinif": null,
-      "doluluk": "bitmis",
-      "kalan_yuzde": 0.0,
+      "sinif": "ekmek",
+      "doluluk": "dolu",
+      "kalan_yuzde": 100.0,
       "kalan_yontemi": "seviye"
      },
      "tatli_yogurt": {
@@ -1419,7 +1414,7 @@
     "foto": "2026-12-14_006.jpg",
     "bolmeler": {
      "corba": {
-      "sinif": null,
+      "sinif": "ekmek",
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1431,7 +1426,7 @@
       "kalan_yontemi": "seviye"
      },
      "ana_yemek_1": {
-      "sinif": null,
+      "sinif": "ekmek",
       "doluluk": "bitmis",
       "kalan_yuzde": 0.0,
       "kalan_yontemi": "seviye"
@@ -1997,4 +1992,4 @@
    }
   ]
  }
-}
+}

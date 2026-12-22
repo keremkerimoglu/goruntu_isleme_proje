@@ -1,12 +1,63 @@
-# Arayüz teması: paslanmaz çelik tepsi tonları, yazılar grafit. Durum renkleri (zeytin / hardal / domates)
-# src/app.py içindeki RENK sözlüğünde.
+# Arayüz teması. Zemin paslanmaz çelik, tıklanan her şey emaye kabın kenarındaki kobalt mavisi. Yemek durumu renkleri
+# (bitmiş yeşil, az yenmiş hardal, hiç yenmemiş domates) src/arayuz/stil.css ve sahne.css içinde.
 [theme]
 base = "light"
-primaryColor = "#56702F"
-backgroundColor = "#F2F4F5"
-secondaryBackgroundColor = "#E3E7E9"
-textColor = "#1E2A30"
-font = "sans serif"
+primaryColor = "#2149C4"
+backgroundColor = "#E9EDF0"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#15222B"
+borderColor = "#C6D0D6"
+baseRadius = "12px"
+font = "Barlow, 'Segoe UI', sans-serif"
+headingFont = "Anybody, Barlow, sans-serif"
+
+# Yazı tipleri src/static içinde: site internet olmadan da aynı görünür (lisans: src/static/YAZI_TIPI_LISANSI.txt)
+[[theme.fontFaces]]
+family = "Anybody"
+url = "app/static/anybody.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Anybody"
+url = "app/static/anybody-ek.woff2"
+weight = "100 900"
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20C0"
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-ek-400.woff2"
+weight = 400
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20C0"
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-500.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-ek-500.woff2"
+weight = 500
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20C0"
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-600.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-ek-600.woff2"
+weight = 600
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20C0"
+
+[server]
+enableStaticServing = true
 
 [client]
 toolbarMode = "minimal"

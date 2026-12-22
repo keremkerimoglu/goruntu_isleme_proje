@@ -1,6 +1,6 @@
 numpy
 opencv-python
-streamlit
+streamlit>=1.55
 pandas
 matplotlib
 requests

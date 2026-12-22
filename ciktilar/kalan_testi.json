@@ -89,57 +89,13 @@
    "kismen_ortalama": 40.44761904761905
   },
   "hibrit": {
-   "dogruluk": 0.898989898989899,
-   "makro_f1": 0.8687824075389048,
+   "dogruluk": 0.9090909090909091,
+   "makro_f1": 0.8822835700884482,
    "siniflar": {
     "dolu": {
-     "kesinlik": 0.8148148148148148,
+     "kesinlik": 0.7857142857142857,
      "duyarlilik": 0.9166666666666666,
-     "f1": 0.8627450980392156,
-     "destek": 24
-    },
-    "kismen": {
-     "kesinlik": 0.8823529411764706,
-     "duyarlilik": 0.7142857142857143,
-     "f1": 0.7894736842105262,
-     "destek": 21
-    },
-    "bitmis": {
-     "kesinlik": 0.9454545454545454,
-     "duyarlilik": 0.9629629629629629,
-     "f1": 0.9541284403669724,
-     "destek": 54
-    }
-   },
-   "karisiklik": [
-    [
-     22,
-     1,
-     1
-    ],
-    [
-     4,
-     15,
-     2
-    ],
-    [
-     1,
-     1,
-     52
-    ]
-   ],
-   "mae_dolu": 6.291666666666667,
-   "mae_bitmis": 2.759259259259259,
-   "kismen_ortalama": 60.25714285714286
-  },
-  "hibrit_kenar": {
-   "dogruluk": 0.9191919191919192,
-   "makro_f1": 0.9000211332388554,
-   "siniflar": {
-    "dolu": {
-     "kesinlik": 0.9166666666666666,
-     "duyarlilik": 0.9166666666666666,
-     "f1": 0.9166666666666666,
+     "f1": 0.8461538461538461,
      "destek": 24
     },
     "kismen": {
@@ -149,32 +105,76 @@
      "destek": 21
     },
     "bitmis": {
-     "kesinlik": 0.9454545454545454,
-     "duyarlilik": 0.9629629629629629,
-     "f1": 0.9541284403669724,
+     "kesinlik": 1.0,
+     "duyarlilik": 0.9444444444444444,
+     "f1": 0.9714285714285714,
      "destek": 54
     }
    },
    "karisiklik": [
     [
      22,
-     1,
-     1
+     2,
+     0
     ],
     [
-     2,
+     4,
      17,
-     2
+     0
     ],
     [
-     0,
      2,
-     52
+     1,
+     51
     ]
    ],
-   "mae_dolu": 6.291666666666667,
-   "mae_bitmis": 1.8148148148148149,
-   "kismen_ortalama": 55.400000000000006
+   "mae_dolu": 2.5416666666666665,
+   "mae_bitmis": 4.611111111111111,
+   "kismen_ortalama": 64.92380952380952
+  },
+  "hibrit_kenar": {
+   "dogruluk": 0.9292929292929293,
+   "makro_f1": 0.9110080395794681,
+   "siniflar": {
+    "dolu": {
+     "kesinlik": 0.88,
+     "duyarlilik": 0.9166666666666666,
+     "f1": 0.8979591836734694,
+     "destek": 24
+    },
+    "kismen": {
+     "kesinlik": 0.8260869565217391,
+     "duyarlilik": 0.9047619047619048,
+     "f1": 0.8636363636363636,
+     "destek": 21
+    },
+    "bitmis": {
+     "kesinlik": 1.0,
+     "duyarlilik": 0.9444444444444444,
+     "f1": 0.9714285714285714,
+     "destek": 54
+    }
+   },
+   "karisiklik": [
+    [
+     22,
+     2,
+     0
+    ],
+    [
+     2,
+     19,
+     0
+    ],
+    [
+     1,
+     2,
+     51
+    ]
+   ],
+   "mae_dolu": 2.5416666666666665,
+   "mae_bitmis": 3.6666666666666665,
+   "kismen_ortalama": 60.06666666666666
   }
  },
  "kayitlar": [
@@ -247,15 +247,15 @@
    "bolme": "corba",
    "yemek": "kuru_fasulye",
    "gercek": "dolu",
-   "model_seviye": "dolu",
-   "seviye_kenar": "dolu",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
    "corba_kenar_px": null,
-   "hibrit_yontem": "seviye",
+   "hibrit_yontem": "seviye+alan",
    "kalan": {
     "alan_eski": 70.50159309843671,
     "alan_yeni": 90.7,
-    "hibrit": 100.0,
-    "hibrit_kenar": 100.0
+    "hibrit": 90.0,
+    "hibrit_kenar": 90.0
    }
   },
   {
@@ -295,15 +295,15 @@
    "bolme": "ana_yemek_2",
    "yemek": "pirinc_pilavi",
    "gercek": "dolu",
-   "model_seviye": "kismen",
-   "seviye_kenar": "kismen",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
    "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 7.867718361675114,
     "alan_yeni": 0.0,
-    "hibrit": 49.0,
-    "hibrit_kenar": 49.0
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
    }
   },
   {
@@ -407,15 +407,15 @@
    "bolme": "ana_yemek_1",
    "yemek": "dugun_corbasi",
    "gercek": "dolu",
-   "model_seviye": "bitmis",
-   "seviye_kenar": "bitmis",
-   "corba_kenar_px": null,
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
+   "corba_kenar_px": 24.6,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 81.63601208626712,
     "alan_yeni": 93.8,
-    "hibrit": 0.0,
-    "hibrit_kenar": 0.0
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
    }
   },
   {
@@ -743,15 +743,15 @@
    "bolme": "tatli_yogurt",
    "yemek": "yogurt",
    "gercek": "kismen",
-   "model_seviye": "bitmis",
-   "seviye_kenar": "bitmis",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
    "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 0.0,
     "alan_yeni": 0.0,
-    "hibrit": 0.0,
-    "hibrit_kenar": 0.0
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
    }
   },
   {
@@ -871,15 +871,15 @@
    "bolme": "tatli_yogurt",
    "yemek": "yogurt",
    "gercek": "kismen",
-   "model_seviye": "bitmis",
-   "seviye_kenar": "bitmis",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
    "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 0.0,
     "alan_yeni": 0.0,
-    "hibrit": 0.0,
-    "hibrit_kenar": 0.0
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
    }
   },
   {
@@ -999,15 +999,15 @@
    "bolme": "corba",
    "yemek": null,
    "gercek": "bitmis",
-   "model_seviye": "bitmis",
-   "seviye_kenar": "bitmis",
+   "model_seviye": "dolu",
+   "seviye_kenar": "dolu",
    "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 17.964281056103154,
     "alan_yeni": 25.8,
-    "hibrit": 0.0,
-    "hibrit_kenar": 0.0
+    "hibrit": 100.0,
+    "hibrit_kenar": 100.0
    }
   },
   {
@@ -1255,14 +1255,14 @@
    "bolme": "corba",
    "yemek": "brokoli_corbasi",
    "gercek": "kismen",
-   "model_seviye": "dolu",
+   "model_seviye": "kismen",
    "seviye_kenar": "kismen",
-   "corba_kenar_px": 62.0,
+   "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 0.0,
     "alan_yeni": 0.0,
-    "hibrit": 100.0,
+    "hibrit": 49.0,
     "hibrit_kenar": 49.0
    }
   },
@@ -1319,14 +1319,14 @@
    "bolme": "corba",
    "yemek": "brokoli_corbasi",
    "gercek": "kismen",
-   "model_seviye": "kismen",
+   "model_seviye": "dolu",
    "seviye_kenar": "kismen",
-   "corba_kenar_px": null,
+   "corba_kenar_px": 68.0,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 39.995931853894554,
     "alan_yeni": 0.0,
-    "hibrit": 49.0,
+    "hibrit": 100.0,
     "hibrit_kenar": 49.0
    }
   },
@@ -1591,15 +1591,15 @@
    "bolme": "tatli_yogurt",
    "yemek": "ekmek",
    "gercek": "dolu",
-   "model_seviye": "dolu",
-   "seviye_kenar": "dolu",
+   "model_seviye": "kismen",
+   "seviye_kenar": "kismen",
    "corba_kenar_px": null,
    "hibrit_yontem": "seviye",
    "kalan": {
     "alan_eski": 68.47498385922322,
     "alan_yeni": 68.5,
-    "hibrit": 100.0,
-    "hibrit_kenar": 100.0
+    "hibrit": 49.0,
+    "hibrit_kenar": 49.0
    }
   },
   {
@@ -1763,4 +1763,4 @@
    }
   }
  ]
-}
+}

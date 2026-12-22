@@ -273,6 +273,11 @@ def gunun_tepsileri(db, tarih):
     return list(tepsiler.values())
 
 
+def gunun_kaynaklari(db, tarih):
+    """Bir güne kaydedilmiş tepsilerin kaynak adları (dosya adı); toplu analiz aynı fotoğrafı ikinci kez eklemez."""
+    return {k for (k,) in db.execute("SELECT DISTINCT kaynak FROM sonuclar WHERE tarih = ?", (str(tarih),)) if k}
+
+
 def gunun_sonuclarini_sil(db, tarih):
     db.execute("DELETE FROM sonuclar WHERE tarih = ?", (str(tarih),))
     db.commit()

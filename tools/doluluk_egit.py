@@ -61,7 +61,8 @@ def kirpimlari_hazirla(satirlar):
     for yol in BOS_TEPSILER:
         if yol.exists():
             foto = yol.relative_to(KOK).as_posix()
-            isler += [(foto, b, "bitmis", "train") for b in bolme_maskeleri(bilgi, sadece_analiz=True)]
+            isler += [(foto, b, "bitmis", "train") for b in bolme_maskeleri(bilgi, sadece_analiz=True)
+                      if not any(i[0] == foto and i[1] == b for i in isler)]      # paketli ekmek etiketli bölme boş değil
     sayi = Counter()
     for foto in sorted({i[0] for i in isler}):
         _, wb, _ = tepsi_hazirla(KOK / foto, bilgi, sablon)

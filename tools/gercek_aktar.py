@@ -71,8 +71,10 @@ def main():
     if not ETIKETLER.exists():
         sys.exit(f"Etiket dosyası yok: {ETIKETLER.relative_to(KOK)}")
     with open(ETIKETLER, encoding="utf-8", newline="") as f:
-        satirlar = [r for r in csv.DictReader(f) if r["ayrim"] == "egitim"
-                    and (r["sinif"] not in YEMEK_DISI or r["sinif"] in BOS_ETIKETLER)]
+        hepsi = list(csv.DictReader(f))
+    etiketli = {(r["foto"], r["bolme"]) for r in hepsi}  # boş tepside elle etiketlenen bölme (paketli ekmek) boş sayılmaz
+    satirlar = [r for r in hepsi if r["ayrim"] == "egitim"
+                and (r["sinif"] not in YEMEK_DISI or r["sinif"] in BOS_ETIKETLER)]
     for r in satirlar:
         if "+" in r["sinif"]:                            # iki yemekli bölme: baskın (ilk) yemeğin sınıfı
             r["not"] = f"{r['sinif']}{', ' + r['not'] if r['not'] else ''}"
@@ -85,7 +87,7 @@ def main():
         if yol.exists():
             foto = yol.relative_to(KOK).as_posix()
             satirlar += [{"foto": foto, "bolme": b, "sinif": BOS_SINIF, "ayrim": "egitim", "not": "boş tepsi fotoğrafı"}
-                         for b in bolme_maskeleri(bilgi, sadece_analiz=True)]
+                         for b in bolme_maskeleri(bilgi, sadece_analiz=True) if (foto, b) not in etiketli]
 
     istenen = {}                                         # (sinif, dosya) -> (görüntü, kaynak satırı)
     fotolar = sorted({r["foto"] for r in satirlar})

@@ -111,664 +111,664 @@
     "zeytinyagli_fasulye"
   ],
   "imgsz": 224,
-  "baslangic_modeli": "v5-ince-ayar",
-  "egitim_tarihi": "2026-12-15T14:06",
-  "tur": 20,
-  "tamamlanan_tur": 20,
+  "baslangic_modeli": "v7-ince-ayar",
+  "egitim_tarihi": "2026-12-22T17:37",
+  "tur": 12,
+  "tamamlanan_tur": 12,
   "agirlik": "last.pt",
-  "agirlik_turu": 20,
-  "dogrulama_top1": 0.6916,
+  "agirlik_turu": 12,
+  "dogrulama_top1": 0.6937,
   "veri": {
     "adana_kebap": {
-      "train": 448,
+      "train": 483,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "anne_koftesi": {
-      "train": 441,
+      "train": 467,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "asure": {
-      "train": 393,
+      "train": 442,
       "val": 64,
       "tekrar": 0,
       "gercek": 0
     },
     "ayran": {
-      "train": 442,
+      "train": 466,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "baklava": {
-      "train": 452,
+      "train": 513,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "beyaz_lahana_sarmasi": {
-      "train": 406,
+      "train": 454,
       "val": 66,
       "tekrar": 0,
       "gercek": 0
     },
     "biber_dolma": {
-      "train": 455,
+      "train": 513,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "bos_bolme": {
-      "train": 1035,
+      "train": 900,
       "val": 24,
       "tekrar": 0,
-      "gercek": 69
+      "gercek": 60
     },
     "brokoli": {
-      "train": 446,
+      "train": 472,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "brokoli_corbasi": {
-      "train": 530,
+      "train": 578,
       "val": 33,
       "tekrar": 43,
-      "gercek": 18
+      "gercek": 17
     },
     "bruksel_lahanasi": {
-      "train": 407,
+      "train": 445,
       "val": 67,
       "tekrar": 0,
       "gercek": 0
     },
     "bulgur_pilavi": {
-      "train": 452,
+      "train": 510,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "cacik": {
-      "train": 453,
+      "train": 497,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "canak_enginar": {
-      "train": 444,
+      "train": 498,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "cay": {
-      "train": 457,
+      "train": 493,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "cig_kofte": {
-      "train": 453,
+      "train": 511,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "cipura": {
-      "train": 449,
+      "train": 483,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "domates": {
-      "train": 469,
+      "train": 514,
       "val": 77,
       "tekrar": 0,
       "gercek": 0
     },
     "domates_corbasi": {
-      "train": 455,
+      "train": 515,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "dondurma": {
-      "train": 452,
+      "train": 507,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "dugun_corbasi": {
-      "train": 290,
+      "train": 316,
       "val": 33,
       "tekrar": 43,
       "gercek": 2
     },
     "ekmek": {
-      "train": 683,
+      "train": 1486,
       "val": 78,
       "tekrar": 0,
-      "gercek": 14
+      "gercek": 30
     },
     "eriste": {
-      "train": 380,
+      "train": 419,
       "val": 33,
       "tekrar": 40,
       "gercek": 8
     },
     "et_sote": {
-      "train": 452,
+      "train": 518,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "ezogelin_corbasi": {
-      "train": 260,
+      "train": 308,
       "val": 33,
       "tekrar": 42,
       "gercek": 0
     },
     "firin_kofte": {
-      "train": 260,
+      "train": 279,
       "val": 34,
       "tekrar": 39,
       "gercek": 0
     },
     "firin_tavuk": {
-      "train": 260,
+      "train": 313,
       "val": 33,
       "tekrar": 40,
       "gercek": 0
     },
     "gozleme": {
-      "train": 455,
+      "train": 509,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "hamsi_tava": {
-      "train": 455,
+      "train": 510,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "haslanmis_yumurta": {
-      "train": 437,
+      "train": 484,
       "val": 72,
       "tekrar": 0,
       "gercek": 0
     },
     "havuc": {
-      "train": 446,
+      "train": 500,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "haydari": {
-      "train": 260,
+      "train": 292,
       "val": 33,
       "tekrar": 40,
       "gercek": 0
     },
     "hunkar_begendi": {
-      "train": 415,
+      "train": 465,
       "val": 68,
       "tekrar": 0,
       "gercek": 0
     },
     "icli_kofte": {
-      "train": 483,
+      "train": 543,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "iskender": {
-      "train": 490,
+      "train": 510,
       "val": 81,
       "tekrar": 0,
       "gercek": 0
     },
     "ispanak": {
-      "train": 431,
+      "train": 487,
       "val": 71,
       "tekrar": 0,
       "gercek": 0
     },
     "izmir_kofte": {
-      "train": 455,
+      "train": 509,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "kabak_mucver": {
-      "train": 396,
+      "train": 450,
       "val": 65,
       "tekrar": 0,
       "gercek": 0
     },
     "kalburabasti": {
-      "train": 447,
+      "train": 494,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "karnabahar": {
-      "train": 362,
+      "train": 416,
       "val": 58,
       "tekrar": 0,
       "gercek": 0
     },
     "karniyarik": {
-      "train": 449,
+      "train": 509,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "kazandibi": {
-      "train": 428,
+      "train": 459,
       "val": 70,
       "tekrar": 0,
       "gercek": 0
     },
     "kemalpasa_tatlisi": {
-      "train": 448,
+      "train": 477,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "kisir": {
-      "train": 446,
+      "train": 504,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "kiymali_bezelye": {
-      "train": 455,
+      "train": 463,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "kiymali_borek": {
-      "train": 418,
+      "train": 468,
       "val": 68,
       "tekrar": 0,
       "gercek": 0
     },
     "kiymali_pide": {
-      "train": 445,
+      "train": 482,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "kokorec": {
-      "train": 439,
+      "train": 454,
       "val": 72,
       "tekrar": 0,
       "gercek": 0
     },
     "kremali_mantar_corbasi": {
-      "train": 260,
+      "train": 294,
       "val": 33,
       "tekrar": 41,
       "gercek": 0
     },
     "kuru_fasulye": {
-      "train": 575,
+      "train": 632,
       "val": 75,
       "tekrar": 0,
       "gercek": 8
     },
     "lahmacun": {
-      "train": 474,
+      "train": 533,
       "val": 78,
       "tekrar": 0,
       "gercek": 0
     },
     "levrek": {
-      "train": 479,
+      "train": 535,
       "val": 79,
       "tekrar": 0,
       "gercek": 0
     },
     "lokma": {
-      "train": 468,
+      "train": 513,
       "val": 77,
       "tekrar": 0,
       "gercek": 0
     },
     "lokum": {
-      "train": 461,
+      "train": 513,
       "val": 76,
       "tekrar": 0,
       "gercek": 0
     },
     "makarna": {
-      "train": 439,
+      "train": 478,
       "val": 67,
       "tekrar": 0,
       "gercek": 2
     },
     "manti": {
-      "train": 487,
+      "train": 541,
       "val": 81,
       "tekrar": 0,
       "gercek": 0
     },
     "menemen": {
-      "train": 479,
+      "train": 530,
       "val": 79,
       "tekrar": 0,
       "gercek": 0
     },
     "mercimek_corbasi": {
-      "train": 602,
+      "train": 679,
       "val": 80,
       "tekrar": 0,
-      "gercek": 8
+      "gercek": 9
     },
     "mercimek_koftesi": {
-      "train": 453,
+      "train": 513,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "meyve": {
-      "train": 524,
+      "train": 578,
       "val": 87,
       "tekrar": 0,
       "gercek": 0
     },
     "midye_dolma": {
-      "train": 483,
+      "train": 513,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "midye_tava": {
-      "train": 420,
+      "train": 424,
       "val": 69,
       "tekrar": 0,
       "gercek": 0
     },
     "mumbar_dolmasi": {
-      "train": 467,
+      "train": 478,
       "val": 77,
       "tekrar": 0,
       "gercek": 0
     },
     "nohut": {
-      "train": 473,
+      "train": 528,
       "val": 78,
       "tekrar": 0,
       "gercek": 0
     },
     "omlet": {
-      "train": 481,
+      "train": 538,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "patates_kizartmasi": {
-      "train": 485,
+      "train": 542,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "patates_oturtma": {
-      "train": 260,
+      "train": 291,
       "val": 33,
       "tekrar": 42,
       "gercek": 0
     },
     "patates_puresi": {
-      "train": 869,
+      "train": 939,
       "val": 82,
       "tekrar": 0,
-      "gercek": 25
+      "gercek": 26
     },
     "patates_salatasi": {
-      "train": 491,
+      "train": 551,
       "val": 81,
       "tekrar": 0,
       "gercek": 0
     },
     "patlican_kebabi": {
-      "train": 462,
+      "train": 494,
       "val": 76,
       "tekrar": 0,
       "gercek": 0
     },
     "peynirli_borek": {
-      "train": 467,
+      "train": 520,
       "val": 77,
       "tekrar": 0,
       "gercek": 0
     },
     "pirasa": {
-      "train": 481,
+      "train": 535,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "pirinc_pilavi": {
-      "train": 971,
+      "train": 1025,
       "val": 84,
       "tekrar": 0,
       "gercek": 31
     },
     "puding": {
-      "train": 260,
+      "train": 313,
       "val": 33,
       "tekrar": 41,
       "gercek": 0
     },
     "rosto_kofte": {
-      "train": 290,
+      "train": 300,
       "val": 33,
       "tekrar": 41,
       "gercek": 2
     },
     "sahlep": {
-      "train": 486,
+      "train": 519,
       "val": 81,
       "tekrar": 0,
       "gercek": 0
     },
     "salata": {
-      "train": 479,
+      "train": 541,
       "val": 79,
       "tekrar": 0,
       "gercek": 0
     },
     "salatalik": {
-      "train": 444,
+      "train": 496,
       "val": 73,
       "tekrar": 0,
       "gercek": 0
     },
     "sandal_sefasi": {
-      "train": 260,
+      "train": 291,
       "val": 34,
       "tekrar": 40,
       "gercek": 0
     },
     "sandvic": {
-      "train": 455,
+      "train": 515,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "sebze_corbasi": {
-      "train": 260,
+      "train": 328,
       "val": 33,
       "tekrar": 42,
       "gercek": 0
     },
     "sehriye_corbasi": {
-      "train": 486,
+      "train": 547,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "simit": {
-      "train": 455,
+      "train": 508,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "siyah_zeytin": {
-      "train": 457,
+      "train": 472,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "snitzel": {
-      "train": 440,
+      "train": 487,
       "val": 33,
       "tekrar": 41,
       "gercek": 12
     },
     "su_boregi": {
-      "train": 485,
+      "train": 547,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "sucuklu_yumurta": {
-      "train": 479,
+      "train": 511,
       "val": 79,
       "tekrar": 0,
       "gercek": 0
     },
     "sulu_bamya_yemegi": {
-      "train": 454,
+      "train": 508,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "sulu_barbunya_yemegi": {
-      "train": 455,
+      "train": 513,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "sulu_mercimek_yemegi": {
-      "train": 497,
+      "train": 547,
       "val": 82,
       "tekrar": 0,
       "gercek": 0
     },
     "sulu_patates_yemegi": {
-      "train": 452,
+      "train": 474,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "sutlac": {
-      "train": 506,
+      "train": 565,
       "val": 81,
       "tekrar": 0,
       "gercek": 1
     },
     "tantuni": {
-      "train": 452,
+      "train": 497,
       "val": 75,
       "tekrar": 0,
       "gercek": 0
     },
     "tarhana_corbasi": {
-      "train": 449,
+      "train": 505,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "tas_kebabi": {
-      "train": 451,
+      "train": 479,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "tavuk_doner": {
-      "train": 447,
+      "train": 469,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "tavuk_kavurma": {
-      "train": 260,
+      "train": 274,
       "val": 33,
       "tekrar": 40,
       "gercek": 0
     },
     "tavuk_sote": {
-      "train": 423,
+      "train": 479,
       "val": 69,
       "tekrar": 0,
       "gercek": 0
     },
     "tavuk_suyu_corbasi": {
-      "train": 260,
+      "train": 323,
       "val": 33,
       "tekrar": 41,
       "gercek": 0
     },
     "tavuk_yahni": {
-      "train": 260,
+      "train": 271,
       "val": 34,
       "tekrar": 37,
       "gercek": 0
     },
     "tulumba_tatlisi": {
-      "train": 452,
+      "train": 479,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "turk_kahvesi": {
-      "train": 439,
+      "train": 462,
       "val": 72,
       "tekrar": 0,
       "gercek": 0
     },
     "tursu": {
-      "train": 543,
+      "train": 599,
       "val": 75,
       "tekrar": 0,
       "gercek": 6
     },
     "yaprak_sarma": {
-      "train": 475,
+      "train": 532,
       "val": 79,
       "tekrar": 0,
       "gercek": 0
     },
     "yayla_corbasi": {
-      "train": 484,
+      "train": 544,
       "val": 80,
       "tekrar": 0,
       "gercek": 0
     },
     "yesil_zeytin": {
-      "train": 446,
+      "train": 474,
       "val": 74,
       "tekrar": 0,
       "gercek": 0
     },
     "yogurt": {
-      "train": 556,
+      "train": 567,
       "val": 74,
       "tekrar": 0,
-      "gercek": 7
+      "gercek": 6
     },
     "yogurtlu_makarna": {
-      "train": 410,
+      "train": 421,
       "val": 67,
       "tekrar": 0,
       "gercek": 0
     },
     "zeytinyagli_fasulye": {
-      "train": 624,
+      "train": 684,
       "val": 78,
       "tekrar": 0,
       "gercek": 10

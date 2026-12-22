@@ -1,0 +1,15 @@
+{
+  "model": "C:\\Users\\KERIMOGLU\\Desktop\\goruntu_isleme_proje\\ciktilar\\eski\\v6_2026-12-15_1406_v5-ince-ayar\\egitim\\weights\\last.pt",
+  "tur": 20,
+  "batch": 16,
+  "boyut": 224,
+  "sentetik": 200,
+  "en_az_egitim": 60,
+  "tohum": 0,
+  "tarih": null,
+  "baslangic": "v6-ince-ayar",
+  "gercek_tekrar": 15,
+  "ince_ayar": true,
+  "mevcut_veri": true,
+  "lr0": 0.001
+}

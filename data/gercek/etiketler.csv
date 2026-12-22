@@ -111,15 +111,15 @@ data/gercek/2026-12-14/2026-12-14_003.jpg,corba,bos,test,,bitmis
 data/gercek/2026-12-14/2026-12-14_003.jpg,tatli_yogurt,bos,test,,bitmis
 data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_1,belirsiz,test,ince püre izi,
 data/gercek/2026-12-14/2026-12-14_003.jpg,ana_yemek_2,bos,test,,bitmis
-data/gercek/2026-12-14/2026-12-14_004.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_004.jpg,corba,yemek_degil,test,boş ekmek ambalajı,bitmis
 data/gercek/2026-12-14/2026-12-14_004.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
 data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
 data/gercek/2026-12-14/2026-12-14_004.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
-data/gercek/2026-12-14/2026-12-14_005.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_005.jpg,corba,yemek_degil,test,boş ekmek ambalajı,bitmis
 data/gercek/2026-12-14/2026-12-14_005.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
 data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
 data/gercek/2026-12-14/2026-12-14_005.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
-data/gercek/2026-12-14/2026-12-14_006.jpg,corba,yemek_degil,test,paketli ekmek,bitmis
+data/gercek/2026-12-14/2026-12-14_006.jpg,corba,yemek_degil,test,boş ekmek ambalajı,bitmis
 data/gercek/2026-12-14/2026-12-14_006.jpg,tatli_yogurt,yemek_degil,test,plastik bardak,bitmis
 data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_1,yemek_degil,test,"ayran kabı, kaşık",bitmis
 data/gercek/2026-12-14/2026-12-14_006.jpg,ana_yemek_2,yemek_degil,test,peçete,bitmis
@@ -200,15 +200,15 @@ data/dolu/2026-12-14_dolu_006.jpg,tatli_yogurt,ekmek,test,dolu,dolu
 data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_1,snitzel+patates_puresi,test,dolu,dolu
 data/dolu/2026-12-14_dolu_006.jpg,ana_yemek_2,pirinc_pilavi,test,dolu,dolu
 data/dolu/2026-12-14_dolu_007.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
-data/dolu/2026-12-14_dolu_007.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_007.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
 data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
 data/dolu/2026-12-14_dolu_007.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
 data/dolu/2026-12-14_dolu_008.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
-data/dolu/2026-12-14_dolu_008.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_008.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
 data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
 data/dolu/2026-12-14_dolu_008.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
 data/dolu/2026-12-14_dolu_009.jpg,corba,brokoli_corbasi,egitim,dolu,dolu
-data/dolu/2026-12-14_dolu_009.jpg,tatli_yogurt,yemek_degil,egitim,paketli ekmek,bitmis
+data/dolu/2026-12-14_dolu_009.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
 data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,dolu,dolu
 data/dolu/2026-12-14_dolu_009.jpg,ana_yemek_2,pirinc_pilavi,egitim,dolu,dolu
 data/gercek/2026-12-14/2026-12-14_023.jpg,corba,brokoli_corbasi,egitim,kalıntı,bitmis
@@ -223,3 +223,9 @@ data/gercek/2026-12-14/2026-12-14_025.jpg,corba,brokoli_corbasi,egitim,kalıntı
 data/gercek/2026-12-14/2026-12-14_025.jpg,tatli_yogurt,bos,egitim,birkaç pirinç tanesi,bitmis
 data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_1,snitzel+patates_puresi,egitim,,dolu
 data/gercek/2026-12-14/2026-12-14_025.jpg,ana_yemek_2,pirinc_pilavi,egitim,,dolu
+data/bos_tepsiler/2026-12-14_bos_001.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
+data/bos_tepsiler/2026-12-14_bos_002.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
+data/bos_tepsiler/2026-12-14_bos_003.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
+data/bos_tepsiler/2026-12-14_bos_004.jpg,tatli_yogurt,ekmek,kontrol,paketli ekmek (dolu paket),dolu
+data/bos_tepsiler/2026-12-14_bos_005.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu
+data/bos_tepsiler/2026-12-14_bos_006.jpg,tatli_yogurt,ekmek,egitim,paketli ekmek (dolu paket),dolu

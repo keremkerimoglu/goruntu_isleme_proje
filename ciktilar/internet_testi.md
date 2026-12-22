@@ -1,0 +1,121 @@
+# İnternet testi (846 görsel, 108 yemek)
+
+Eğitimde kullanılmayan, tek yemekli internet fotoğrafları.
+
+| Model | İlk tahmin doğru | İlk 5'te |
+|---|---|---|
+| v7 | %79.3 (671/846) | %96.6 (817/846) |
+| v8 | %79.0 (668/846) | %96.6 (817/846) |
+
+Yemek başına ilk tahmin:
+
+| Yemek | v7 | v8 |
+|---|---|---|
+| adana_kebap | 5/6 | 5/6 |
+| anne_koftesi | 2/5 | 1/5 |
+| asure | 9/9 | 9/9 |
+| ayran | 2/4 | 2/4 |
+| baklava | 11/11 | 11/11 |
+| beyaz_lahana_sarmasi | 8/9 | 8/9 |
+| biber_dolma | 10/10 | 10/10 |
+| brokoli | 4/4 | 4/4 |
+| brokoli_corbasi | 6/11 | 7/11 |
+| bruksel_lahanasi | 5/7 | 6/7 |
+| bulgur_pilavi | 9/10 | 8/10 |
+| cacik | 6/8 | 6/8 |
+| canak_enginar | 10/10 | 10/10 |
+| cay | 6/6 | 6/6 |
+| cig_kofte | 8/10 | 8/10 |
+| cipura | 5/6 | 5/6 |
+| domates | 7/8 | 7/8 |
+| domates_corbasi | 9/11 | 8/11 |
+| dondurma | 9/10 | 9/10 |
+| dugun_corbasi | 2/4 | 3/4 |
+| ekmek | 9/11 | 10/11 |
+| eriste | 4/7 | 4/7 |
+| et_sote | 7/12 | 5/12 |
+| ezogelin_corbasi | 6/8 | 5/8 |
+| firin_kofte | 1/3 | 2/3 |
+| firin_tavuk | 7/11 | 7/11 |
+| gozleme | 8/10 | 8/10 |
+| hamsi_tava | 9/10 | 8/10 |
+| haslanmis_yumurta | 8/8 | 8/8 |
+| havuc | 9/9 | 9/9 |
+| haydari | 4/6 | 4/6 |
+| hunkar_begendi | 9/9 | 9/9 |
+| icli_kofte | 9/10 | 9/10 |
+| iskender | 2/3 | 2/3 |
+| ispanak | 9/10 | 9/10 |
+| izmir_kofte | 8/9 | 8/9 |
+| kabak_mucver | 9/9 | 9/9 |
+| kalburabasti | 6/8 | 6/8 |
+| karnabahar | 5/9 | 5/9 |
+| karniyarik | 7/10 | 8/10 |
+| kazandibi | 3/5 | 2/5 |
+| kemalpasa_tatlisi | 5/5 | 5/5 |
+| kisir | 9/10 | 10/10 |
+| kiymali_bezelye | 2/2 | 2/2 |
+| kiymali_borek | 5/9 | 4/9 |
+| kiymali_pide | 6/6 | 6/6 |
+| kokorec | 0/3 | 0/3 |
+| kremali_mantar_corbasi | 3/6 | 3/6 |
+| kuru_fasulye | 7/10 | 7/10 |
+| lahmacun | 10/10 | 10/10 |
+| levrek | 7/10 | 7/10 |
+| lokma | 7/8 | 7/8 |
+| lokum | 8/9 | 9/9 |
+| makarna | 5/7 | 5/7 |
+| manti | 8/10 | 9/10 |
+| menemen | 7/9 | 8/9 |
+| mercimek_corbasi | 5/11 | 6/11 |
+| mercimek_koftesi | 10/11 | 11/11 |
+| meyve | 7/9 | 6/9 |
+| midye_dolma | 5/5 | 5/5 |
+| midye_tava | 2/2 | 2/2 |
+| mumbar_dolmasi | 1/2 | 2/2 |
+| nohut | 9/10 | 8/10 |
+| omlet | 8/10 | 8/10 |
+| patates_kizartmasi | 10/10 | 10/10 |
+| patates_oturtma | 3/5 | 3/5 |
+| patates_puresi | 8/10 | 7/10 |
+| patates_salatasi | 8/10 | 8/10 |
+| patlican_kebabi | 4/6 | 4/6 |
+| peynirli_borek | 6/9 | 6/9 |
+| pirasa | 7/10 | 7/10 |
+| pirinc_pilavi | 8/9 | 8/9 |
+| puding | 6/9 | 6/9 |
+| rosto_kofte | 2/2 | 2/2 |
+| sahlep | 6/6 | 6/6 |
+| salata | 9/11 | 9/11 |
+| salatalik | 9/9 | 9/9 |
+| sandal_sefasi | 5/5 | 5/5 |
+| sandvic | 10/10 | 10/10 |
+| sebze_corbasi | 5/12 | 4/12 |
+| sehriye_corbasi | 10/11 | 9/11 |
+| simit | 9/9 | 9/9 |
+| siyah_zeytin | 3/3 | 3/3 |
+| snitzel | 7/8 | 7/8 |
+| su_boregi | 9/11 | 10/11 |
+| sucuklu_yumurta | 5/6 | 5/6 |
+| sulu_bamya_yemegi | 5/9 | 5/9 |
+| sulu_barbunya_yemegi | 5/10 | 6/10 |
+| sulu_mercimek_yemegi | 5/9 | 5/9 |
+| sulu_patates_yemegi | 4/4 | 4/4 |
+| sutlac | 10/10 | 10/10 |
+| tantuni | 8/8 | 8/8 |
+| tarhana_corbasi | 4/10 | 3/10 |
+| tas_kebabi | 4/5 | 4/5 |
+| tavuk_doner | 2/4 | 2/4 |
+| tavuk_kavurma | 1/2 | 2/2 |
+| tavuk_sote | 3/10 | 2/10 |
+| tavuk_suyu_corbasi | 7/11 | 7/11 |
+| tavuk_yahni | 0/2 | 0/2 |
+| tulumba_tatlisi | 5/5 | 5/5 |
+| turk_kahvesi | 3/4 | 3/4 |
+| tursu | 10/10 | 10/10 |
+| yaprak_sarma | 10/10 | 10/10 |
+| yayla_corbasi | 9/10 | 8/10 |
+| yesil_zeytin | 5/5 | 4/5 |
+| yogurt | 5/5 | 5/5 |
+| yogurtlu_makarna | 0/2 | 0/2 |
+| zeytinyagli_fasulye | 9/10 | 8/10 |
