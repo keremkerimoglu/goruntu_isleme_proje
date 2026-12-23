@@ -1,0 +1,222 @@
+{
+ "knn": {
+  "referans": 32895,
+  "internet_n": 846,
+  "tepsi_n": 39,
+  "k-NN, yalnızca renk": {
+   "internet": 74,
+   "tepsi": 5
+  },
+  "k-NN, yalnızca doku": {
+   "internet": 26,
+   "tepsi": 9
+  },
+  "k-NN, renk + doku": {
+   "internet": 93,
+   "tepsi": 8
+  },
+  "k-NN, renk + doku, günün menüsüyle": {
+   "tepsi": 16
+  },
+  "sure_ms": [
+   93.32023399929312,
+   10.560566999629373,
+   8.458917499865493
+  ],
+  "SVM (RBF), aynı 50 öznitelik": {
+   "internet": 116
+  },
+  "Rastgele orman, aynı 50 öznitelik": {
+   "internet": 134
+  },
+  "HOG + doğrusal SVM": {
+   "internet": 59
+  }
+ },
+ "modeller": {
+  "v1": {
+   "bos": 18,
+   "bos_n": 44,
+   "yemek": 9,
+   "yemek_n": 55,
+   "maskeli": 9,
+   "maskeli_n": 39,
+   "internet": 481,
+   "internet5": 731,
+   "internet_n": 846
+  },
+  "v2": {
+   "bos": 18,
+   "bos_n": 44,
+   "yemek": 13,
+   "yemek_n": 55,
+   "maskeli": 13,
+   "maskeli_n": 39,
+   "internet": 556,
+   "internet5": 748,
+   "internet_n": 846
+  },
+  "v3": {
+   "bos": 18,
+   "bos_n": 44,
+   "yemek": 15,
+   "yemek_n": 55,
+   "maskeli": 15,
+   "maskeli_n": 39,
+   "internet": 586,
+   "internet5": 760,
+   "internet_n": 846
+  },
+  "v4": {
+   "bos": 18,
+   "bos_n": 44,
+   "yemek": 24,
+   "yemek_n": 55,
+   "maskeli": 24,
+   "maskeli_n": 39,
+   "internet": 588,
+   "internet5": 744,
+   "internet_n": 846
+  },
+  "v5": {
+   "bos": 20,
+   "bos_n": 44,
+   "yemek": 33,
+   "yemek_n": 55,
+   "maskeli": 24,
+   "maskeli_n": 39,
+   "internet": 585,
+   "internet5": 741,
+   "internet_n": 846
+  },
+  "v6": {
+   "bos": 42,
+   "bos_n": 44,
+   "yemek": 44,
+   "yemek_n": 55,
+   "maskeli": 30,
+   "maskeli_n": 39,
+   "internet": 584,
+   "internet5": 747,
+   "internet_n": 846
+  },
+  "v7": {
+   "bos": 44,
+   "bos_n": 44,
+   "yemek": 44,
+   "yemek_n": 55,
+   "maskeli": 30,
+   "maskeli_n": 39,
+   "internet": 671,
+   "internet5": 817,
+   "internet_n": 846
+  },
+  "v8": {
+   "bos": 38,
+   "bos_n": 44,
+   "yemek": 48,
+   "yemek_n": 55,
+   "maskeli": 33,
+   "maskeli_n": 39,
+   "internet": 668,
+   "internet5": 817,
+   "internet_n": 846
+  }
+ },
+ "bolutleme": {
+  "tepsi": 120,
+  "tespit": 120,
+  "kose_medyan": 1.4917424321174622,
+  "adim": {
+   "Gri seviye + Otsu": {
+    "iou": 0.15870424302302624,
+    "iou_acik": 0.08201509942155946,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.1848409044093439,
+    "duyarlilik": 0.45676137343227674,
+    "bos_yanlis": 70.40526102704814
+   },
+   "Lab'da çelikten uzaklık, tek Otsu": {
+    "iou": 0.5111742735637643,
+    "iou_acik": 0.15455130581735252,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.9909078025984756,
+    "duyarlilik": 0.5367080027550487,
+    "bos_yanlis": 0.03805257482250767
+   },
+   "Bölme başına Otsu": {
+    "iou": 0.6013300688866825,
+    "iou_acik": 0.31522730842701074,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.9637905772793577,
+    "duyarlilik": 0.627636790017784,
+    "bos_yanlis": 4.355900020132958
+   },
+   "+ histerezis": {
+    "iou": 0.6413946348512927,
+    "iou_acik": 0.355796499266549,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.8979959610781668,
+    "duyarlilik": 0.7415269264240167,
+    "bos_yanlis": 4.355900020132958
+   },
+   "+ açma, kapama, küçük parça": {
+    "iou": 0.6291844364924651,
+    "iou_acik": 0.3394684938845645,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.9057711967058172,
+    "duyarlilik": 0.7327305721772653,
+    "bos_yanlis": 3.823533894467903
+   },
+   "+ beyaz yemek ipuçları (uygulama)": {
+    "iou": 0.6425023422086819,
+    "iou_acik": 0.4118820763631164,
+    "n": 392,
+    "n_acik": 106,
+    "kesinlik": 0.8868759267935409,
+    "duyarlilik": 0.7697862500399323,
+    "bos_yanlis": 4.982107441527985
+   }
+  }
+ },
+ "clahe": {
+  "beyaz dengeli (uygulama)": {
+   "bos": 38,
+   "bos_n": 44,
+   "yemek": 48,
+   "yemek_n": 55,
+   "maskeli": 33,
+   "maskeli_n": 39
+  },
+  "CLAHE uygulanmış": {
+   "bos": 38,
+   "bos_n": 44,
+   "yemek": 45,
+   "yemek_n": 55,
+   "maskeli": 30,
+   "maskeli_n": 39
+  }
+ },
+ "sift": {
+  "foto": 56,
+  "SIFT": {
+   "dogru": 0,
+   "saglama": 20
+  },
+  "ORB": {
+   "dogru": 0,
+   "saglama": 20
+  }
+ },
+ "menu": {
+  "n": 55,
+  "serbest": 48,
+  "menuyle": 40,
+  "menude": 41
+ }
+}

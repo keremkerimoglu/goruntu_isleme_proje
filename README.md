@@ -45,6 +45,7 @@ pytest -q                                          # kendi algoritmalarımız vs
 | Kalan miktar yöntemlerini test tepsilerinde karşılaştır | `python tools/kalan_degerlendir.py` |
 | Günlük beğeni/israf raporu (data/gercek/<tarih> fotoğraflarından) | `python tools/gun_analizi.py [--tarih 2026-12-14]` |
 | Sitedeki hazır görselleri yenile (altı adım, örnek yemekler) | `python tools/site_gorselleri.py` |
+| Bütün modelleri ve denenen yöntemleri aynı testte yeniden ölç (v1-v8, k-NN, bölütleme adımları, SIFT, CLAHE, menü kısıtı) | `python tools/sunum_olcumleri.py hepsi` (rapor: `ciktilar/sunum_olcumleri.md`) |
 
 ### Arayüz (`streamlit run src/app.py`)
 
